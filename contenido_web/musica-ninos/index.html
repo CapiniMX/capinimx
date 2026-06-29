@@ -362,6 +362,19 @@
     font-weight: 600;
     vertical-align: middle;
   }
+
+
+  .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hub-card { background: #fff; border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; display: block; color: #333; text-decoration: none; }
+  .hub-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+  .hub-card:active { transform: scale(0.97); }
+  .hub-card .emoji { font-size: 2.4em; display: block; margin-bottom: 6px; }
+  .hub-card .title { font-size: 0.82em; font-weight: 800; display: block; margin-bottom: 2px; }
+  .hub-card .desc { font-size: 0.68em; color: #666; display: block; line-height: 1.3; }
+  .stat-chip { display: inline-block; border-radius: 50px; padding: 4px 12px; font-size: 0.75em; font-weight: 700; background: #f5f5f5; color: #333; margin-top: 6px; }
+  .stat-chip span { color: #00897B; }
+  .stats-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
 </style>
 </head>
 <body>
@@ -378,6 +391,7 @@
   <button class="tab" onclick="showTab('piano')">🎹 Piano</button>
   <button class="tab" onclick="showTab('ear')">🎧 Oído</button>
 </div>
+  <button class="tab" onclick="showTab('juegos')">🎮 Juegos <span style="background:#EC407A;color:white;font-size:0.65em;padding:1px 6px;border-radius:10px;font-weight:800;">NEW</span></button>
 
 <div class="content">
   
@@ -428,6 +442,7 @@
       <div class="stars" id="homeStars">—</div>
       <p id="homeProgress">0 de 5 lecciones completadas</p>
     </div>
+      <div id="homeStats" class="stats-row" style="margin-top:8px;"></div>
     <div class="card card-link" onclick="window.location='piano-acordes.html'">
       <h2>🎼 Acordes, Escalas y Progresiones</h2>
       <p>Teclado interactivo · 11 escalas · progresiones en cualquier clave</p>
@@ -440,6 +455,59 @@
     </div>
   </div>
   
+
+  <div class="hub-grid" style="margin:12px 0 0;">
+    <div class="hub-card" style="border:3px solid #F48FB1;" onclick="openGame('simon')">
+      <span class="emoji">🧠</span><span class="title">Simón Dice</span><span class="desc">Repite la secuencia musical</span>
+      <div class="stat-chip" id="simon-best">🏆 Mejor: —</div>
+    </div>
+    <div class="hub-card" style="border:3px solid #4DB6AC;" onclick="openGame('pares')">
+      <span class="emoji">🎴</span><span class="title">Memoria de Notas</span><span class="desc">Encuentra los 6 pares</span>
+      <div class="stat-chip" id="pares-best">🏆 Mejor: —</div>
+    </div>
+    <div class="hub-card" style="border:3px solid #FF8A65;" onclick="openGame('auditiva')">
+      <span class="emoji">🎵</span><span class="title">Memoria Auditiva</span><span class="desc">Repite melodías 3-7 notas</span>
+      <div class="stat-chip" id="auditiva-best">🏆 Mejor: —</div>
+    </div>
+    <div class="hub-card" style="border:3px solid #BA68C8;" onclick="window.open('piano-acordes.html','_blank')">
+      <span class="emoji">🎼</span><span class="title">Acordes y Escalas</span><span class="desc">11 escalas · progresiones</span>
+    </div>
+  </div>
+
+  <div id="juegos" class="section">
+    <button class="back-btn" onclick="showTab('home')">← Inicio</button>
+    <div class="card">
+      <h2>🎮 Sala de Juegos Musicales</h2>
+      <p>3 juegos para entrenar tu memoria y oído</p>
+      <div id="gamesStats" class="stats-row" style="margin-top:8px;"></div>
+    </div>
+    <div class="hub-grid">
+      <div class="hub-card" style="border:3px solid #F48FB1;" onclick="openGame('simon')">
+        <span class="emoji">🧠</span><span class="title">Simón Dice Musical</span><span class="desc">Repite la secuencia · 4 notas Do-Mi-Sol-Do</span>
+        <div class="stat-chip" id="simon-best2">🏆 Mejor: —</div>
+      </div>
+      <div class="hub-card" style="border:3px solid #4DB6AC;" onclick="openGame('pares')">
+        <span class="emoji">🎴</span><span class="title">Memoria de Notas</span><span class="desc">Encuentra los 6 pares de notas</span>
+        <div class="stat-chip" id="pares-best2">🏆 Mejor: —</div>
+      </div>
+      <div class="hub-card" style="border:3px solid #FF8A65;" onclick="openGame('auditiva')">
+        <span class="emoji">🎵</span><span class="title">Memoria Auditiva</span><span class="desc">Repite melodías de 3 a 7 notas</span>
+        <div class="stat-chip" id="auditiva-best2">🏆 Mejor: —</div>
+      </div>
+      <div class="hub-card" style="border:3px solid #BA68C8;" onclick="window.open('piano-acordes.html','_blank')">
+        <span class="emoji">🎼</span><span class="title">Acordes y Escalas</span><span class="desc">11 escalas · progresiones en cualquier clave</span>
+      </div>
+    </div>
+    <div id="game-container" style="display:none;margin-top:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span id="game-title" style="font-weight:800;font-size:0.9em;color:#333;"></span>
+        <button class="secondary-btn" onclick="closeGame()" style="margin-left:auto;">← Cerrar</button>
+      </div>
+      <iframe id="gameFrame" style="width:100%;height:520px;border:none;border-radius:12px;background:#fff;" src="" allow="autoplay"></iframe>
+    </div>
+  </div>
+
+
   <div id="lessons" class="section">
     <button class="back-btn" onclick="showTab('home')">← Inicio</button>
     <button class="lesson-btn" onclick="startLesson(1)"><span class="emoji">🎵</span><span class="title">Lección 1: Las 7 Notas Mágicas</span><span class="desc">Aprende DO RE MI FA SOL LA SI</span></button>
@@ -861,18 +929,19 @@ function playFreeDemo() {
 
 function showTab(name) {
   document.querySelectorAll('.tab').forEach((t,i) => {
-    t.classList.toggle('active', ['home','lessons','piano','ear'][i] === name);
+    t.classList.toggle('active', ['home','lessons','piano','ear','juegos'][i] === name);
   });
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById(name).classList.add('active');
   if (name === 'piano') setTimeout(renderPiano, 50);
   if (name === 'ear') { renderEarOptions(); playEarCadence(); }
+  if (name === 'juegos') updateGamesStats();
 }
 
 function showFeedback(text) {
   const fb = document.getElementById('feedback');
-  fb.textContent = text; fb.classList.add('show');
-  setTimeout(() => fb.classList.remove('show'), 2000);
+  fb.innerHTML = text; fb.classList.add('show');
+  setTimeout(() => fb.classList.remove('show'), 2200);
 }
 
 // Keyboard - includes sharps W E T Y U for black keys
@@ -1049,6 +1118,48 @@ function renderEarOptions() {
 renderPiano();
 updateHome();
 renderEarOptions();
+
+// ── GAMES SYSTEM ──
+var GAME_URLS = {
+  simon: 'https://capinimx.github.io/capinimx/contenido_web/musica-ninos/memoria-secuencial.html',
+  pares: 'https://capinimx.github.io/capinimx/contenido_web/musica-ninos/memoria-pares.html',
+  auditiva: 'https://capinimx.github.io/capinimx/contenido_web/musica-ninos/memoria-auditiva.html'
+};
+var GAME_NAMES = { simon: 'Simón 🧠', pares: 'Pares 🎴', auditiva: 'Auditiva 🎵' };
+var GAME_KEYS = { simon: 'simon_best', pares: 'pares_best', auditiva: 'auditiva_best' };
+function openGame(key) {
+  var c = document.getElementById('game-container'), f = document.getElementById('gameFrame'), t = document.getElementById('game-title');
+  if (!c||!f) return; c.style.display='block'; t.textContent=GAME_NAMES[key]||key; f.src=GAME_URLS[key]||'';
+  c.scrollIntoView({behavior:'smooth'});
+}
+function closeGame() {
+  var c=document.getElementById('game-container'), f=document.getElementById('gameFrame');
+  if(!c||!f)return; c.style.display='none'; f.src='';
+}
+function updateGamesStats() {
+  ['simon','pares','auditiva'].forEach(function(k){
+    var b=localStorage.getItem(GAME_KEYS[k]);
+    var el=document.getElementById(k+'-best'); if(el) el.textContent=b?'🏆 Mejor: '+b:'🏆 Mejor: —';
+    var el2=document.getElementById(k+'-best2'); if(el2) el2.textContent=b?'🏆 Mejor: '+b:'🏆 Mejor: —';
+    var se=document.getElementById('gamesStats');
+    if(se&&b&&!se.querySelector('[data-key="'+k+'"]')){
+      var ch=document.createElement('div'); ch.className='stat-chip'; ch.setAttribute('data-key',k);
+      ch.innerHTML='<span style="color:#00897B;font-weight:900;">'+(GAME_NAMES[k]||k)+': '+b+'</span>';
+      se.appendChild(ch);
+    }
+  });
+  var he=document.getElementById('homeStats');
+  if(he){ he.innerHTML='';
+    ['simon','pares','auditiva'].forEach(function(k){
+      var b=localStorage.getItem(GAME_KEYS[k]);
+      if(!b)return;
+      var ch=document.createElement('div'); ch.className='stat-chip';
+      ch.innerHTML='<span style="color:#00897B;font-weight:900;">'+b+'</span>';
+      he.appendChild(ch);
+    });
+  }
+}
+
 </script>
 
 </body>
