@@ -131,7 +131,16 @@ capinimx/
 **Brief de IQ (vigente):** `docs/BRIEF-LONA-IQ.md` (22-dic-2026)
 
 ### Lona IQ — datos duros medidos
-- `assets/banners/iq/` tiene **tarjeta 30×10 cm** (`@page 300mm 100mm`), NO la lona 3×1 m
+- ✅ **Lona 3×1 m ARMADA**: `assets/banners/iq/Lona-IQ-3x1.html`
+  - PDF de imprenta: `assets/banners/iq/Lona-IQ-3x1.pdf` (MediaBox 3000×1000 mm exactos)
+  - PNG 150 DPI: 18000×6000 px = 152.4 DPI (fuera del repo: `~/clawd/banners-salida/`)
+  - Logo **vectorizado**: `assets/logo/capini-icono.svg` (generado con potrace, ver `docs/vectorize-logo.py`)
+  - Wordmark "CAPINI"+"Creciendo Juntos" compuesto **en texto** (el oficial es raster con textura distress)
+  - QR local HD: `assets/wa-links/wa-link-uxx5er-hi.png` (2400×2400, error_correction=H)
+  - Verificado: QR decodifica desde la captura, logo sigue vectorial en el PDF, 0 errores
+- ⚠️ **Trampas de potrace**: `-b` es el flag de backend; potrace espera NEGRO=figura;
+  su `<g transform>` (translate+scale con Y volteada) es OBLIGATORIO
+- `assets/banners/iq/` tenía **tarjeta 30×10 cm** (`@page 300mm 100mm`), NO la lona 3×1 m
 - **150 DPI sobre 3000 mm = 17 717 px de ancho ⇒ `deviceScaleFactor` ≈ 7.5**
   (`capture-banners.js` usa 2 ⇒ las capturas actuales quedan en **40 DPI**, 27% del mínimo)
 - Neutralizar el auto-escalado antes de capturar: `#banner{transform:none !important}`
