@@ -511,7 +511,7 @@
   .celda[data-r="8"][data-c="2"], .celda[data-r="8"][data-c="5"] { border-bottom: none; }
 
   .celda--par { background: var(--tablero-alt); }
-  .celda--vecina { background: var(--rosa-tenue); }
+  .celda--vecina { background: var(--tablero-vecina); }
   .celda--mismo { background: var(--tablero-mismo); }
   .celda--seleccionada {
     background: var(--tablero-sel);
@@ -2172,6 +2172,9 @@
 
         // Clases de la celda
         cell.className = 'celda';
+        // Damero alterno: se aplica a todas las casillas (vacias y con numero).
+        // Va al principio del CSS, asi que los resaltados de arriba lo pisan.
+        if ((r + c) % 2 === 1) cell.classList.add('celda--par');
         if (isInitial) cell.classList.add('celda--fija');
         else if (val !== 0) cell.classList.add('celda--usuario');
 
@@ -2570,6 +2573,8 @@
 
   // ── Imagen del tablero completado ────────────────────────
   function colorCss(nombre) {
+    // Lee el valor FINAL: si el usuario guardó un color personalizado,
+    // ese gana sobre el del tema (se aplica como variable inline en :root)
     return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
   }
 
@@ -2582,34 +2587,42 @@
     cv.height = tam;
     const ctx = cv.getContext('2d');
 
+    // Todos los colores salen del CSS vivo: respeta los colores
+    // personalizados que el niño eligió en el panel de configuración.
     const acento = colorCss('--acento') || '#4DB6AC';
     const acentoOsc = colorCss('--acento-osc') || '#00897B';
     const texto = colorCss('--texto') || '#333333';
-    const fondo = colorCss('--fondo-gradiente');
+    const textoPrincipal = colorCss('--texto-principal') || '#333333';
+    const textoSuave = colorCss('--texto-suave') || '#6B7B7A';
+    const fondo1 = colorCss('--fondo-1') || '#B2DFDB';
+    const fondo2 = colorCss('--fondo-2') || '#F5F5F5';
     const sup = colorCss('--superficie') || '#FFFFFF';
+    const celdaFondo = colorCss('--tablero') || '#FFFFFF';
+    const celdaAlt = colorCss('--tablero-alt') || '#F5F5F5';
+    const celdaVecina = colorCss('--tablero-vecina') || '#FDDCCC';
+    const celdaMismo = colorCss('--tablero-mismo') || '#B2DFDB';
+    const celdaSel = colorCss('--tablero-sel') || '#4DB6AC';
+    const bordeCelda = colorCss('--borde-celda') || '#D9E4E3';
+    const bordeFuerte = colorCss('--borde-fuerte') || '#00897B';
+    const onAcento = colorCss('--on-acento') || '#FFFFFF';
     const rosa = colorCss('--rosa') || '#F48FB1';
-    const tema = document.documentElement.getAttribute('data-tema') || 'claro';
 
-    // Fondo
-    if (tema === 'oscuro') {
-      ctx.fillStyle = '#0E1524';
-      ctx.fillRect(0, 0, tam, tam);
-    } else {
-      const g = ctx.createLinearGradient(0, 0, 0, tam);
-      g.addColorStop(0, tema === 'medio' ? '#E4D9C6' : '#B2DFDB');
-      g.addColorStop(0.42, tema === 'medio' ? '#F3EADB' : '#F5F5F5');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, tam, tam);
-    }
+    // Fondo: degradado con los dos colores de página que eligió el niño
+    const g = ctx.createLinearGradient(0, 0, 0, tam);
+    g.addColorStop(0, fondo1);
+    g.addColorStop(0.42, fondo2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, tam, tam);
 
     // Encabezado de marca
     ctx.fillStyle = acentoOsc;
     ctx.font = '800 34px Montserrat, sans-serif';
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
     ctx.fillText('CAPINI · Sudoku Pizarra', tam / 2, 56);
 
     const diffLabel = DIFFICULTY_CONFIG[state.difficulty].label;
-    ctx.fillStyle = texto;
+    ctx.fillStyle = textoPrincipal;
     ctx.font = '700 24px Montserrat, sans-serif';
     ctx.fillText(`${diffLabel} · ${formatTime(state.seconds)} · ${state.hintsUsed} pistas`, tam / 2, 92);
 
@@ -2625,6 +2638,9 @@
     ctx.lineWidth = 6;
     ctx.strokeRect(x0 - 14, y0 - 14, size + 28, size + 28);
 
+    // Colores por tipo de celda (mismo criterio que en pantalla)
+    const fondoCelda = (r, c) => ((r + c) % 2 === 1 ? celdaAlt : celdaFondo);
+
     for (let r = 0; r < 9; r++) {
       for (let c = 0; c < 9; c++) {
         const x = x0 + c * lado;
@@ -2632,11 +2648,11 @@
         const val = state.board[r][c];
         const isFija = state.initial[r][c] !== 0;
 
-        ctx.fillStyle = val !== 0 ? (isFija ? sup : (tema === 'oscuro' ? '#2C4A52' : '#E8F6F5')) : sup;
+        ctx.fillStyle = fondoCelda(r, c);
         ctx.fillRect(x, y, lado, lado);
 
         // Bordes finos
-        ctx.strokeStyle = tema === 'oscuro' ? '#33456B' : '#D9E4E3';
+        ctx.strokeStyle = bordeCelda;
         ctx.lineWidth = 1;
         ctx.strokeRect(x, y, lado, lado);
 
@@ -2651,7 +2667,7 @@
     }
 
     // Bordes gruesos de los bloques 3x3
-    ctx.strokeStyle = acentoOsc;
+    ctx.strokeStyle = bordeFuerte;
     ctx.lineWidth = 5;
     for (let i = 1; i <= 3; i++) {
       const p = x0 + lado * 3 * i;
@@ -2673,7 +2689,7 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     ctx.fillText('¡Sudoku completado!', tam / 2, y0 + size + 46);
-    ctx.fillStyle = texto;
+    ctx.fillStyle = textoSuave;
     ctx.font = '400 18px Nunito, sans-serif';
     ctx.fillText('capinimx.github.io/capinimx/contenido_web/sudoku-pizarra/', tam / 2, y0 + size + 74);
 
