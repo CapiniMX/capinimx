@@ -47,6 +47,8 @@ Servicios generales: Terapia infantil/adolescentes, Terapia adultos, Estimulaci√
 - **AprendiendoLuk:** https://capinimx.github.io/capinimx/contenido_web/aprendiendo-luk/
 - **Piano + chords + ear trainer:** https://capinimx.github.io/capinimx/contenido_web/musica-ninos/piano-acordes.html
 - **Link corto piano:** https://tinyurl.com/2ymkbm6p
+- **Sudoku Pizarra:** https://capinimx.github.io/capinimx/contenido_web/sudoku-pizarra/ <!-- project: github.com/CapiniMX/capinimx -->
+- **Guia Funciones Ejecutivas:** https://capinimx.github.io/capinimx/contenido_web/presentacion-funciones-ejecutivas/ <!-- project: github.com/CapiniMX/capinimx -->
 
 ## Estructura del repo
 
