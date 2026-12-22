@@ -94,7 +94,15 @@ capinimx/
 - **Compartir por Telegram** → `t.me/share/url?url=<juego>&text=<resultado>`;
   **Enviar a @Capinibot** → `t.me/Capinibot?text=<resultado>` (el bot reenvía a Cris)
 - Compartir por WhatsApp: `wa.me/3411365236?text=<resultado>`
-- Screenshots de los 3 temas: `docs/screenshots/tema-{claro,medio,oscuro}.png`
+- **Panel de configuración de colores** (botón "Colores" en el header): 15 selectores
+  - Fondo de página (superior/inferior, `--fondo-1`/`--fondo-2`), tablero (fondo, alternas,
+    resaltadas, mismo número, seleccionada), líneas y bloques 3×3, números (usuario/fijo),
+    notas, texto, acentos y color de error
+  - Vista previa en vivo, hex visible, botones **Aplicar** y **Restablecer**
+  - Persistido en localStorage `capini-sudoku-colores`; los personalizados sobreviven al
+    cambio de tema, el resto sigue al tema activo
+- Screenshots: `docs/screenshots/tema-{claro,medio,oscuro}.png`,
+  `sudoku-panel-colores.png`, `sudoku-colores-personalizados.png`, `sudoku-tablero-compartido.png`
 
 ## Productos y nombres
 
