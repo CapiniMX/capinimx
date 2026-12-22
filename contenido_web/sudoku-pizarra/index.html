@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudoku Pizarra · CAPINI</title>
+<meta name="description" content="Sudoku con solución única, notas, pistas y cronómetro. App de estimulación cognitiva de CAPINI: Centro de Atención Psicológica Integral y Neurodesarrollo Infantil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     TOKENS DE MARCA CAPINI
+     ============================================================ */
+  :root {
+    --turquesa: #4DB6AC;
+    --rosa: #F48FB1;
+    --texto: #333333;
+    --blanco: #FFFFFF;
+    --rosa-piel: #FDDCCC;
+    --turquesa-cl: #B2DFDB;
+    --gris-claro: #F5F5F5;
+    --turquesa-osc: #00897B;
+    --rosa-osc: #EC407A;
+
+    --borde-celda: #D9E4E3;
+    --sombra: 0 2px 8px rgba(51, 51, 51, .08);
+    --sombra-fuerte: 0 6px 18px rgba(51, 51, 51, .12);
+    --radio: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, var(--turquesa-cl) 0%, var(--gris-claro) 320px);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, .marca-titulo, .titulo-juego {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  }
+
+  button, input, a { font-family: inherit; }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--turquesa-osc);
+    outline-offset: 2px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  header.capini-header {
+    background: var(--blanco);
+    border-bottom: 2px solid var(--turquesa-cl);
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .logo-caja {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 2px solid var(--turquesa-cl);
+    overflow: hidden;
+    background: var(--blanco);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-caja img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .logo-texto {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .5px;
+    color: var(--turquesa-osc);
+    line-height: 1.1;
+  }
+
+  .titulo-juego {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--texto);
+    line-height: 1.15;
+  }
+
+  .subtitulo-juego {
+    font-size: 12px;
+    color: #6b7b7a;
+  }
+
+  .header-acciones {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Selector de dificultad */
+  .dificultad {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--gris-claro);
+    border: 1px solid var(--turquesa-cl);
+    border-radius: 12px;
+  }
+
+  .diff-btn {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--texto);
+    transition: background .15s, color .15s;
+  }
+
+  .diff-btn:hover { background: var(--turquesa-cl); }
+
+  .diff-btn[aria-pressed="true"] {
+    background: var(--blanco);
+    color: var(--turquesa-osc);
+    box-shadow: var(--sombra);
+  }
+
+  /* Botones */
+  .btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform .1s, background .15s, box-shadow .15s;
+    text-decoration: none;
+  }
+
+  .btn:active { transform: scale(.97); }
+
+  .btn-turquesa {
+    background: var(--turquesa);
+    color: var(--blanco);
+    box-shadow: 0 2px 6px rgba(77, 182, 172, .35);
+  }
+
+  .btn-turquesa:hover { background: var(--turquesa-osc); }
+
+  .btn-rosa {
+    background: var(--rosa);
+    color: var(--blanco);
+  }
+
+  .btn-rosa:hover { background: var(--rosa-osc); }
+
+  .btn-blanco {
+    background: var(--blanco);
+    color: var(--turquesa-osc);
+    border: 1px solid var(--turquesa-cl);
+    box-shadow: var(--sombra);
+  }
+
+  .btn-blanco:hover { background: var(--gris-claro); }
+
+  .btn-volver {
+    background: var(--rosa-piel);
+    color: var(--texto);
+  }
+
+  .btn-volver:hover { background: var(--rosa); color: var(--blanco); }
+
+  .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+  /* ============================================================
+     MAIN
+     ============================================================ */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 14px 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .columna-tablero {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .columna-lateral {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  @media (min-width: 900px) {
+    .columna-tablero, .columna-lateral { max-width: 460px; }
+    .columna-lateral { flex: 1 1 320px; max-width: 380px; }
+  }
+
+  /* Barra de estado */
+  .barra-estado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .toggle-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding-right: 4px;
+  }
+
+  .toggle-wrap input {
+    position: absolute;
+    opacity: 0;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .pista-visual {
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--turquesa-cl);
+    position: relative;
+    transition: background .15s;
+    flex: 0 0 auto;
+  }
+
+  .pista-visual::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+    transition: transform .15s;
+  }
+
+  .toggle-wrap input:checked + .pista-visual { background: var(--turquesa); }
+  .toggle-wrap input:checked + .pista-visual::after { transform: translateX(20px); }
+  .toggle-wrap input:focus-visible + .pista-visual {
+    outline: 3px solid var(--turquesa-osc);
+    outline-offset: 2px;
+  }
+
+  .reloj {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blanco);
+    border: 1px solid var(--turquesa-cl);
+    border-radius: 12px;
+    padding: 4px 8px;
+    box-shadow: var(--sombra);
+  }
+
+  .reloj button {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--turquesa-osc);
+  }
+
+  .reloj button:hover { background: var(--gris-claro); }
+  .reloj svg { width: 18px; height: 18px; }
+
+  #timer-display {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--texto);
+  }
+
+  /* Tablero */
+  .tablero-caja {
+    position: relative;
+    width: 100%;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 6px;
+    border: 3px solid var(--turquesa);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .sudoku-board {
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+    border: 2px solid var(--turquesa-osc);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--blanco);
+  }
+
+  .celda {
+    border-right: 1px solid var(--borde-celda);
+    border-bottom: 1px solid var(--borde-celda);
+    background: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: clamp(15px, 4.6vw, 24px);
+    color: var(--texto);
+    padding: 0;
+    transition: background-color .08s linear;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .celda[data-c="8"] { border-right: none; }
+  .celda[data-r="8"] { border-bottom: none; }
+  .celda[data-c="2"], .celda[data-c="5"] { border-right: 2px solid var(--turquesa-osc); }
+  .celda[data-r="2"], .celda[data-r="5"] { border-bottom: 2px solid var(--turquesa-osc); }
+  .celda[data-c="8"][data-r="2"], .celda[data-c="8"][data-r="5"] { border-right: none; }
+  .celda[data-r="8"][data-c="2"], .celda[data-r="8"][data-c="5"] { border-bottom: none; }
+
+  .celda--par { background: var(--gris-claro); }
+  .celda--vecina { background: var(--rosa-piel); }
+  .celda--mismo { background: var(--turquesa-cl); }
+  .celda--seleccionada {
+    background: var(--turquesa);
+    color: var(--blanco);
+    box-shadow: inset 0 0 0 3px var(--turquesa-osc);
+    z-index: 2;
+    position: relative;
+  }
+  .celda--error { background: #FCE4EC; color: var(--rosa-osc); }
+  .celda--seleccionada.celda--error { background: var(--rosa); color: var(--blanco); }
+  .celda--fija { color: var(--texto); }
+  .celda--usuario { color: var(--turquesa-osc); }
+  .celda--usuario.celda--error { color: var(--rosa-osc); }
+  .celda--seleccionada.celda--usuario { color: var(--blanco); }
+
+  /* El error siempre gana: se muestra en rosa-osc */
+  .celda.celda--error { color: var(--rosa-osc); }
+  .celda.celda--seleccionada.celda--error { color: var(--blanco); }
+
+  .celda .num {
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .notas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    pointer-events: none;
+  }
+
+  .notas span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(7px, 2.1vw, 11px);
+    font-weight: 600;
+    color: #7c8b8a;
+    line-height: 1;
+  }
+
+  .notas span.resaltada {
+    color: var(--turquesa-osc);
+    font-weight: 800;
+    background: var(--turquesa-cl);
+    border-radius: 3px;
+  }
+
+  /* Overlay de pausa */
+  .overlay-pausa {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(245, 245, 245, .96);
+    backdrop-filter: blur(3px);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .overlay-pausa .icono-pausa {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--turquesa-cl);
+    color: var(--turquesa-osc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .overlay-pausa .icono-pausa svg { width: 26px; height: 26px; }
+
+  .overlay-pausa h3 { font-size: 18px; font-weight: 700; }
+  .overlay-pausa p { font-size: 14px; color: #5c6b6a; max-width: 280px; }
+
+  /* Banner */
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid;
+    animation: popIn .22s cubic-bezier(.16, 1, .3, 1) forwards;
+  }
+
+  .banner--info { background: #E0F2F1; color: #00695C; border-color: var(--turquesa-cl); }
+  .banner--exito { background: #E8F5E9; color: #1B5E20; border-color: #A5D6A7; }
+  .banner--aviso { background: #FFF8E1; color: #8D6E63; border-color: #FFE0B2; }
+  .banner--error { background: #FCE4EC; color: #AD1457; border-color: var(--rosa); }
+
+  .banner button {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 800;
+    color: inherit;
+    opacity: .75;
+  }
+
+  .banner button:hover { opacity: 1; background: rgba(255,255,255,.6); }
+
+  @keyframes popIn {
+    0% { transform: scale(.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Herramientas */
+  .herramientas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .herramienta {
+    position: relative;
+    min-height: 68px;
+    min-width: 44px;
+    background: var(--blanco);
+    border: 1px solid var(--turquesa-cl);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform .1s, background .15s;
+  }
+
+  .herramienta:hover { background: var(--gris-claro); }
+  .herramienta:active { transform: scale(.96); }
+  .herramienta svg { width: 20px; height: 20px; color: var(--turquesa-osc); }
+  .herramienta .etiqueta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .herramienta--activa {
+    background: #E0F2F1;
+    box-shadow: 0 0 0 2px var(--turquesa) inset;
+  }
+
+  .insignia {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--gris-claro);
+    color: var(--texto);
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .insignia--on { background: var(--turquesa); color: var(--blanco); }
+  .insignia--pista { background: var(--rosa-piel); color: #8E2C4A; }
+
+  /* Teclado numérico */
+  .teclado {
+    background: var(--blanco);
+    border: 1px solid var(--turquesa-cl);
+    border-radius: var(--radio);
+    padding: 12px;
+    box-shadow: var(--sombra);
+  }
+
+  .teclado-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .teclado-titulo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: #7c8b8a;
+  }
+
+  #mode-indicator {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--turquesa-osc);
+  }
+
+  #numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .num-btn {
+    min-height: 48px;
+    min-width: 44px;
+    background: var(--gris-claro);
+    border: 1px solid var(--turquesa-cl);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+    transition: transform .1s, background .15s;
+  }
+
+  .num-btn:hover { background: #E0F2F1; }
+  .num-btn:active { transform: scale(.95); }
+
+  .num-btn .n {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1;
+    color: var(--turquesa-osc);
+  }
+
+  .num-btn .rem-count {
+    font-size: 10px;
+    font-weight: 700;
+    color: #7c8b8a;
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  .num-btn.completo { opacity: .45; }
+
+  .btn-verificar {
+    width: 100%;
+    min-height: 50px;
+    background: var(--turquesa-osc);
+    color: var(--blanco);
+    border-radius: var(--radio);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 3px 8px rgba(0, 137, 123, .3);
+    transition: transform .1s, background .15s;
+  }
+
+  .btn-verificar:hover { background: #00695C; }
+  .btn-verificar:active { transform: scale(.99); }
+  .btn-verificar svg { width: 20px; height: 20px; }
+
+  /* Cómo jugar */
+  .como-jugar {
+    background: var(--blanco);
+    border: 1px solid var(--turquesa-cl);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+  }
+
+  .como-jugar summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--turquesa-osc);
+    list-style: none;
+  }
+
+  .como-jugar summary::-webkit-details-marker { display: none; }
+  .como-jugar summary::after { content: "+"; margin-left: auto; font-size: 18px; }
+  .como-jugar[open] summary::after { content: "–"; }
+
+  .como-jugar .contenido {
+    padding: 0 14px 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .como-jugar ul, .como-jugar ol { padding-left: 20px; margin: 6px 0; }
+  .como-jugar li { margin-bottom: 4px; }
+
+  kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--turquesa-cl);
+    background: var(--gris-claro);
+    font-size: 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--turquesa-osc);
+  }
+
+  /* ============================================================
+     MODAL DE VICTORIA
+     ============================================================ */
+  .modal-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(51, 51, 51, .55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal {
+    background: var(--blanco);
+    border-radius: 22px;
+    max-width: 400px;
+    width: 100%;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(51, 51, 51, .25);
+    border: 2px solid var(--turquesa-cl);
+    animation: popIn .22s cubic-bezier(.16, 1, .3, 1) forwards;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .modal .trofeo {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 10px;
+    border-radius: 18px;
+    background: var(--rosa-piel);
+    color: var(--rosa-osc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal .trofeo svg { width: 32px; height: 32px; }
+
+  .modal h2 { font-size: 22px; font-weight: 800; color: var(--texto); }
+  .modal .sub { font-size: 13.5px; color: #5c6b6a; margin-top: 4px; }
+
+  .leyenda {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+    background: var(--gris-claro);
+    border: 1px solid var(--turquesa-cl);
+    border-radius: var(--radio);
+    padding: 12px;
+  }
+
+  .leyenda .dato {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #7c8b8a;
+  }
+
+  .leyenda .valor {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--turquesa-osc);
+    margin-top: 2px;
+  }
+
+  .modal-acciones { display: flex; flex-direction: column; gap: 8px; }
+  .modal-acciones .btn { width: 100%; }
+
+  .aviso-whatsapp {
+    font-size: 12px;
+    color: #5c6b6a;
+    margin-top: 10px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer.capini-footer {
+    background: var(--blanco);
+    border-top: 2px solid var(--turquesa-cl);
+    padding: 18px 14px 26px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .footer-nombre {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--turquesa-osc);
+  }
+
+  .footer-linea {
+    font-size: 12.5px;
+    color: #6b7b7a;
+    line-height: 1.5;
+  }
+
+  .footer-linea a {
+    color: var(--turquesa-osc);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .footer-linea a:hover { text-decoration: underline; }
+
+  @media (max-width: 480px) {
+    .header-inner { padding: 8px 10px; gap: 8px; }
+    .logo-caja { width: 40px; height: 40px; }
+    .titulo-juego { font-size: 15px; }
+    .subtitulo-juego { display: none; }
+    .diff-btn { padding: 6px 8px; font-size: 12px; min-height: 44px; }
+    main { padding: 12px 10px 22px; }
+    .herramientas { gap: 6px; }
+    .herramienta { min-height: 62px; }
+    .herramienta .etiqueta { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="capini-header">
+  <div class="header-inner">
+    <div class="logo-caja">
+      <img src="../assets/capini-logo.jpg" alt="Logotipo de CAPINI" width="46" height="46">
+    </div>
+    <div>
+      <div class="logo-texto">CAPINI · Creciendo Juntos</div>
+      <h1 class="titulo-juego">Sudoku Pizarra</h1>
+      <p class="subtitulo-juego">Entrenamiento de atención y lógica</p>
+    </div>
+
+    <div class="header-acciones">
+      <div class="dificultad" role="group" aria-label="Nivel de dificultad">
+        <button type="button" class="diff-btn" data-diff="easy" aria-pressed="true" aria-label="Dificultad fácil, 42 pistas">Fácil</button>
+        <button type="button" class="diff-btn" data-diff="medium" aria-pressed="false" aria-label="Dificultad media, 34 pistas">Medio</button>
+        <button type="button" class="diff-btn"" data-diff="hard" aria-pressed="false" aria-label="Dificultad difícil, 27 pistas">Difícil</button>
+      </div>
+      <button type="button" id="btn-new-game" class="btn btn-turquesa" title="Generar una partida nueva">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+        </svg>
+        <span>Nueva</span>
+      </button>
+      <button type="button" id="btn-restart-game" class="btn btn-blanco" title="Reiniciar esta partida desde el inicio">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5a7.5 7.5 0 107.06 10.06M12 4.5V2m0 2.5h2.5"/>
+        </svg>
+        <span>Reiniciar</span>
+      </button>
+      <a class="btn btn-volver" href="https://capinimx.github.io/capinimx/contenido_web/" title="Volver al portal de apps de CAPINI">← Volver a CAPINI</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Columna izquierda: tablero -->
+  <section class="columna-tablero" aria-label="Zona de juego">
+    <div class="barra-estado">
+      <label class="toggle-wrap" for="toggle-auto-errors">
+        <input type="checkbox" id="toggle-auto-errors" checked>
+        <span class="pista-visual" aria-hidden="true"></span>
+        <span>Marcar errores al instante</span>
+      </label>
+
+      <div class="reloj">
+        <button type="button" id="btn-toggle-timer" title="Pausar o reanudar el tiempo" aria-label="Pausar o reanudar el tiempo">
+          <svg id="icon-pause" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <svg id="icon-play" class="hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </button>
+        <span id="timer-display" role="timer" aria-live="off" aria-label="Tiempo transcurrido">00:00</span>
+        <button type="button" id="btn-hide-timer" title="Ocultar o mostrar el reloj" aria-label="Ocultar o mostrar el reloj">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="tablero-caja">
+      <div id="pause-overlay" class="overlay-pausa hidden" role="dialog" aria-modal="true" aria-label="Partida en pausa">
+        <div class="icono-pausa" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3>Partida en pausa</h3>
+        <p>El tablero está oculto para mantener el reto justo.</p>
+        <button type="button" id="btn-resume-overlay" class="btn btn-turquesa">Continuar jugando</button>
+      </div>
+      <div id="sudoku-grid" class="sudoku-board" role="group" aria-label="Tablero de Sudoku de 9 por 9"></div>
+    </div>
+
+    <div id="status-banner" class="banner banner--info hidden" role="status" aria-live="polite">
+      <span id="status-text"></span>
+      <button type="button" id="btn-close-banner" aria-label="Cerrar el mensaje" title="Cerrar mensaje">✕</button>
+    </div>
+  </section>
+
+  <!-- Columna derecha: herramientas -->
+  <aside class="columna-lateral" aria-label="Herramientas del juego">
+    <div class="herramientas">
+      <button type="button" id="btn-undo" class="herramienta" title="Deshacer el último movimiento (Ctrl+Z)" aria-label="Deshacer el último movimiento">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
+        </svg>
+        <span class="etiqueta">Deshacer</span>
+      </button>
+
+      <button type="button" id="btn-erase" class="herramienta" title="Borrar la celda seleccionada" aria-label="Borrar la celda seleccionada">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        <span class="etiqueta">Borrar</span>
+      </button>
+
+      <button type="button" id="btn-notes" class="herramienta" aria-pressed="false" title="Activar o desactivar el modo notas (tecla N)" aria-label="Activar o desactivar el modo notas">
+        <span id="notes-badge" class="insignia">OFF</span>
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+        </svg>
+        <span class="etiqueta">Notas</span>
+      </button>
+
+      <button type="button" id="btn-hint" class="herramienta" title="Pedir una pista (tienes 3)" aria-label="Pedir una pista, tienes 3 disponibles">
+        <span id="hints-badge" class="insignia insignia--pista">3</span>
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+        <span class="etiqueta">Pista</span>
+      </button>
+    </div>
+
+    <div class="teclado">
+      <div class="teclado-cabecera">
+        <span class="teclado-titulo">Teclado</span>
+        <span id="mode-indicator">Modo: Número normal</span>
+      </div>
+      <div id="numpad" role="group" aria-label="Teclado numérico del 1 al 9"></div>
+    </div>
+
+    <button type="button" id="btn-verify" class="btn-verificar" title="Revisar si todo lo capturado es correcto">
+      <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span>Verificar tablero</span>
+    </button>
+
+    <details class="como-jugar">
+      <summary>Cómo jugar</summary>
+      <div class="contenido">
+        <p><strong>Objetivo:</strong> completa el tablero de 9×9 con los números del 1 al 9, de modo que cada fila, cada columna y cada bloque de 3×3 tenga todos los números del 1 al 9 sin repetir.</p>
+        <ul>
+          <li>Los números que aparecen al inicio son fijos y no se pueden borrar.</li>
+          <li>Toca una casilla y elige un número del teclado (o escribe con el teclado físico).</li>
+          <li>Si presionas dos veces el mismo número en una casilla, se quita.</li>
+          <li>Activa <strong>Notas</strong> para apuntar candidatos pequeños dentro de la casilla.</li>
+          <li>Dispones de <strong>3 pistas</strong> por partida y puedes <strong>deshacer</strong> hasta 60 movimientos.</li>
+          <li>Tu partida se guarda sola en este dispositivo: si cierras la página, puedes continuar.</li>
+        </ul>
+        <p><strong>Atajos de teclado</strong></p>
+        <ul>
+          <li><kbd>1</kbd>–<kbd>9</kbd> Escribir número o nota</li>
+          <li><kbd>N</kbd> Activar o desactivar el modo Notas</li>
+          <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> Deshacer</li>
+          <li><kbd>Retroceso</kbd> Borrar la celda</li>
+          <li><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Moverte por la pizarra</li>
+        </ul>
+      </div>
+    </details>
+  </aside>
+</main>
+
+<footer class="capini-footer">
+  <div class="footer-inner">
+    <div class="footer-nombre">CAPINI</div>
+    <p class="footer-linea">Centro de Atención Psicológica Integral y Neurodesarrollo Infantil</p>
+    <p class="footer-linea">
+      WhatsApp: <a href="https://wa.me/5213411365236" title="Escríbenos por WhatsApp al 341 136 5236">341 136 5236</a>
+      &nbsp;·&nbsp; Instagram: <a href="https://instagram.com/CAPINImx" title="Instagram de CAPINI">@CAPINImx</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Modal de victoria -->
+<div id="victory-modal" class="modal-fondo hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+  <div class="modal">
+    <div class="trofeo" aria-hidden="true">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a4 4 0 004 4M17 6h3v1a4 4 0 01-4 4"/>
+      </svg>
+    </div>
+    <h2 id="victory-title">¡Sudoku completado!</h2>
+    <p class="sub">Todas las filas, columnas y bloques de 3×3 están 100% correctos.</p>
+
+    <div class="leyenda">
+      <div>
+        <div class="dato">Dificultad</div>
+        <div class="valor" id="victory-diff">Fácil</div>
+      </div>
+      <div>
+        <div class="dato">Tiempo</div>
+        <div class="valor" id="victory-time">00:00</div>
+      </div>
+      <div>
+        <div class="dato">Pistas</div>
+        <div class="valor" id="victory-hints">0</div>
+      </div>
+    </div>
+
+    <div class="modal-acciones">
+      <button type="button" id="btn-play-again" class="btn btn-turquesa">Jugar otra partida</button>
+      <button type="button" id="btn-share-whatsapp" class="btn btn-rosa" title="Compartir tu resultado por WhatsApp">Compartir por WhatsApp</button>
+      <button type="button" id="btn-close-victory" class="btn btn-blanco">Ver mi tablero resuelto</button>
+    </div>
+    <p class="aviso-whatsapp">Al compartir se abre WhatsApp con el resultado listo para enviar.</p>
+  </div>
+</div>
+
+<script>
+/**
+ * SUDOKU PIZARRA · CAPINI
+ * Generador con solución única, notas, deshacer, pistas, cronómetro,
+ * validación, resaltado inteligente y guardado de la partida.
+ */
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'capini-sudoku-pizarra-v1';
+
+  // Estado global del juego
+  const state = {
+    solution: [],        // Matriz 9x9 con la solución correcta
+    initial: [],         // Matriz 9x9 con los números iniciales (0 = vacío)
+    board: [],           // Matriz 9x9 con el estado actual del usuario
+    notes: [],           // Matriz 9x9 de Sets con candidatos (1..9)
+    history: [],         // Pila para Deshacer (máx. 60)
+    selected: { r: 0, c: 0 },
+    notesMode: false,
+    autoErrors: true,
+    difficulty: 'easy',  // 'easy' | 'medium' | 'hard'
+    hintsLeft: 3,
+    hintsUsed: 0,
+    seconds: 0,
+    timerInterval: null,
+    isPaused: false,
+    isTimerHidden: false,
+    isCompleted: false,
+    verifyHighlights: new Set() // Celdas marcadas tras pulsar "Verificar tablero"
+  };
+
+  const DIFFICULTY_CONFIG = {
+    easy:   { label: 'Fácil',   clues: 42 },
+    medium: { label: 'Medio',   clues: 34 },
+    hard:   { label: 'Difícil', clues: 27 }
+  };
+
+  // Referencias DOM
+  const gridEl = document.getElementById('sudoku-grid');
+  const numpadEl = document.getElementById('numpad');
+  const statusBanner = document.getElementById('status-banner');
+  const statusText = document.getElementById('status-text');
+  const timerDisplay = document.getElementById('timer-display');
+  const pauseOverlay = document.getElementById('pause-overlay');
+  const victoryModal = document.getElementById('victory-modal');
+  const iconPause = document.getElementById('icon-pause');
+  const iconPlay = document.getElementById('icon-play');
+
+  // ==========================================
+  // 1. GENERADOR Y SOLUCIONADOR DE SUDOKU
+  // ==========================================
+
+  function createEmptyMatrix(fillVal = 0) {
+    return Array.from({ length: 9 }, () => Array(9).fill(fillVal));
+  }
+
+  function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function isSafe(grid, row, col, num) {
+    for (let x = 0; x < 9; x++) {
+      if (grid[row][x] === num || grid[x][col] === num) return false;
+    }
+    const startRow = row - (row % 3);
+    const startCol = col - (col % 3);
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        if (grid[startRow + i][startCol + j] === num) return false;
+      }
+    }
+    return true;
+  }
+
+  // Llena un tablero completo válido usando backtracking aleatorio
+  function fillCompleteBoard(grid) {
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (grid[r][c] === 0) {
+          const nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+          for (const num of nums) {
+            if (isSafe(grid, r, c, num)) {
+              grid[r][c] = num;
+              if (fillCompleteBoard(grid)) return true;
+              grid[r][c] = 0;
+            }
+          }
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  // Cuenta soluciones (se detiene al encontrar > 1 para verificar unicidad rápido)
+  function countSolutions(grid, limit = 2) {
+    let count = 0;
+    function solve() {
+      if (count >= limit) return;
+      let emptyR = -1, emptyC = -1;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (grid[r][c] === 0) {
+            emptyR = r;
+            emptyC = c;
+            break;
+          }
+        }
+        if (emptyR !== -1) break;
+      }
+      if (emptyR === -1) {
+        count++;
+        return;
+      }
+      for (let num = 1; num <= 9; num++) {
+        if (isSafe(grid, emptyR, emptyC, num)) {
+          grid[emptyR][emptyC] = num;
+          solve();
+          grid[emptyR][emptyC] = 0;
+          if (count >= limit) return;
+        }
+      }
+    }
+    solve();
+    return count;
+  }
+
+  // Genera un Sudoku con solución única según la cantidad de pistas
+  function generatePuzzle(difficulty) {
+    const solved = createEmptyMatrix(0);
+    fillCompleteBoard(solved);
+
+    const puzzle = solved.map(row => [...row]);
+    const targetClues = DIFFICULTY_CONFIG[difficulty].clues;
+    let currentClues = 81;
+
+    const positions = shuffle(
+      Array.from({ length: 81 }, (_, idx) => ({ r: Math.floor(idx / 9), c: idx % 9 }))
+    );
+
+    for (const { r, c } of positions) {
+      if (currentClues <= targetClues) break;
+      const backup = puzzle[r][c];
+      puzzle[r][c] = 0;
+
+      // Verificar que siga teniendo solución única
+      const copyForCheck = puzzle.map(row => [...row]);
+      if (countSolutions(copyForCheck, 2) !== 1) {
+        puzzle[r][c] = backup; // Restaurar si genera ambigüedad
+      } else {
+        currentClues--;
+      }
+    }
+
+    return { solved, puzzle };
+  }
+
+  // ==========================================
+  // 2. PERSISTENCIA (localStorage)
+  // ==========================================
+
+  function saveGame() {
+    try {
+      const payload = {
+        version: 1,
+        board: state.board,
+        initial: state.initial,
+        solution: state.solution,
+        notes: state.notes.map(row => row.map(set => Array.from(set))),
+        seconds: state.seconds,
+        difficulty: state.difficulty,
+        hintsLeft: state.hintsLeft,
+        hintsUsed: state.hintsUsed,
+        selected: state.selected
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (err) {
+      // Si el navegador bloquea el almacenamiento, el juego sigue funcionando.
+      console.warn('No se pudo guardar la partida:', err.message);
+    }
+  }
+
+  function loadGame() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.board) || data.board.length !== 9) return null;
+      if (!Array.isArray(data.solution) || data.solution.length !== 9) return null;
+      if (!Array.isArray(data.initial) || data.initial.length !== 9) return null;
+      if (!Array.isArray(data.notes) || data.notes.length !== 9) return null;
+      return data;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function clearSavedGame() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* sin almacenamiento */ }
+  }
+
+  // ==========================================
+  // 3. INICIALIZACIÓN Y RENDERIZADO DE UI
+  // ==========================================
+
+  function buildGridDOM() {
+    gridEl.innerHTML = '';
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.dataset.r = r;
+        cell.dataset.c = c;
+        cell.className = 'celda';
+        cell.setAttribute('aria-label', `Fila ${r + 1}, columna ${c + 1}, vacía`);
+        cell.addEventListener('click', () => selectCell(r, c));
+        gridEl.appendChild(cell);
+      }
+    }
+  }
+
+  function buildNumpadDOM() {
+    numpadEl.innerHTML = '';
+    for (let n = 1; n <= 9; n++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.num = n;
+      btn.className = 'num-btn';
+      btn.setAttribute('aria-label', `Poner el número ${n}`);
+      btn.title = `Poner el número ${n}`;
+      btn.innerHTML = `
+        <span class="n">${n}</span>
+        <span class="rem-count">9</span>
+      `;
+      btn.addEventListener('click', () => handleNumberInput(n));
+      numpadEl.appendChild(btn);
+    }
+  }
+
+  function startNewGame(diff = state.difficulty) {
+    state.difficulty = diff;
+    const { solved, puzzle } = generatePuzzle(diff);
+
+    state.solution = solved;
+    state.initial = puzzle.map(row => [...row]);
+    state.board = puzzle.map(row => [...row]);
+    state.notes = Array.from({ length: 9 }, () =>
+      Array.from({ length: 9 }, () => new Set())
+    );
+    state.history = [];
+    state.hintsLeft = 3;
+    state.hintsUsed = 0;
+    state.isCompleted = false;
+    state.isPaused = false;
+    state.verifyHighlights.clear();
+
+    // Seleccionar la primera celda vacía por comodidad
+    let foundEmpty = false;
+    for (let r = 0; r < 9 && !foundEmpty; r++) {
+      for (let c = 0; c < 9 && !foundEmpty; c++) {
+        if (state.initial[r][c] === 0) {
+          state.selected = { r, c };
+          foundEmpty = true;
+        }
+      }
+    }
+
+    hideBanner();
+    victoryModal.classList.add('hidden');
+    pauseOverlay.classList.add('hidden');
+    updateDifficultyButtons();
+    updateHintsBadge();
+    resetTimer();
+    renderBoard();
+    saveGame();
+  }
+
+  // Reinicia la MISMA partida: vuelve a las pistas iniciales y limpia el reloj.
+  function restartCurrentGame() {
+    if (!state.initial.length) return;
+    state.board = state.initial.map(row => [...row]);
+    state.notes = Array.from({ length: 9 }, () =>
+      Array.from({ length: 9 }, () => new Set())
+    );
+    state.history = [];
+    state.hintsLeft = 3;
+    state.hintsUsed = 0;
+    state.isCompleted = false;
+    state.isPaused = false;
+    state.verifyHighlights.clear();
+
+    let foundEmpty = false;
+    for (let r = 0; r < 9 && !foundEmpty; r++) {
+      for (let c = 0; c < 9 && !foundEmpty; c++) {
+        if (state.initial[r][c] === 0) {
+          state.selected = { r, c };
+          foundEmpty = true;
+        }
+      }
+    }
+
+    hideBanner();
+    victoryModal.classList.add('hidden');
+    pauseOverlay.classList.add('hidden');
+    updateHintsBadge();
+    resetTimer();
+    renderBoard();
+    saveGame();
+    showBanner('Partida reiniciada. ¡Tú puedes!', 'info');
+  }
+
+  // Restaura la partida guardada (si existe) al abrir la app.
+  function restoreSavedGame() {
+    const data = loadGame();
+    if (!data) return false;
+
+    state.solution = data.solution.map(row => row.map(Number));
+    state.initial = data.initial.map(row => row.map(Number));
+    state.board = data.board.map(row => row.map(Number));
+    state.notes = Array.from({ length: 9 }, (_, r) =>
+      Array.from({ length: 9 }, (_, c) => new Set(
+        (data.notes[r] && data.notes[r][c]) ? data.notes[r][c].map(Number) : []
+      ))
+    );
+    state.difficulty = DIFFICULTY_CONFIG[data.difficulty] ? data.difficulty : 'easy';
+    state.seconds = Number(data.seconds) || 0;
+    state.hintsLeft = typeof data.hintsLeft === 'number' ? data.hintsLeft : 3;
+    state.hintsUsed = typeof data.hintsUsed === 'number' ? data.hintsUsed : 0;
+    state.selected = (data.selected && typeof data.selected.r === 'number')
+      ? { r: data.selected.r, c: data.selected.c }
+      : { r: 0, c: 0 };
+    state.history = [];
+    state.isCompleted = false;
+    state.isPaused = false;
+    state.verifyHighlights.clear();
+
+    hideBanner();
+    victoryModal.classList.add('hidden');
+    pauseOverlay.classList.add('hidden');
+    updateDifficultyButtons();
+    updateHintsBadge();
+    resetTimer(state.seconds);
+    renderBoard();
+
+    // Si la partida guardada ya estaba terminada, mostramos la pantalla de victoria
+    let completo = true;
+    for (let r = 0; r < 9 && completo; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (state.board[r][c] !== state.solution[r][c]) { completo = false; break; }
+      }
+    }
+    if (completo) {
+      triggerVictory();
+    } else {
+      showBanner('Recuperamos tu partida guardada. ¡Sigue donde la dejaste!', 'info');
+    }
+    return true;
+  }
+
+  // ==========================================
+  // 4. LÓGICA DE INTERACCIÓN Y VALIDACIÓN
+  // ==========================================
+
+  function selectCell(r, c) {
+    if (state.isPaused) return;
+    state.selected = { r, c };
+    renderBoard();
+  }
+
+  function saveSnapshot() {
+    state.history.push({
+      board: state.board.map(row => [...row]),
+      notes: state.notes.map(row => row.map(set => new Set(set)))
+    });
+    if (state.history.length > 60) state.history.shift();
+  }
+
+  function undo() {
+    if (state.isPaused || state.isCompleted || state.history.length === 0) return;
+    const prev = state.history.pop();
+    state.board = prev.board;
+    state.notes = prev.notes;
+    state.verifyHighlights.clear();
+    hideBanner();
+    renderBoard();
+  }
+
+  function eraseCell() {
+    if (state.isPaused || state.isCompleted) return;
+    const { r, c } = state.selected;
+    if (state.initial[r][c] !== 0) return; // No se borran números iniciales
+
+    if (state.board[r][c] === 0 && state.notes[r][c].size === 0) return;
+
+    saveSnapshot();
+    state.board[r][c] = 0;
+    state.notes[r][c].clear();
+    state.verifyHighlights.delete(`${r}-${c}`);
+    hideBanner();
+    renderBoard();
+  }
+
+  function handleNumberInput(num) {
+    if (state.isPaused || state.isCompleted) return;
+    const { r, c } = state.selected;
+
+    // Si es celda fija, ignorar edición
+    if (state.initial[r][c] !== 0) return;
+
+    saveSnapshot();
+    state.verifyHighlights.clear();
+    hideBanner();
+
+    if (state.notesMode) {
+      // Si había un número grande puesto, lo quitamos para poner notas
+      if (state.board[r][c] !== 0) {
+        state.board[r][c] = 0;
+      }
+      if (state.notes[r][c].has(num)) {
+        state.notes[r][c].delete(num);
+      } else {
+        state.notes[r][c].add(num);
+      }
+    } else {
+      // Modo número normal: si toca el mismo número que ya puso, lo quita
+      if (state.board[r][c] === num) {
+        state.board[r][c] = 0;
+      } else {
+        state.board[r][c] = num;
+        state.notes[r][c].clear();
+        // Limpiar automáticamente ese candidato en fila, columna y bloque 3x3
+        cleanPeerNotes(r, c, num);
+      }
+    }
+
+    renderBoard();
+    checkAutoCompletion();
+  }
+
+  function cleanPeerNotes(row, col, num) {
+    const startR = row - (row % 3);
+    const startC = col - (col % 3);
+    for (let i = 0; i < 9; i++) {
+      state.notes[row][i].delete(num);
+      state.notes[i][col].delete(num);
+    }
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        state.notes[startR + i][startC + j].delete(num);
+      }
+    }
+  }
+
+  function useHint() {
+    if (state.isPaused || state.isCompleted) return;
+    if (state.hintsLeft <= 0) {
+      showBanner('Ya usaste tus 3 pistas en esta partida.', 'warning');
+      return;
+    }
+
+    const { r, c } = state.selected;
+    // Si la celda seleccionada ya es correcta, buscar la primera celda vacía o incorrecta
+    let targetR = r, targetC = c;
+    if (state.initial[targetR][targetC] !== 0 || state.board[targetR][targetC] === state.solution[targetR][targetC]) {
+      let found = false;
+      for (let i = 0; i < 9 && !found; i++) {
+        for (let j = 0; j < 9 && !found; j++) {
+          if (state.board[i][j] !== state.solution[i][j]) {
+            targetR = i;
+            targetC = j;
+            found = true;
+          }
+        }
+      }
+      if (!found) return;
+    }
+
+    saveSnapshot();
+    const correctVal = state.solution[targetR][targetC];
+    state.board[targetR][targetC] = correctVal;
+    state.notes[targetR][targetC].clear();
+    cleanPeerNotes(targetR, targetC, correctVal);
+    state.selected = { r: targetR, c: targetC };
+    state.hintsLeft--;
+    state.hintsUsed++;
+    updateHintsBadge();
+    showBanner(`Pista aplicada: el número correcto en Fila ${targetR + 1}, Columna ${targetC + 1} es ${correctVal}.`, 'info');
+    renderBoard();
+    checkAutoCompletion();
+  }
+
+  // Detecta conflictos directos (repetidos en fila, columna o bloque) o contra la solución
+  function getCellConflicts() {
+    const conflicts = new Set();
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const val = state.board[r][c];
+        if (val === 0) continue;
+
+        // Verificar duplicados en fila, columna o bloque 3x3
+        let hasDuplicate = false;
+        for (let k = 0; k < 9; k++) {
+          if (k !== c && state.board[r][k] === val) hasDuplicate = true;
+          if (k !== r && state.board[k][c] === val) hasDuplicate = true;
+        }
+        const sr = r - (r % 3), sc = c - (c % 3);
+        for (let i = 0; i < 3; i++) {
+          for (let j = 0; j < 3; j++) {
+            const rr = sr + i, cc = sc + j;
+            if ((rr !== r || cc !== c) && state.board[rr][cc] === val) {
+              hasDuplicate = true;
+            }
+          }
+        }
+
+        // Si es celda editable, también verificamos si difiere de la solución única
+        const isWrongValue = (state.initial[r][c] === 0 && val !== state.solution[r][c]);
+
+        if (hasDuplicate || isWrongValue) {
+          conflicts.add(`${r}-${c}`);
+        }
+      }
+    }
+    return conflicts;
+  }
+
+  // Botón "Verificar tablero": revisa el estado actual
+  function verifyBoard() {
+    if (state.isPaused) return;
+    const conflicts = getCellConflicts();
+    state.verifyHighlights = conflicts;
+    renderBoard();
+
+    let emptyCount = 0;
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (state.board[r][c] === 0) emptyCount++;
+      }
+    }
+
+    if (conflicts.size > 0) {
+      showBanner(`Se encontraron ${conflicts.size} celda(s) con error o repetidas (marcadas en rosa).`, 'error');
+    } else if (emptyCount > 0) {
+      showBanner(`¡Vas excelente! Todo lo que llevas puesto hasta ahora es correcto. Faltan ${emptyCount} casillas.`, 'success');
+    } else {
+      triggerVictory();
+    }
+  }
+
+  function checkAutoCompletion() {
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (state.board[r][c] !== state.solution[r][c]) return;
+      }
+    }
+    triggerVictory();
+  }
+
+  function triggerVictory() {
+    state.isCompleted = true;
+    clearInterval(state.timerInterval);
+    document.getElementById('victory-diff').textContent = DIFFICULTY_CONFIG[state.difficulty].label;
+    document.getElementById('victory-time').textContent = formatTime(state.seconds);
+    document.getElementById('victory-hints').textContent = String(state.hintsUsed);
+    victoryModal.classList.remove('hidden');
+    clearSavedGame();
+    saveGame();
+  }
+
+  // ==========================================
+  // 5. ACTUALIZACIÓN VISUAL DEL TABLERO
+  // ==========================================
+
+  function renderBoard() {
+    const { r: selR, c: selC } = state.selected;
+    const selectedVal = state.board[selR][selC];
+    const selBoxR = Math.floor(selR / 3);
+    const selBoxC = Math.floor(selC / 3);
+
+    const conflicts = getCellConflicts();
+    const showRealtimeErrors = state.autoErrors;
+
+    const cells = gridEl.children;
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const idx = r * 9 + c;
+        const cell = cells[idx];
+        if (!cell) continue;
+        const val = state.board[r][c];
+        const isInitial = state.initial[r][c] !== 0;
+        const key = `${r}-${c}`;
+
+        const isSelected = (r === selR && c === selC);
+        const isSameRowOrCol = (r === selR || c === selC);
+        const isSameBox = (Math.floor(r / 3) === selBoxR && Math.floor(c / 3) === selBoxC);
+        const isSameNumber = (selectedVal !== 0 && val === selectedVal);
+
+        const isConflict = conflicts.has(key) && (showRealtimeErrors || state.verifyHighlights.has(key));
+
+        // Clases de la celda
+        cell.className = 'celda';
+        if (isInitial) cell.classList.add('celda--fija');
+        else if (val !== 0) cell.classList.add('celda--usuario');
+
+        if (isSelected) {
+          cell.classList.add('celda--seleccionada');
+        } else if (isConflict) {
+          cell.classList.add('celda--error');
+        } else if (isSameNumber) {
+          cell.classList.add('celda--mismo');
+        } else if (isSameRowOrCol || isSameBox) {
+          cell.classList.add('celda--vecina');
+        }
+
+        // Contenido de la celda: número o notas 3x3
+        if (val !== 0) {
+          cell.innerHTML = `<span class="num">${val}</span>`;
+        } else if (state.notes[r][c].size > 0) {
+          let notesHTML = '<div class="notas">';
+          for (let n = 1; n <= 9; n++) {
+            const hasNote = state.notes[r][c].has(n);
+            const highlightNote = hasNote && selectedVal === n ? 'resaltada' : '';
+            notesHTML += `<span class="${highlightNote}">${hasNote ? n : ''}</span>`;
+          }
+          notesHTML += '</div>';
+          cell.innerHTML = notesHTML;
+        } else {
+          cell.innerHTML = '';
+        }
+
+        // Descripción accesible de la celda
+        let desc = `Fila ${r + 1}, columna ${c + 1}`;
+        if (isInitial) desc += `, número fijo ${val}`;
+        else if (val !== 0) desc += `, tu número ${val}`;
+        else if (state.notes[r][c].size > 0) desc += `, notas ${Array.from(state.notes[r][c]).sort((a, b) => a - b).join(', ')}`;
+        else desc += ', vacía';
+        if (isConflict) desc += ', con error';
+        cell.setAttribute('aria-label', desc);
+      }
+    }
+
+    updateNumpadCounters();
+    saveGame();
+  }
+
+  function updateNumpadCounters() {
+    const counts = Array(10).fill(0);
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const val = state.board[r][c];
+        if (val >= 1 && val <= 9) counts[val]++;
+      }
+    }
+
+    const buttons = numpadEl.querySelectorAll('.num-btn');
+    buttons.forEach(btn => {
+      const n = Number(btn.dataset.num);
+      const remaining = Math.max(0, 9 - counts[n]);
+      const remSpan = btn.querySelector('.rem-count');
+      remSpan.textContent = remaining === 0 ? '✓' : remaining;
+      btn.classList.toggle('completo', remaining === 0);
+      btn.setAttribute('aria-label', `Poner el número ${n}. Faltan ${remaining}`);
+    });
+  }
+
+  // ==========================================
+  // 6. CONTROLES AUXILIARES (NOTAS, RELOJ, ETC.)
+  // ==========================================
+
+  function toggleNotesMode() {
+    state.notesMode = !state.notesMode;
+    const btn = document.getElementById('btn-notes');
+    const badge = document.getElementById('notes-badge');
+    const indicator = document.getElementById('mode-indicator');
+
+    if (state.notesMode) {
+      btn.classList.add('herramienta--activa');
+      btn.setAttribute('aria-pressed', 'true');
+      badge.textContent = 'ON';
+      badge.className = 'insignia insignia--on';
+      indicator.textContent = 'Modo: Notas (lápiz)';
+    } else {
+      btn.classList.remove('herramienta--activa');
+      btn.setAttribute('aria-pressed', 'false');
+      badge.textContent = 'OFF';
+      badge.className = 'insignia';
+      indicator.textContent = 'Modo: Número normal';
+    }
+  }
+
+  function updateDifficultyButtons() {
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.diff === state.difficulty));
+    });
+  }
+
+  function updateHintsBadge() {
+    const badge = document.getElementById('hints-badge');
+    badge.textContent = state.hintsLeft;
+    document.getElementById('btn-hint').setAttribute(
+      'aria-label',
+      `Pedir una pista, te quedan ${state.hintsLeft}`
+    );
+  }
+
+  function formatTime(totalSecs) {
+    const mins = Math.floor(totalSecs / 60).toString().padStart(2, '0');
+    const secs = (totalSecs % 60).toString().padStart(2, '0');
+    return `${mins}:${secs}`;
+  }
+
+  function resetTimer(startSeconds = 0) {
+    clearInterval(state.timerInterval);
+    state.seconds = Math.max(0, Number(startSeconds) || 0);
+    timerDisplay.textContent = formatTime(state.seconds);
+    iconPause.classList.remove('hidden');
+    iconPlay.classList.add('hidden');
+
+    state.timerInterval = setInterval(() => {
+      if (!state.isPaused && !state.isCompleted) {
+        state.seconds++;
+        timerDisplay.textContent = formatTime(state.seconds);
+      }
+    }, 1000);
+  }
+
+  function togglePause() {
+    if (state.isCompleted) return;
+    state.isPaused = !state.isPaused;
+    if (state.isPaused) {
+      pauseOverlay.classList.remove('hidden');
+      iconPause.classList.add('hidden');
+      iconPlay.classList.remove('hidden');
+    } else {
+      pauseOverlay.classList.add('hidden');
+      iconPause.classList.remove('hidden');
+      iconPlay.classList.add('hidden');
+    }
+    saveGame();
+  }
+
+  function showBanner(msg, type = 'info') {
+    const styles = {
+      info:    'banner--info',
+      success: 'banner--exito',
+      warning: 'banner--aviso',
+      error:   'banner--error'
+    };
+    statusBanner.className = `banner ${styles[type] || styles.info}`;
+    statusText.textContent = msg;
+    statusBanner.classList.remove('hidden');
+  }
+
+  function hideBanner() {
+    statusBanner.classList.add('hidden');
+  }
+
+  // ==========================================
+  // 7. EVENTOS DE BOTONES Y TECLADO FÍSICO
+  // ==========================================
+
+  document.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => startNewGame(btn.dataset.diff));
+  });
+
+  document.getElementById('btn-new-game').addEventListener('click', () => startNewGame(state.difficulty));
+  document.getElementById('btn-restart-game').addEventListener('click', restartCurrentGame);
+  document.getElementById('btn-undo').addEventListener('click', undo);
+  document.getElementById('btn-erase').addEventListener('click', eraseCell);
+  document.getElementById('btn-notes').addEventListener('click', toggleNotesMode);
+  document.getElementById('btn-hint').addEventListener('click', useHint);
+  document.getElementById('btn-verify').addEventListener('click', verifyBoard);
+  document.getElementById('btn-close-banner').addEventListener('click', hideBanner);
+
+  document.getElementById('toggle-auto-errors').addEventListener('change', (e) => {
+    state.autoErrors = e.target.checked;
+    renderBoard();
+  });
+
+  document.getElementById('btn-toggle-timer').addEventListener('click', togglePause);
+  document.getElementById('btn-resume-overlay').addEventListener('click', togglePause);
+  document.getElementById('btn-hide-timer').addEventListener('click', () => {
+    state.isTimerHidden = !state.isTimerHidden;
+    timerDisplay.classList.toggle('hidden', state.isTimerHidden);
+  });
+
+  document.getElementById('btn-play-again').addEventListener('click', () => startNewGame(state.difficulty));
+  document.getElementById('btn-close-victory').addEventListener('click', () => victoryModal.classList.add('hidden'));
+
+  document.getElementById('btn-share-whatsapp').addEventListener('click', () => {
+    const diffLabel = DIFFICULTY_CONFIG[state.difficulty].label;
+    const texto = `¡Terminé el Sudoku Pizarra de CAPINI! 🧩\n\nDificultad: ${diffLabel}\nTiempo: ${formatTime(state.seconds)}\nPistas usadas: ${state.hintsUsed}\n\n¿Tú puedes resolverlo? Juega en https://capinimx.github.io/capinimx/contenido_web/sudoku-pizarra/`;
+    window.open(`https://wa.me/3411365236?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  });
+
+  // Soporte completo para teclado físico
+  document.addEventListener('keydown', (e) => {
+    if (state.isPaused) return;
+    const { r, c } = state.selected;
+
+    if (e.key >= '1' && e.key <= '9') {
+      e.preventDefault();
+      handleNumberInput(Number(e.key));
+    } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+      e.preventDefault();
+      eraseCell();
+    } else if (e.key.toLowerCase() === 'n') {
+      e.preventDefault();
+      toggleNotesMode();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      undo();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectCell((r + 8) % 9, c);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectCell((r + 1) % 9, c);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      selectCell(r, (c + 8) % 9);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      selectCell(r, (c + 1) % 9);
+    }
+  });
+
+  // Arranque inicial
+  buildGridDOM();
+  buildNumpadDOM();
+  if (!restoreSavedGame()) {
+    startNewGame('easy');
+  }
+})();
+</script>
+</body>
+</html>
