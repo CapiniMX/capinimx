@@ -128,6 +128,22 @@ capinimx/
 
 **Specs comunes:** 3m × 1m, horizontal, lona vinílica exteriores, ≥150 DPI real, legible a 5-10m.
 **Docs completos:** `docs/BRIEF_LONAS.md` · `docs/BRAND_CAPINIMX.md` · `docs/PROMPTS_CLAUDE_DESIGN.md`
+**Brief de IQ (vigente):** `docs/BRIEF-LONA-IQ.md` (22-dic-2026)
+
+### Lona IQ — datos duros medidos
+- `assets/banners/iq/` tiene **tarjeta 30×10 cm** (`@page 300mm 100mm`), NO la lona 3×1 m
+- **150 DPI sobre 3000 mm = 17 717 px de ancho ⇒ `deviceScaleFactor` ≈ 7.5**
+  (`capture-banners.js` usa 2 ⇒ las capturas actuales quedan en **40 DPI**, 27% del mínimo)
+- Neutralizar el auto-escalado antes de capturar: `#banner{transform:none !important}`
+- PDF a la imprenta: `preferCSSPageSize:true` y **sin** `width`/`height`
+- **Problemas detectados en los 3 banners IQ:**
+  - El **logo NO carga** en ninguna variante (`capini_logo_compact.png` / `_t.png` / `.png` no existen) → `naturalWidth: 0`
+  - El **QR se baja de `api.qrserver.com`** al renderizar (se cae sin internet)
+  - Logo de origen 500×500 **no alcanza** para lona de 3 m (33.9 DPI al escalarlo)
+  - Falta dirección completa y horario en el bloque `.loc`
+- Logo bueno: `assets/logo/capini-logo-transparent.png` (500×500) · QR local: `assets/wa-links/wa-link-uxx5er.png` (300×300)
+- QR del IQ verificado → `wa.link/uxx5er` → WhatsApp `5213411365236` con texto "Me interesa saber el IQ de mi hijo/hija!"
+- **Pendiente con Ana:** precio de la evaluación de IQ (define el ROI vs $20k), formato primero, puntos del pueblo, logo en alta resolución
 
 ## Audiencias
 
