@@ -101,8 +101,14 @@ capinimx/
   - Vista previa en vivo, hex visible, botones **Aplicar** y **Restablecer**
   - Persistido en localStorage `capini-sudoku-colores`; los personalizados sobreviven al
     cambio de tema, el resto sigue al tema activo
+- **La imagen del tablero compartido (canvas 1080×1080) usa los colores personalizados**:
+  lee todo del CSS vivo, sin valores hardcodeados del tema
+  - Screenshot: `docs/screenshots/sudoku-imagen-personalizada.png`
+  - El tablero en pantalla muestra damero (`.celda--par` sí se aplica, 40 de 81 celdas)
+  - `.celda--vecina` usa `--tablero-vecina` (antes usaba `--rosa-tenue`, control inerte)
 - Screenshots: `docs/screenshots/tema-{claro,medio,oscuro}.png`,
-  `sudoku-panel-colores.png`, `sudoku-colores-personalizados.png`, `sudoku-tablero-compartido.png`
+  `sudoku-panel-colores.png`, `sudoku-colores-personalizados.png`, `sudoku-tablero-compartido.png`,
+  `sudoku-imagen-personalizada.png`, `sudoku-movil-oscuro.png`, `sudoku-desktop-oscuro.png`
 
 ## Productos y nombres
 
