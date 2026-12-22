@@ -67,6 +67,20 @@ capinimx/
 └── .gitignore                  ← DS_Store, logs, node_modules
 ```
 
+## Bot de Telegram (Capinibot) <!-- project: github.com/CapiniMX/capinimx -->
+
+- Script: `~/clawd/bots/capinibot.py` — Token en el propio archivo
+- **Servicio persistente (launchd):** `~/Library/LaunchAgents/com.capini.capinibot.plist`
+  (KeepAlive + RunAtLoad). Logs: `~/clawd/logs/capinibot.out.log` / `.err.log`
+  Reiniciar: `launchctl kickstart -k gui/$(id -u)/com.capini.capinibot`
+  Python: `~/clawd/venv/bin/python3` (PTB 22.6)
+- **Owner chat ID (Cris):** 862965710 — ahí se reenvían los resultados que los niños comparten
+- Comandos: `/start` `/musica` `/sudoku` `/web` `/descargar` `/info` `/noticias`
+- **Sudoku Pizarra integrada:** comando `/sudoku` + botón de menú. El bot detecta el
+  resultado compartido (deep link `t.me/Capinibot?text=`) y lo reenvía a Cris.
+- **Trampa conocida:** el texto del usuario se escapa con `html.escape()` y se manda con
+  `parse_mode="HTML"`. Crudo con Markdown, un `_` o `*` del niño rompe el send (HTTP 400).
+
 ## Productos y nombres
 
 - **CAPINI** = marca del centro psicológico de Ana (Centro de Atención **Psicológica** Integral y Neurodesarrollo Infantil)
