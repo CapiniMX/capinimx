@@ -172,7 +172,30 @@ que esto es algo que **debe** hacer por su hijo — sin culpa ni presión agresi
 
 ## 6. 🔴 PROBLEMAS DETECTADOS (arréglalos antes de imprimir)
 
-### 6.1 — EL LOGO NO EXISTE en los 3 banners IQ ❌ CRÍTICO
+### 6.0 — RESUELTO: la lona 3×1 m ya está armada ✅
+
+**Archivo:** `assets/banners/iq/Lona-IQ-3x1.html`
+**PDF de imprenta:** `assets/banners/iq/Lona-IQ-3x1.pdf` (MediaBox 3000×1000 mm exactos)
+**PNG 150 DPI:** 18000×6000 px = **152.4 DPI** (guardado fuera del repo por peso:
+`~/clawd/banners-salida/Lona-IQ-3x1-150dpi.png`)
+
+Lo que se resolvió:
+- **Logo vectorizado**: `assets/logo/capini-icono.svg` (y `capini-icono-blanco.svg`),
+  generado con **potrace** desde el PNG oficial. Es el ícono de las manos con el
+  cerebro rosa, trazado en Bezier: nitido a cualquier resolución.
+  El wordmark "CAPINI" + "Creciendo Juntos" se compone **en texto** (Montserrat +
+  Mulish), así que también es vectorial.
+- **QR local en alta resolución**: `assets/wa-links/wa-link-uxx5er-hi.png` (2400×2400)
+- **Dirección completa y horario** agregados al bloque de contacto
+- El **logo SVG sigue siendo vectorial en el PDF** (verificado: 0 imágenes del logo,
+  solo la foto del QR rasterizada)
+
+> ⚠️ **El wordmark del logo oficial NO se vectorizó**: el "CAPINI" del logo tiene
+> textura *distress* y el "Creciendo Juntos" es *script*, imposible de reproducir
+> fielmente con trazado automático. Por eso el wordmark se compuso **en texto**.
+> **Si Ana tiene el logo en vector (AI/EPS/SVG), úsalo en lugar de esta composición.**
+
+### 6.1 — EL LOGO NO EXISTE en los 3 banners IQ ❌ CRÍTICO → YA ARREGLADO
 
 Cada variante apunta a un archivo que **no está en el repo**:
 
@@ -188,8 +211,9 @@ Lo que sí existe:
 - `assets/logo/capini-logo-transparent.png` — 500×500, fondo transparente ✅
 - `assets/logo/capini-logo.png` — 500×500, fondo blanco ✅
 
-**Arreglo:** apuntar los 3 a `../../logo/capini-logo-transparent.png` (ruta relativa
-desde `assets/banners/iq/` → `assets/logo/`).
+**Arreglo aplicado:** los 3 apuntan ahora a `../../logo/capini-logo-transparent.png`
+(ruta relativa desde `assets/banners/iq/` → `assets/logo/`). Verificado: 0 imágenes
+rotas en las 3 variantes.
 
 ⚠️ **El logo es de 500×500 px.** A 150 DPI sobre una lona de 3 m, un logo de
 ~300 px de ancho en el diseño mide 300/2400 × 3000 mm = **375 mm reales**, y 500 px
@@ -215,9 +239,12 @@ img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=520x520&margin=0&qzo
 Riesgos: sin internet la lona sale **sin QR**, y la API puede caerse justo cuando
 necesitas regenerar el diseño.
 
-**Arreglo:** usar el QR local `assets/wa-links/wa-link-uxx5er.png` (300×300, ya
-versionado en git). Para lona de 3 m, 300 px de origen tampoco alcanzan → **generar el
-QR a ≥1200 px** con el destino embebido y guardarlo en el repo.
+**Arreglo aplicado:** los 3 banners usan ahora el QR local
+`assets/wa-links/wa-link-uxx5er.png` (300×300). Para la lona de 3 m se generó además
+`assets/wa-links/wa-link-uxx5er-hi.png` (2400×2400, con `error_correction=H`).
+
+El QR **decodifica desde la captura de la lona renderizada** (verificado con pyzbar
+sobre el PNG de 4800×1600): devuelve `https://wa.link/uxx5er`.
 
 Destino verificado del QR del IQ:
 ```
@@ -235,6 +262,32 @@ El bloque `.loc` dice solo "Tamazula de Gordiano, Jal.". Si sobra espacio:
 El skill `capini-print-banners` lo pide como checklist. El script
 `assets/banners/add-logo-qr.js` **no es idempotente** y **no aplica a los banners IQ**
 (sólo a los 5 de `capini-psicologia/`). **Para los banners IQ, edita el HTML a mano.**
+
+### 6.5 — La lona NO usa el script `add-logo-qr.js`
+
+La lona 3×1 m (`Lona-IQ-3x1.html`) trae el ícono y el QR **directos en el markup**
+(`<img src="../../logo/capini-icono.svg">` y `<img src="../../wa-links/wa-link-uxx5er-hi.png">`),
+sin script. No corras `add-logo-qr.js` sobre ella.
+
+---
+
+## 6.6 — Cómo se generó el logo vectorizado
+
+`docs/vectorize-logo.py` (requiere `potrace`: `brew install potrace`).
+
+```bash
+cd docs && python3 vectorize-logo.py
+```
+
+Trampas de potrace que costaron tiempo (no las repitas):
+1. **`-b` es el flag del backend**, no "background": `potrace -b svg ...` (no `-b pbm`).
+2. **potrace espera NEGRO = figura.** Si guardas la máscara con la figura en blanco,
+   sale un bloque negro.
+3. **El `<g transform>` de potrace es obligatorio.** Sus coordenadas van multiplicadas
+   ×10 con la Y volteada; si extraes solo los `d` de los `<path>` y pierdes el
+   `<g>`, las curvas salen volteadas y fuera de lugar.
+4. potrace emite `<g transform="translate(0,H) scale(s,-s)">` — hay que conservarlo
+   tal cual en el SVG final.
 
 ---
 
