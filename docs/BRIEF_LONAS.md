@@ -89,6 +89,11 @@ Empático pero directo. No clínico ni frío. Cercano, como habla la gente del p
 ## LONA 2: EVALUACIONES DE IQ (COEFICIENTE INTELECTUAL)
 > Ubicación: Pueblo (punto estratégico)
 > **⭐ SERVICIO ESTRELLA — Mayor potencial de ROI**
+>
+> 📄 **Brief completo y vigente: [`BRIEF-LONA-IQ.md`](BRIEF-LONA-IQ.md)** (22/Dic/2026)
+> Incluye: decisión de formato (lona 3×1 m vs tarjeta 30×10 cm), resolución real
+> medida (150 DPI ⇒ `deviceScaleFactor` ~7.5, los scripts actuales dan 40 DPI),
+> y 4 problemas detectados en los banners IQ existentes.
 
 ### Objetivo
 Generar curiosidad y convertir en citas. Este es el servicio más lucrativo.

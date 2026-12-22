@@ -4,6 +4,10 @@
 
 ## LONA 2: EVALUACIONES DE IQ (Servicio estrella)
 
+> 📄 Ver [`BRIEF-LONA-IQ.md`](BRIEF-LONA-IQ.md) antes de usar este prompt: ahí está la
+> decisión de formato (lona 3×1 m vs tarjeta 30×10 cm), la resolución real medida y
+> los problemas detectados en los banners IQ existentes.
+
 ### Prompt:
 
 Diseña un banner publicitario profesional para imprimir en lona vinílica de exteriores. Proporción 3:1 (3 metros de ancho x 1 metro de alto, horizontal).
