@@ -81,6 +81,21 @@ capinimx/
 - **Trampa conocida:** el texto del usuario se escapa con `html.escape()` y se manda con
   `parse_mode="HTML"`. Crudo con Markdown, un `_` o `*` del niño rompe el send (HTTP 400).
 
+## Sudoku Pizarra (web app) <!-- project: github.com/CapiniMX/capinimx -->
+
+- Ruta: `contenido_web/sudoku-pizarra/index.html` (un solo archivo, vanilla, sin build)
+- **3 temas de color** vía `data-tema` en `<html>`: **claro** (default), **medio** (crema cálido), **oscuro** (azul noche)
+  - Persistidos en localStorage `capini-sudoku-tema`; aplicados en `<head>` para evitar parpadeo
+  - El CSS usa variables semánticas (`--superficie`, `--tablero`, `--tablero-alt`, `--tablero-vecina`,
+    `--tablero-mismo`, `--tablero-sel`, `--texto-suave`, `--borde-tenue`, `--borde-fuerte`, `--acento`,
+    `--acento-osc`, `--on-acento`, `--error-fondo`, `--error-texto`, `--overlay-fondo`)
+  - En oscuro: turquesa de usuario `#7FD8CF` y error `#FF8FAB` (legibles sobre fondo oscuro)
+- Partida guardada en localStorage `capini-sudoku-pizarra-v1` (tablero, notas, solución, segundos, dificultad, pistas)
+- **Compartir por Telegram** → `t.me/share/url?url=<juego>&text=<resultado>`;
+  **Enviar a @Capinibot** → `t.me/Capinibot?text=<resultado>` (el bot reenvía a Cris)
+- Compartir por WhatsApp: `wa.me/3411365236?text=<resultado>`
+- Screenshots de los 3 temas: `docs/screenshots/tema-{claro,medio,oscuro}.png`
+
 ## Productos y nombres
 
 - **CAPINI** = marca del centro psicológico de Ana (Centro de Atención **Psicológica** Integral y Neurodesarrollo Infantil)
