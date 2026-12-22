@@ -33,7 +33,9 @@
     --rosa-osc: #EC407A;
 
     /* --- Semanticos: TEMA CLARO (por defecto) --- */
-    --fondo-gradiente: linear-gradient(180deg, var(--turquesa-cl) 0%, #F5F5F5 320px);
+    --fondo-1: #B2DFDB;
+    --fondo-2: #F5F5F5;
+    --fondo-gradiente: linear-gradient(180deg, var(--fondo-1) 0%, var(--fondo-2) 320px);
     --superficie: #FFFFFF;      /* paneles, botones, tarjetas */
     --tablero: #FFFFFF;         /* celda vacia */
     --tablero-alt: #F5F5F5;     /* celda par / superficie suave */
@@ -41,6 +43,7 @@
     --tablero-mismo: #B2DFDB;   /* celda con el mismo numero */
     --tablero-sel: #4DB6AC;     /* celda seleccionada */
     --texto: #333333;
+    --texto-principal: #333333;
     --texto-suave: #6B7B7A;
     --borde-celda: #D9E4E3;
     --borde-tenue: #B2DFDB;
@@ -63,7 +66,9 @@
 
   /* --- TEMA MEDIO: calido, crema, contraste intermedio --- */
   html[data-tema="medio"] {
-    --fondo-gradiente: linear-gradient(180deg, #E4D9C6 0%, #F3EADB 320px);
+    --fondo-1: #E4D9C6;
+    --fondo-2: #F3EADB;
+    --fondo-gradiente: linear-gradient(180deg, var(--fondo-1) 0%, var(--fondo-2) 320px);
     --superficie: #FBF5EA;
     --tablero: #FBF5EA;
     --tablero-alt: #F0E6D4;
@@ -71,6 +76,7 @@
     --tablero-mismo: #CFE0D4;
     --tablero-sel: #6FA89F;
     --texto: #4A3B2A;
+    --texto-principal: #4A3B2A;
     --texto-suave: #7C6A55;
     --borde-celda: #E1D4BF;
     --borde-tenue: #CFC0A6;
@@ -92,7 +98,9 @@
 
   /* --- TEMA OSCURO: noche, numeros claros, acentos visibles --- */
   html[data-tema="oscuro"] {
-    --fondo-gradiente: linear-gradient(180deg, #1B2A44 0%, #0E1524 320px);
+    --fondo-1: #1B2A44;
+    --fondo-2: #0E1524;
+    --fondo-gradiente: linear-gradient(180deg, var(--fondo-1) 0%, var(--fondo-2) 320px);
     --superficie: #1E2C45;
     --tablero: #1E2C45;
     --tablero-alt: #243351;
@@ -100,6 +108,7 @@
     --tablero-mismo: #2C4A52;
     --tablero-sel: #4DB6AC;
     --texto: #E8EEF5;
+    --texto-principal: #E8EEF5;
     --texto-suave: #A7B4C6;
     --borde-celda: #33456B;
     --borde-tenue: #2C3E5C;
@@ -129,7 +138,7 @@
   body {
     font-family: 'Nunito', 'Segoe UI', sans-serif;
     background: var(--fondo-gradiente);
-    color: var(--texto);
+    color: var(--texto-principal);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -1028,6 +1037,153 @@
 
   .envoltura-tema { position: relative; }
 
+  /* ============================================================
+     PANEL DE CONFIGURACION DE COLORES
+     ============================================================ */
+  .btn-config {
+    background: var(--superficie);
+    color: var(--acento-osc);
+    border: 1px solid var(--borde-tenue);
+    box-shadow: var(--sombra);
+  }
+
+  .btn-config:hover { background: var(--tablero-alt); }
+  .btn-config svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+  .panel-config {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(0, 0, 0, .45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .panel-config.abierto { display: flex; }
+
+  .panel-config-caja {
+    background: var(--superficie);
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    box-shadow: var(--sombra-fuerte);
+    padding: 18px 16px 22px;
+  }
+
+  @media (min-width: 640px) {
+    .panel-config { align-items: center; padding: 20px; }
+    .panel-config-caja { border-radius: 20px; }
+  }
+
+  .panel-config-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .panel-config-cabecera h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--texto);
+  }
+
+  .panel-config-cerrar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--tablero-alt);
+    color: var(--texto);
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-config-cerrar:hover { background: var(--acento-tenue); }
+
+  .grupo-config { margin-bottom: 16px; }
+
+  .grupo-config-titulo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--texto-suave);
+    margin-bottom: 8px;
+  }
+
+  .fila-color {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--borde-tenue);
+  }
+
+  .fila-color:last-child { border-bottom: none; }
+
+  .fila-color label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--texto);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .fila-color .hex {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--texto-suave);
+    min-width: 62px;
+    text-align: right;
+  }
+
+  input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--borde-tenue);
+    border-radius: 10px;
+    background: none;
+    cursor: pointer;
+    padding: 2px;
+  }
+
+  input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 7px;
+  }
+
+  .panel-config-acciones {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px solid var(--borde-tenue);
+  }
+
+  .panel-config-acciones .btn { flex: 1 1 auto; }
+
+  .nota-config {
+    font-size: 11.5px;
+    color: var(--texto-suave);
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+
   @media (max-width: 480px) {
     .header-inner { padding: 8px 10px; gap: 8px; }
     .logo-caja { width: 40px; height: 40px; }
@@ -1081,6 +1237,13 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 000 18z" fill="currentColor" stroke="none"/>
           </svg>
           <span class="tema-texto" id="tema-texto">Tema: Claro</span>
+        </button>
+        <button type="button" id="btn-config" class="btn btn-config" aria-haspopup="dialog" aria-label="Configurar colores" title="Configurar colores">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+          <span>Colores</span>
         </button>
         <div id="tema-menu" class="tema-menu" role="menu" aria-label="Temas de color">
           <button type="button" class="tema-opcion" role="menuitemradio" aria-checked="true" data-tema="claro">
@@ -1236,6 +1399,109 @@
     </p>
   </div>
 </footer>
+
+<!-- Panel de configuración de colores -->
+<div id="panel-config" class="panel-config" role="dialog" aria-modal="true" aria-labelledby="titulo-config">
+  <div class="panel-config-caja">
+    <div class="panel-config-cabecera">
+      <h2 id="titulo-config">Configurar colores</h2>
+      <button type="button" id="btn-cerrar-config" class="panel-config-cerrar" aria-label="Cerrar configuración" title="Cerrar">✕</button>
+    </div>
+
+    <div class="grupo-config">
+      <p class="grupo-config-titulo">Fondo de la página</p>
+      <div class="fila-color">
+        <label for="cfg-fondo">Fondo superior</label>
+        <span class="hex" id="hex-fondo">#B2DFDB</span>
+        <input type="color" id="cfg-fondo" value="#B2DFDB">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-fondo2">Fondo inferior</label>
+        <span class="hex" id="hex-fondo2">#F5F5F5</span>
+        <input type="color" id="cfg-fondo2" value="#F5F5F5">
+      </div>
+    </div>
+
+    <div class="grupo-config">
+      <p class="grupo-config-titulo">Tablero</p>
+      <div class="fila-color">
+        <label for="cfg-tablero">Fondo de las casillas</label>
+        <span class="hex" id="hex-tablero">#FFFFFF</span>
+        <input type="color" id="cfg-tablero" value="#FFFFFF">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-tablero-alt">Casillas alternas</label>
+        <span class="hex" id="hex-tablero-alt">#F5F5F5</span>
+        <input type="color" id="cfg-tablero-alt" value="#F5F5F5">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-tablero-vecina">Casillas resaltadas</label>
+        <span class="hex" id="hex-tablero-vecina">#FDDCCC</span>
+        <input type="color" id="cfg-tablero-vecina" value="#FDDCCC">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-tablero-mismo">Casillas del mismo número</label>
+        <span class="hex" id="hex-tablero-mismo">#B2DFDB</span>
+        <input type="color" id="cfg-tablero-mismo" value="#B2DFDB">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-tablero-sel">Casilla seleccionada</label>
+        <span class="hex" id="hex-tablero-sel">#4DB6AC</span>
+        <input type="color" id="cfg-tablero-sel" value="#4DB6AC">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-borde">Líneas del tablero</label>
+        <span class="hex" id="hex-borde">#D9E4E3</span>
+        <input type="color" id="cfg-borde" value="#D9E4E3">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-borde-fuerte">Bloques 3×3</label>
+        <span class="hex" id="hex-borde-fuerte">#00897B</span>
+        <input type="color" id="cfg-borde-fuerte" value="#00897B">
+      </div>
+    </div>
+
+    <div class="grupo-config">
+      <p class="grupo-config-titulo">Números y textos</p>
+      <div class="fila-color">
+        <label for="cfg-num-usuario">Números que pones tú</label>
+        <span class="hex" id="hex-num-usuario">#00897B</span>
+        <input type="color" id="cfg-num-usuario" value="#00897B">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-num-fijo">Números fijos</label>
+        <span class="hex" id="hex-num-fijo">#333333</span>
+        <input type="color" id="cfg-num-fijo" value="#333333">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-notas">Notas pequeñas</label>
+        <span class="hex" id="hex-notas">#6B7B7A</span>
+        <input type="color" id="cfg-notas" value="#6B7B7A">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-texto">Texto general</label>
+        <span class="hex" id="hex-texto">#333333</span>
+        <input type="color" id="cfg-texto" value="#333333">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-acento">Botones y acentos</label>
+        <span class="hex" id="hex-acento">#4DB6AC</span>
+        <input type="color" id="cfg-acento" value="#4DB6AC">
+      </div>
+      <div class="fila-color">
+        <label for="cfg-error">Error / mensaje mal</label>
+        <span class="hex" id="hex-error">#EC407A</span>
+        <input type="color" id="cfg-error" value="#EC407A">
+      </div>
+    </div>
+
+    <div class="panel-config-acciones">
+      <button type="button" id="btn-config-limpiar" class="btn btn-blanco">Restablecer</button>
+      <button type="button" id="btn-config-aplicar" class="btn btn-turquesa">Aplicar</button>
+    </div>
+    <p class="nota-config">Los colores se guardan en este dispositivo. Si cambias de tema (Claro, Medio u Oscuro) se conservan tus colores personalizados.</p>
+  </div>
+</div>
 
 <!-- Modal de victoria -->
 <div id="victory-modal" class="modal-fondo hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
@@ -2150,6 +2416,151 @@
   } catch (err) {
     aplicarTema('claro', false);
   }
+
+  // ── Panel de configuracion de colores ─────────────────────
+  const CONFIG_KEY = 'capini-sudoku-colores';
+
+  // Cada control del panel escribe sobre una variable CSS
+  const CAMPOS_COLOR = [
+    { id: 'cfg-fondo',         var: '--fondo-1',        hex: 'hex-fondo',        def: '#B2DFDB' },
+    { id: 'cfg-fondo2',        var: '--fondo-2',        hex: 'hex-fondo2',       def: '#F5F5F5' },
+    { id: 'cfg-tablero',       var: '--tablero',        hex: 'hex-tablero',      def: '#FFFFFF' },
+    { id: 'cfg-tablero-alt',  var: '--tablero-alt',    hex: 'hex-tablero-alt',  def: '#F5F5F5' },
+    { id: 'cfg-tablero-vecina',var:'--tablero-vecina', hex: 'hex-tablero-vecina',def: '#FDDCCC' },
+    { id: 'cfg-tablero-mismo', var: '--tablero-mismo',  hex: 'hex-tablero-mismo', def: '#B2DFDB' },
+    { id: 'cfg-tablero-sel',   var: '--tablero-sel',    hex: 'hex-tablero-sel',   def: '#4DB6AC' },
+    { id: 'cfg-borde',         var: '--borde-celda',    hex: 'hex-borde',        def: '#D9E4E3' },
+    { id: 'cfg-borde-fuerte',  var: '--borde-fuerte',   hex: 'hex-borde-fuerte', def: '#00897B' },
+    { id: 'cfg-num-usuario',   var: '--acento-osc',     hex: 'hex-num-usuario',  def: '#00897B' },
+    { id: 'cfg-num-fijo',      var: '--texto',          hex: 'hex-num-fijo',     def: '#333333' },
+    { id: 'cfg-notas',         var: '--texto-suave',    hex: 'hex-notas',        def: '#6B7B7A' },
+    { id: 'cfg-texto',         var: '--texto-principal',hex: 'hex-texto',        def: '#333333' },
+    { id: 'cfg-acento',        var: '--acento',         hex: 'hex-acento',       def: '#4DB6AC' },
+    { id: 'cfg-error',         var: '--error-texto',    hex: 'hex-error',        def: '#EC407A' },
+  ];
+
+  const panelConfig = document.getElementById('panel-config');
+  const btnConfig = document.getElementById('btn-config');
+
+  function leerColoresGuardados() {
+    try {
+      const raw = localStorage.getItem(CONFIG_KEY);
+      if (!raw) return {};
+      const o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : {};
+    } catch (err) { return {}; }
+  }
+
+  function guardarColores(objeto) {
+    try { localStorage.setItem(CONFIG_KEY, JSON.stringify(objeto)); } catch (err) { /* sin almacenamiento */ }
+  }
+
+  function aplicarColores(objeto) {
+    const raiz = document.documentElement;
+    CAMPOS_COLOR.forEach(c => {
+      const valor = objeto[c.var];
+      if (valor) raiz.style.setProperty(c.var, valor);
+      else raiz.style.removeProperty(c.var);
+    });
+  }
+
+  function refrescarPanel() {
+    const guardados = leerColoresGuardados();
+    CAMPOS_COLOR.forEach(c => {
+      const input = document.getElementById(c.id);
+      const hexEl = document.getElementById(c.hex);
+      if (!input || !hexEl) return;
+      // Si no hay color guardado, mostrar el valor actual del tema
+      const actual = guardados[c.var]
+        || getComputedStyle(document.documentElement).getPropertyValue(c.var).trim()
+        || c.def;
+      input.value = normalizarHex(actual);
+      hexEl.textContent = input.value.toUpperCase();
+    });
+    // Guardar los valores de partida para detectar que cambio el usuario
+    valoresIniciales = CAMPOS_COLOR.map(c => document.getElementById(c.id).value);
+  }
+
+  let valoresIniciales = [];
+
+  function normalizarHex(v) {
+    let h = (v || '').trim();
+    if (h.startsWith('#')) {
+      if (h.length === 4) h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3];
+      return h.slice(0, 7);
+    }
+    if (/^[0-9a-fA-F]{6}$/.test(h)) return '#' + h;
+    if (/^[0-9a-fA-F]{3}$/.test(h)) return '#' + h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return '#000000';
+  }
+
+  function abrirPanel() {
+    refrescarPanel();
+    panelConfig.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrarPanel() {
+    panelConfig.classList.remove('abierto');
+    document.body.style.overflow = '';
+  }
+
+  if (btnConfig && panelConfig) {
+    btnConfig.addEventListener('click', abrirPanel);
+    document.getElementById('btn-cerrar-config').addEventListener('click', cerrarPanel);
+    panelConfig.addEventListener('click', (e) => {
+      if (e.target === panelConfig) cerrarPanel();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panelConfig.classList.contains('abierto')) cerrarPanel();
+    });
+
+    // Vista previa en vivo mientras se mueve el color
+    CAMPOS_COLOR.forEach(c => {
+      const input = document.getElementById(c.id);
+      const hexEl = document.getElementById(c.hex);
+      if (!input) return;
+      input.addEventListener('input', () => {
+        hexEl.textContent = input.value.toUpperCase();
+        document.documentElement.style.setProperty(c.var, input.value);
+      });
+    });
+
+    document.getElementById('btn-config-aplicar').addEventListener('click', () => {
+      const guardados = leerColoresGuardados();
+      const objeto = {};
+      let cambios = 0;
+      CAMPOS_COLOR.forEach((c, i) => {
+        const input = document.getElementById(c.id);
+        if (!input) return;
+        // Solo se guardan los campos que el usuario cambio en este panel
+        if (input.value === valoresIniciales[i]) return;
+        objeto[c.var] = input.value;
+        cambios++;
+      });
+
+      if (cambios === 0) {
+        // No cambio nada: se cierra sin tocar los colores guardados
+        cerrarPanel();
+        return;
+      }
+
+      const final = Object.assign({}, guardados, objeto);
+      guardarColores(final);
+      aplicarColores(final);
+      cerrarPanel();
+    });
+
+    document.getElementById('btn-config-limpiar').addEventListener('click', () => {
+      // Restablecer: borra lo guardado y vuelve a seguir al tema
+      guardarColores({});
+      aplicarColores({});
+      refrescarPanel();
+    });
+  }
+
+  // Aplicar los colores guardados al cargar (despues del tema)
+  aplicarColores(leerColoresGuardados());
 
   // ── Compartir ────────────────────────────────────────────
   function textoResultado() {
