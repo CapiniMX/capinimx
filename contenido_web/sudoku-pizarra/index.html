@@ -905,6 +905,16 @@
     margin-top: 10px;
   }
 
+  .aviso-imagen {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 6px;
+    min-height: 16px;
+  }
+
+  .aviso-imagen--ok { color: var(--acento-osc); font-weight: 700; }
+  .aviso-imagen--error { color: var(--error-texto); font-weight: 700; }
+
   /* ============================================================
      FOOTER
      ============================================================ */
@@ -1255,6 +1265,12 @@
 
     <div class="modal-acciones">
       <button type="button" id="btn-play-again" class="btn btn-turquesa">Jugar otra partida</button>
+      <button type="button" id="btn-share-imagen" class="btn btn-turquesa" title="Compartir la imagen de mi tablero completado">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4"/>
+        </svg>
+        <span>Compartir mi tablero</span>
+      </button>
       <button type="button" id="btn-share-whatsapp" class="btn btn-rosa" title="Compartir tu resultado por WhatsApp">Compartir por WhatsApp</button>
       <button type="button" id="btn-share-telegram" class="btn btn-telegram" title="Compartir tu resultado por Telegram">
         <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1262,7 +1278,7 @@
         </svg>
         <span>Compartir por Telegram</span>
       </button>
-      <a id="btn-share-capinibot" class="btn btn-capinibot" href="https://t.me/Capinibot" target="_blank" rel="noopener" title="Enviar tu resultado a @Capinibot">
+      <a id="btn-share-capinibot" class="btn btn-capinibot" href="https://t.me/Capinibot" target="_blank" rel="noopener" title="Enviar tu tablero a @Capinibot">
         <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21.94 4.3 19.2 19.1c-.2 1-.8 1.25-1.6.78l-4.42-3.26-2.13 2.05c-.24.24-.43.43-.86.43l.3-4.6 8.37-7.57c.36-.32-.08-.5-.56-.18L6.53 13.1 1.9 11.7c-1.02-.32-1.04-1.02.21-1.5l19.3-7.45c.9-.33 1.68.2 1.53 1.55z"/>
         </svg>
@@ -1271,6 +1287,7 @@
       <button type="button" id="btn-close-victory" class="btn btn-blanco">Ver mi tablero resuelto</button>
     </div>
     <p class="aviso-whatsapp">Al compartir se abre WhatsApp o Telegram con el resultado listo para enviar. Con <strong>@Capinibot</strong> el resultado nos llega directo a CAPINI.</p>
+    <p class="aviso-imagen" id="aviso-imagen" role="status" aria-live="polite"></p>
   </div>
 </div>
 
@@ -2140,6 +2157,189 @@
     return `🧩 ¡Terminé mi Sudoku Pizarra de CAPINI! ⏱️ ${formatTime(state.seconds)} · ${diffLabel} · ${state.hintsUsed} pistas. ¿Tú puedes resolverlo? Juega en ${JUEGO_URL}`;
   }
 
+  // ── Imagen del tablero completado ────────────────────────
+  function colorCss(nombre) {
+    return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
+  }
+
+  function dibujarTableroCompletado() {
+    const tam = 1080;
+    const margen = 96;
+    const lado = (tam - margen * 2) / 9;
+    const cv = document.createElement('canvas');
+    cv.width = tam;
+    cv.height = tam;
+    const ctx = cv.getContext('2d');
+
+    const acento = colorCss('--acento') || '#4DB6AC';
+    const acentoOsc = colorCss('--acento-osc') || '#00897B';
+    const texto = colorCss('--texto') || '#333333';
+    const fondo = colorCss('--fondo-gradiente');
+    const sup = colorCss('--superficie') || '#FFFFFF';
+    const rosa = colorCss('--rosa') || '#F48FB1';
+    const tema = document.documentElement.getAttribute('data-tema') || 'claro';
+
+    // Fondo
+    if (tema === 'oscuro') {
+      ctx.fillStyle = '#0E1524';
+      ctx.fillRect(0, 0, tam, tam);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, 0, tam);
+      g.addColorStop(0, tema === 'medio' ? '#E4D9C6' : '#B2DFDB');
+      g.addColorStop(0.42, tema === 'medio' ? '#F3EADB' : '#F5F5F5');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, tam, tam);
+    }
+
+    // Encabezado de marca
+    ctx.fillStyle = acentoOsc;
+    ctx.font = '800 34px Montserrat, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CAPINI · Sudoku Pizarra', tam / 2, 56);
+
+    const diffLabel = DIFFICULTY_CONFIG[state.difficulty].label;
+    ctx.fillStyle = texto;
+    ctx.font = '700 24px Montserrat, sans-serif';
+    ctx.fillText(`${diffLabel} · ${formatTime(state.seconds)} · ${state.hintsUsed} pistas`, tam / 2, 92);
+
+    // Tablero
+    const x0 = margen;
+    const y0 = 116;
+    const size = lado * 9;
+
+    ctx.fillStyle = sup;
+    ctx.fillRect(x0 - 14, y0 - 14, size + 28, size + 28);
+
+    ctx.strokeStyle = acento;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(x0 - 14, y0 - 14, size + 28, size + 28);
+
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const x = x0 + c * lado;
+        const y = y0 + r * lado;
+        const val = state.board[r][c];
+        const isFija = state.initial[r][c] !== 0;
+
+        ctx.fillStyle = val !== 0 ? (isFija ? sup : (tema === 'oscuro' ? '#2C4A52' : '#E8F6F5')) : sup;
+        ctx.fillRect(x, y, lado, lado);
+
+        // Bordes finos
+        ctx.strokeStyle = tema === 'oscuro' ? '#33456B' : '#D9E4E3';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, lado, lado);
+
+        if (val !== 0) {
+          ctx.fillStyle = isFija ? texto : acentoOsc;
+          ctx.font = `700 ${Math.round(lado * 0.62)}px Montserrat, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(val), x + lado / 2, y + lado / 2 + lado * 0.02);
+        }
+      }
+    }
+
+    // Bordes gruesos de los bloques 3x3
+    ctx.strokeStyle = acentoOsc;
+    ctx.lineWidth = 5;
+    for (let i = 1; i <= 3; i++) {
+      const p = x0 + lado * 3 * i;
+      ctx.beginPath();
+      ctx.moveTo(p, y0);
+      ctx.lineTo(p, y0 + size);
+      ctx.stroke();
+      const q = y0 + lado * 3 * i;
+      ctx.beginPath();
+      ctx.moveTo(x0, q);
+      ctx.lineTo(x0 + size, q);
+      ctx.stroke();
+    }
+    ctx.strokeRect(x0, y0, size, size);
+
+    // Pie
+    ctx.fillStyle = acentoOsc;
+    ctx.font = '700 22px Montserrat, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('¡Sudoku completado!', tam / 2, y0 + size + 46);
+    ctx.fillStyle = texto;
+    ctx.font = '400 18px Nunito, sans-serif';
+    ctx.fillText('capinimx.github.io/capinimx/contenido_web/sudoku-pizarra/', tam / 2, y0 + size + 74);
+
+    return cv;
+  }
+
+  function nombreArchivo() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `sudoku-capini-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
+  }
+
+  function aviso(texto, tipo) {
+    const el = document.getElementById('aviso-imagen');
+    if (!el) return;
+    el.textContent = texto || '';
+    el.className = 'aviso-imagen' + (tipo ? ' aviso-imagen--' + tipo : '');
+  }
+
+  async function compartirImagen(destino) {
+    const btn = document.getElementById('btn-share-imagen');
+    try {
+      const cv = dibujarTableroCompletado();
+      const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('No se pudo generar la imagen');
+
+      const file = new File([blob], nombreArchivo(), { type: 'image/png' });
+      const texto = textoResultado();
+
+      // Web Share API con archivos: abre la hoja de compartir del sistema
+      // con la imagen del tablero ya adjunta (WhatsApp, Telegram, etc.)
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        if (destino === 'capinibot') {
+          // Intenta ir directo al chat del bot con la imagen adjunta
+          await navigator.share({ files: [file], text: texto, target: 'Capinibot' });
+        } else {
+          await navigator.share({ files: [file], text: texto });
+        }
+        aviso('¡Tablero compartido!', 'ok');
+        return true;
+      }
+
+      // Respaldo 1: si es destino Capinibot, abro su chat con el texto
+      if (destino === 'capinibot') {
+        window.open(`https://t.me/Capinibot?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+        aviso('Se abrió el chat de @Capinibot. Adjunta la imagen que se descargó.', 'ok');
+        descargarImagen(blob);
+        return true;
+      }
+
+      // Respaldo 2: descarga la imagen para compartirla a mano
+      descargarImagen(blob);
+      aviso('Se descargó la imagen de tu tablero. Ahora compártela donde quieras.', 'ok');
+      return true;
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        aviso('Compartir cancelado.', '');
+        return false;
+      }
+      aviso('No se pudo compartir la imagen en este navegador.', 'error');
+      return false;
+    }
+  }
+
+  function descargarImagen(blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombreArchivo();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  document.getElementById('btn-share-imagen').addEventListener('click', () => compartirImagen());
+
   document.getElementById('btn-share-whatsapp').addEventListener('click', () => {
     const texto = textoResultado();
     window.open(`https://wa.me/3411365236?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
@@ -2151,8 +2351,9 @@
   });
 
   document.getElementById('btn-share-capinibot').addEventListener('click', (e) => {
-    const texto = textoResultado();
-    e.currentTarget.href = `https://t.me/Capinibot?text=${encodeURIComponent(texto)}`;
+    // Se manda la imagen del tablero, no solo el texto
+    e.preventDefault();
+    compartirImagen('capinibot');
   });
 
   // Soporte completo para teclado físico
