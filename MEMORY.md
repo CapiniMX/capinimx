@@ -47,6 +47,7 @@ Servicios generales: Terapia infantil/adolescentes, Terapia adultos, Estimulaci�
 - **AprendiendoLuk:** https://capinimx.github.io/capinimx/contenido_web/aprendiendo-luk/
 - **Piano + chords + ear trainer:** https://capinimx.github.io/capinimx/contenido_web/musica-ninos/piano-acordes.html
 - **Link corto piano:** https://tinyurl.com/2ymkbm6p
+- **Galería de lonas:** https://capinimx.github.io/capinimx/contenido_web/lonas-iq/ <!-- project: github.com/CapiniMX/capinimx -->
 - **Sudoku Pizarra:** https://capinimx.github.io/capinimx/contenido_web/sudoku-pizarra/ <!-- project: github.com/CapiniMX/capinimx -->
 - **Guia Funciones Ejecutivas:** https://capinimx.github.io/capinimx/contenido_web/presentacion-funciones-ejecutivas/ <!-- project: github.com/CapiniMX/capinimx -->
 
@@ -129,6 +130,14 @@ capinimx/
 **Specs comunes:** 3m × 1m, horizontal, lona vinílica exteriores, ≥150 DPI real, legible a 5-10m.
 **Docs completos:** `docs/BRIEF_LONAS.md` · `docs/BRAND_CAPINIMX.md` · `docs/PROMPTS_CLAUDE_DESIGN.md`
 **Brief de IQ (vigente):** `docs/BRIEF-LONA-IQ.md` (22-dic-2026)
+
+### Galería de lonas (web)
+- Ruta: `contenido_web/lonas-iq/index.html` — vanilla, sin build, 4 piezas en preview
+- Imágenes: `lona-3x1.png`, `tarjeta-{turquesa,rosa,degradado}.png` (optimizadas ≤1600px)
+- Enlace en el **pie del lobby** como "Materiales impresos" (no es una app infantil)
+- Link al PDF de imprenta: `../../assets/banners/iq/Lona-IQ-3x1.pdf` (sí lo sirve Pages)
+- **GitHub Pages tarda ~2 min en redesplegar** tras el push: si da 404, revisar
+  `gh run list` antes de asumir que está roto
 
 ### Lona IQ — datos duros medidos
 - ✅ **Lona 3×1 m ARMADA**: `assets/banners/iq/Lona-IQ-3x1.html`
