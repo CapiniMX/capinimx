@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lonas CAPINI — IQ y Psychology — Vista previa</title>
+<meta name="description" content="Vista previa de las lonas y tarjetas impresas de CAPINI: evaluación de coeficiente intelectual (Wechsler) y Psychology." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --turquesa: #4DB6AC;
+    --turquesa-claro: #B2DFDB;
+    --turquesa-osc: #00897B;
+    --rosa: #F48FB1;
+    --rosa-piel: #FDDCCC;
+    --negro: #333333;
+    --blanco: #FFFFFF;
+    --gris-claro: #F5F5F5;
+    --radio: 14px;
+    --sombra: 0 4px 16px rgba(51, 51, 51, .10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--negro);
+    background: linear-gradient(180deg, var(--turquesa-claro) 0%, var(--gris-claro) 340px);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+  header {
+    background: var(--blanco);
+    border-bottom: 4px solid var(--turquesa);
+    padding: 18px 0;
+  }
+  header .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .marca { display: flex; align-items: center; gap: 12px; }
+  .marca img { width: 58px; height: auto; display: block; }
+  .marca .n { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 27px; letter-spacing: 2px; color: var(--turquesa-osc); line-height: 1; }
+  .marca .t { font-size: 15px; color: #6B7B7A; font-style: italic; }
+  .volver {
+    margin-left: auto; text-decoration: none; font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 14px; color: var(--turquesa-osc);
+    border: 2px solid var(--turquesa); border-radius: 999px; padding: 9px 18px;
+  }
+  .volver:hover { background: var(--turquesa); color: var(--blanco); }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(26px, 5vw, 44px);
+    color: var(--negro); margin: 34px 0 6px; line-height: 1.1;
+  }
+  h1 span { color: var(--turquesa-osc); }
+  .intro { font-size: 17px; color: #5d6b6a; margin-bottom: 30px; max-width: 780px; }
+
+  .ficha {
+    background: var(--blanco); border-radius: var(--radio); padding: 18px 22px;
+    box-shadow: var(--sombra); margin-bottom: 34px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 22px;
+  }
+  .ficha div { display: flex; flex-direction: column; gap: 3px; }
+  .ficha b { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #8b9a99; font-family: 'Montserrat', sans-serif; }
+  .ficha span { font-size: 15px; color: var(--negro); font-weight: 700; }
+
+  .pieza { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); overflow: hidden; margin-bottom: 34px; }
+  .pieza-cab {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 16px 22px; border-bottom: 1px solid #e6ecec;
+  }
+  .pieza-cab h2 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 21px; color: var(--negro); }
+  .chip {
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11.5px;
+    letter-spacing: .8px; text-transform: uppercase; border-radius: 999px; padding: 6px 13px;
+    background: var(--rosa-piel); color: #8E2C4A;
+  }
+  .chip.turq { background: #E0F2F1; color: var(--turquesa-osc); }
+  .pieza-cab .med { margin-left: auto; font-size: 13px; color: #7c8b8a; }
+  .pieza img { width: 100%; display: block; background: #eef2f2; }
+
+  .notas { padding: 16px 22px; font-size: 15px; color: #55605f; }
+  .notas b { color: var(--negro); }
+  .notas ul { margin: 8px 0 0 20px; }
+  .notas li { margin-bottom: 5px; }
+
+  .descargas { display: flex; gap: 10px; flex-wrap: wrap; padding: 0 22px 20px; }
+  .descargas a {
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
+    text-decoration: none; border-radius: 999px; padding: 10px 18px;
+    background: var(--turquesa); color: var(--blanco);
+  }
+  .descargas a.sec { background: transparent; color: var(--turquesa-osc); border: 2px solid var(--turquesa); }
+
+  footer {
+    text-align: center; padding: 26px 18px; font-size: 14px; color: #6b7b7a;
+    border-top: 1px solid #dfe8e8; margin-top: 12px;
+  }
+  footer strong { color: var(--turquesa-osc); font-family: 'Montserrat', sans-serif; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="marca">
+        <img src="../assets/capini-logo.jpg" alt="CAPINI" />
+        <div>
+          <div class="n">CAPINI</div>
+          <div class="t">Creciendo Juntos</div>
+        </div>
+      </div>
+      <a class="volver" href="../">&larr; Volver a CAPINI</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h1>Materiales impresos <span>CAPINI</span></h1>
+    <p class="intro">Vista previa de las piezas de la campana. Sirven como referencia de diseño y como muestra para la imprenta. Los archivos originales (HTML, PDF y PNG de alta resolución) están en el repositorio del proyecto.</p>
+
+    <div class="ficha">
+      <div><b>Marca</b><span>CAPINI — Creciendo Juntos</span></div>
+      <div><b>Psicóloga</b><span>Psic. Ana María Vargas Hernández</span></div>
+      <div><b>Cédula</b><span>13246850</span></div>
+      <div><b>WhatsApp</b><span>341 136 5236</span></div>
+      <div><b>Redes</b><span>@CAPINImx</span></div>
+      <div><b>Resolución</b><span>152.4 DPI real (medido)</span></div>
+      <div><b>Formato imprenta</b><span>PDF vectorial, 3000 × 1000 mm</span></div>
+      <div><b>Ubicación</b><span>Tamazula de Gordiano, Jal.</span></div>
+    </div>
+
+    <div class="pieza">
+      <div class="pieza-cab">
+        <h2>Lona 3 × 1 m</h2>
+        <span class="chip turq">Principal</span>
+        <span class="chip">Evaluación de IQ</span>
+        <span class="med">3000 × 1000 mm · PDF vectorial</span>
+      </div>
+      <img src="lona-3x1.png" alt="Lona CAPINI 3 por 1 metro: evaluación de coeficiente intelectual con las escalas Wechsler" />
+      <div class="notas">
+        <b>Para bardas y muros.</b> Es la pieza de mayor alcance: se lee de lejos y de frente.
+        <ul>
+          <li>Logo <b>vectorizado</b> (potrace) — el PNG oficial de 500 × 500 no daba para 3 m</li>
+          <li>QR local en alta resolución (2400 × 2400), no descarga de internet</li>
+          <li>Dirección completa y horario incluidos</li>
+          <li>PDF de 358 KB: el texto sigue siendo texto, no imagen rasterizada</li>
+        </ul>
+      </div>
+      <div class="descargas">
+        <a href="../../assets/banners/iq/Lona-IQ-3x1.pdf" target="_blank" rel="noopener">Ver PDF de imprenta</a>
+        <a class="sec" href="../../docs/BRIEF-LONA-IQ.md" target="_blank" rel="noopener">Ver el brief</a>
+      </div>
+    </div>
+
+    <div class="pieza">
+      <div class="pieza-cab">
+        <h2>Tarjeta 30 × 10 cm</h2>
+        <span class="chip">Evaluación de IQ</span>
+        <span class="med">300 × 100 mm · mostrador y folleto</span>
+      </div>
+      <img src="tarjeta-turquesa.png" alt="Tarjeta CAPINI 30 por 10 cm, versión turquesa: evaluación de IQ" />
+      <div class="notas">
+        <b>Versión turquesa.</b> Logo y QR corregidos: antes apuntaban a archivos que no
+        existían y el QR se descargaba de una API externa (se caía sin internet).
+      </div>
+    </div>
+
+    <div class="pieza">
+      <div class="pieza-cab">
+        <h2>Tarjeta 30 × 10 cm</h2>
+        <span class="chip">Evaluación de IQ</span>
+        <span class="med">300 × 100 mm · tarjeta rosa</span>
+      </div>
+      <img src="tarjeta-rosa.png" alt="Tarjeta CAPINI 30 por 10 cm, versión rosa: evaluación de IQ" />
+      <div class="notas">
+        <b>Versión rosa.</b> Trae el QR con la etiqueta "Escanea para agendar" y el
+        bloque de contacto completo con la cédula profesional.
+      </div>
+    </div>
+
+    <div class="pieza">
+      <div class="pieza-cab">
+        <h2>Tarjeta 30 × 10 cm</h2>
+        <span class="chip">Evaluación de IQ</span>
+        <span class="med">300 × 100 mm · versión degradado</span>
+      </div>
+      <img src="tarjeta-degradado.png" alt="Tarjeta CAPINI 30 por 10 cm, versión degradado: evaluación de IQ" />
+      <div class="notas">
+        <b>Versión degradado.</b> Fondo turquesa a rosa con las líneas geométricas
+        de la familia de lonas. Es la que más armónica se ve con la lona grande.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>CAPINI</strong> · Centro de Atención Psicológica Integral y Neurodesarrollo Infantil<br />
+    WhatsApp 341 136 5236 · @CAPINImx · Ricardo Flores Magón #7, Tamazula de Gordiano, Jal.<br />
+    9:00 AM – 6:00 PM
+  </footer>
+</body>
+</html>
