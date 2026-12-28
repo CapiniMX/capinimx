@@ -211,6 +211,29 @@ capinimx/
 - **Teclas negras:** 20 (5 octavas × 4)
 - **Último fix:** commit `83e6c59` rebuild piano keys via JS for pixel-perfect
 
+## claude-mem (memoria persistente entre sesiones)
+
+- Extension de OpenClaw en `~/.openclaw/extensions/claude-mem` (kind: `memory`).
+  Es el **memory slot** del gateway: graba observaciones de cada sesion y las
+  inyecta al prompt siguiente via el hook `before_prompt_build`.
+- **Worker**: puerto 37701 - Web UI: http://127.0.0.1:37701 - DB: `~/.claude-mem/claude-mem.db`
+- **Parche propio (importante):** `docs/claude-mem-patch.py` y doc en `docs/claude-mem.md`
+  Sin el parche NO funciona para OpenClaw: el worker deriva el proyecto del cwd del
+  GATEWAY (`~/.openclaw`) y todas las sesiones caen en el bucket `.openclaw`,
+  pero el plugin pide `openclaw` + `openclaw-<agentId>`, que no existen.
+  La inyeccion nunca encontraba nada y el agente NO recibia contexto entre sesiones.
+  El parche manda el cwd real del workspace en `/api/sessions/init`; con cwd presente
+  el worker respeta el nombre enviado y cada agente queda en su bucket:
+  `openclaw-cap`, `openclaw-main`, `openclaw-bitrix24`...
+  **Se pierde si claude-mem se actualiza**: reaplicar con `python3 docs/claude-mem-patch.py` (hace el reload solo).
+- **Consultas desde OpenClaw** (el worker NO expone MCP, `/v1/mcp` no existe):
+  - timeline: `GET /api/context/inject?projects=openclaw,openclaw-cap`
+  - busqueda: `GET /api/search?query=<texto>&project=openclaw-cap`
+  - proyectos: `GET /api/projects`
+- Historial migrado: las 31 observaciones de CAPINI que estaban en `.openclaw` se movieron a
+  `openclaw-cap` (backup de DB: `~/.claude-mem/claude-mem.db.bak-migracion`).
+- `MEMORY.md` sigue siendo la fuente de verdad del repo (versionada en git);
+  claude-mem es la capa de captura automatica entre sesiones.
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
