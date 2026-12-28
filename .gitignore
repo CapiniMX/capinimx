@@ -1,3 +1,13 @@
 .DS_Store
 *.log
 node_modules/
+
+# Scripts de desarrollo: no deben servirse en el sitio publico
+contenido_web/aprendiendo-luk/minimax_test.js
+contenido_web/aprendiendo-luk/generate_images_*.js
+contenido_web/aprendiendo-luk/organize_images.sh
+contenido_web/aprendiendo-luk/GENERADOR_IMAGENES_GEMINI.md
+
+# Respaldos de desarrollo
+contenido_web/**/*.bak
+contenido_web/**/*.bak.*

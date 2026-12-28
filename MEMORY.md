@@ -37,7 +37,7 @@ Servicios generales: Terapia infantil/adolescentes, Terapia adultos, Estimulaci√
 | GitHub repo | https://github.com/CapiniMX/capinimx |
 | GitHub user (Cris) | `piztian` (token en keyring) |
 | GitHub Pages | https://capinimx.github.io/capinimx/ |
-| Bot Telegram `@Capinibot` | Token `***TOKEN_RETIRADO***` |
+| Bot Telegram `@Capinibot` | Token en el llavero del sistema (no en el repo) |
 | MiniMax API (Capini) | API key separada en `~/.openclaw/openclaw.json` como `MINIMAX_API_KEY_CAP` |
 | Sesi√≥n OpenClaw `cap` | workspace = `~/clawd/repos/capinimx/` |
 
