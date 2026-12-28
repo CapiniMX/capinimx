@@ -234,6 +234,23 @@ capinimx/
   `openclaw-cap` (backup de DB: `~/.claude-mem/claude-mem.db.bak-migracion`).
 - `MEMORY.md` sigue siendo la fuente de verdad del repo (versionada en git);
   claude-mem es la capa de captura automatica entre sesiones.
+## Auditoria web con OpenRig (28/dic/2026)
+
+- Reporte completo: `docs/AUDIT-WEB-CAPINI.md` (equipo starter: builder Claude Code + reviewer Codex, solo lectura)
+- **P0 ya corregidos** (commit `6edb528`):
+  - API key de MiniMax hardcodeada en `contenido_web/aprendiendo-luk/minimax_test.js`, descargable desde el sitio. Ahora usa process.env
+  - Token del bot de Telegram en TOOLS.md y MEMORY.md (servidos por Pages). Sustituido por referencia al llavero
+  - Dejan de servirse scripts de desarrollo y .bak (gitignore)
+  - **Pendiente del usuario: revocar ambas claves y limpiar el historial de git**
+- **P1 de funcion rota (sin arreglar):**
+  - J1 Memoria Auditiva cuenta doble cada tecla; J2 los juegos no abren desde Inicio en Musica;
+    J3 las lecciones enseñan nombres de nota equivocados; J4 las 3 octavas del piano suenan igual;
+    J5 Memoria y Velocidad Visual siempre guardan 0 puntos; J6 Velocidad Visual dura 7.5 s en vez de 30;
+    J7 error de sintaxis en las dos guias (navegacion rota); J8 Puntos Niños cambia de dia a las 6 p. m. (UTC);
+    L1 compartir por WhatsApp sin codigo de pais; L2 tres anclas del pie del lobby no existen; C1 WPPSI-IV dice 0-3 anios
+- **P2 principales:** contraste bajo (blanco sobre turquesa 2.44), teclado inaccesible en pianos y tarjetas,
+  nombres de ninos visibles en el sitio, notas internas de CAPINI publicadas, Chart.js sin integrity.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
