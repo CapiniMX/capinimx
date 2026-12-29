@@ -252,7 +252,7 @@ nav.bar2 a.on{color:var(--turq);background:#eefaf9}
   }
   window.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd); upd();
-  links.forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}}});
+  links.forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
 })();
 </script>
 </body>

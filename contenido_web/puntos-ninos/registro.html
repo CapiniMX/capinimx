@@ -168,7 +168,12 @@
     let vista = 'diario';
     const storageKey = 'puntos_kids_v4';
 
-    function getToday() { return new Date().toISOString().split('T')[0]; }
+    // Fecha local AAAA-MM-DD (toISOString usa UTC y cambia de día a las 6 p. m.)
+    function dateKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function getToday() { return dateKey(new Date()); }
 
     function getWeekKey(d) {
       const date = new Date(d);
@@ -234,7 +239,7 @@
       for (let i = 6; i >= 0; i--) {
         const d = new Date();
         d.setDate(d.getDate() - i);
-        const key = d.toISOString().split('T')[0];
+        const key = dateKey(d);
         const label = d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' });
         semanaLabels.push(label);
         kids.forEach((k, idx) => {

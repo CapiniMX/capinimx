@@ -741,7 +741,9 @@
 
     // Finish game
     function finishGame() {
-      const score = STATE.game.suma?.totalScore || 0;
+      if (STATE.game.finished) return; // cada partida se guarda una sola vez
+      STATE.game.finished = true;
+      const score = STATE.game[STATE.game.type]?.totalScore || 0;
       const stars = { facil: score >= 400 ? 3 : score >= 200 ? 2 : 1,
                      medio: score >= 700 ? 3 : score >= 350 ? 2 : 1,
                      dificil: score >= 1000 ? 3 : score >= 500 ? 2 : 1 }[STATE.game.difficulty];
@@ -895,6 +897,8 @@
       };
 
       renderVisualGame();
+      spawnVisualItems();
+      startVisualTimer();
     }
 
     function renderVisualGame() {
@@ -910,7 +914,7 @@
             <div class="game-title-active">👁️ Velocidad Visual</div>
             <div class="game-score">${vis.totalScore}</div>
           </div>
-          <div class="progress-bar"><div class="progress-fill" style="width: 100%; transition: width 0.5s linear;"></div></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: ${vis.timeLeft / vis.config.time * 100}%; transition: width 0.5s linear;"></div></div>
           <div class="visual-target">${targetText}</div>
           <div class="visual-arena" id="arena">
             ${vis.items.map(item => `
@@ -927,19 +931,11 @@
         </div>
       `;
       document.body.innerHTML = html + document.body.innerHTML.split('<div class="game-container">')[0];
-
-      spawnVisualItems();
-      startVisualTimer();
     }
 
     function spawnVisualItems() {
       const vis = STATE.game.visual;
-      const spawn = setInterval(() => {
-        if (vis.timeLeft <= 0) {
-          clearInterval(spawn);
-          return;
-        }
-
+      vis.spawnInterval = setInterval(() => {
         if (vis.items.length >= vis.config.maxItems) return;
 
         const isCorrect = Math.random() > 0.4;
@@ -970,6 +966,7 @@
 
         vis.items.push(item);
         setTimeout(() => {
+          if (vis.timeLeft <= 0) return; // la partida ya terminó
           vis.items = vis.items.filter(i => i.id !== item.id);
           renderVisualGame();
         }, vis.config.lifeMs);
@@ -980,6 +977,7 @@
 
     function clickVisualItem(id) {
       const vis = STATE.game.visual;
+      if (vis.timeLeft <= 0) return; // la partida ya terminó
       const item = vis.items.find(i => i.id === id);
       if (!item) return;
 
@@ -996,13 +994,15 @@
 
     function startVisualTimer() {
       const vis = STATE.game.visual;
-      const interval = setInterval(() => {
-        vis.timeLeft -= 0.1;
+      const endTime = Date.now() + vis.config.time * 1000;
+      vis.timerInterval = setInterval(() => {
+        vis.timeLeft = Math.max(0, (endTime - Date.now()) / 1000);
         const bar = document.querySelector('.progress-fill');
         if (bar) bar.style.width = (vis.timeLeft / vis.config.time * 100) + '%';
 
         if (vis.timeLeft <= 0) {
-          clearInterval(interval);
+          clearInterval(vis.timerInterval);
+          clearInterval(vis.spawnInterval);
           finishGame();
         }
       }, 100);

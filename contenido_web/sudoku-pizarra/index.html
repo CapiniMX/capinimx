@@ -2769,7 +2769,8 @@
 
   document.getElementById('btn-share-whatsapp').addEventListener('click', () => {
     const texto = textoResultado();
-    window.open(`https://wa.me/3411365236?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    // Sin número: WhatsApp deja elegir a quién enviarlo
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   });
 
   document.getElementById('btn-share-telegram').addEventListener('click', () => {

@@ -587,11 +587,12 @@
 <div class="feedback" id="feedback"></div>
 
 <script>
-// Name modes - includes sharps for all 12 notes
-const NAME_MODES = {
-  do: ['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],
-  letter: ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],
-  number: ['1','2','3','4','5','6','7','1','2','3','4','5','6','7','1','2','3','4','5','6','7']
+// Nombres de las 7 notas naturales (teclas blancas), en orden Do..Si.
+// Los sostenidos toman su nombre de NOTES (ver getName).
+const NATURAL_NAMES = {
+  do: ['Do','Re','Mi','Fa','Sol','La','Si'],
+  letter: ['C','D','E','F','G','A','B'],
+  number: ['1','2','3','4','5','6','7']
 };
 let currentMode = 'do';
 
@@ -678,8 +679,9 @@ function initAudio() {
   } catch(e) { audioCtx = null; }
 }
 
-function playNote(name) {
-  const note = NOTES.find(n => n.name === name);
+// Las lecciones y la demostración usan la octava 3 (la primera del piano)
+function playNote(name, octave = 3) {
+  const note = NOTES.find(n => n.name === name && n.octave === octave);
   if (!note) return;
   initAudio();
   if (!audioCtx) return;
@@ -706,9 +708,7 @@ function getName(name) {
     if (currentMode === 'number') return note.eng; // "C#" (no number for sharps)
   }
   // Natural notes: use current mode display
-  const naturalIdx = NATURAL_NOTES.findIndex(n => n.name === name);
-  if (naturalIdx === -1) return name;
-  return NAME_MODES[currentMode][naturalIdx] || name;
+  return NATURAL_NAMES[currentMode][note.whiteIdx % 7];
 }
 
 // Render piano in a container
@@ -719,14 +719,13 @@ function renderPiano() {
     container.innerHTML = '';
     
     const naturalNotes = NOTES.filter(n => !n.isSharp);
-    const POSITION_MAP = [0, 2, 4, 5, 7, 9, 11]; // natural note positions (Do=0, Re=2, Mi=4, Fa=5, Sol=7, La=9, Si=11)
     naturalNotes.forEach((note, i) => {
       const wk = document.createElement('div');
       wk.className = 'wk';
       wk.dataset.noteName = note.name;
       wk.dataset.natIdx = i;
-      wk.innerHTML = `<span class="kn">${NAME_MODES[currentMode][POSITION_MAP[i % 7]] || note.name}</span><span class="ki">${(i % 7) + 1}</span>`;
-      wk.onclick = () => { playNote(note.name); flashKey(container, i, false); showFeedback(`🎹 ${NAME_MODES[currentMode][POSITION_MAP[i % 7]] || note.name}`); };
+      wk.innerHTML = `<span class="kn">${getName(note.name)}</span><span class="ki">${(i % 7) + 1}</span>`;
+      wk.onclick = () => { playNote(note.name, note.octave); flashKey(container, i, false); showFeedback(`🎹 ${getName(note.name)}`); };
       container.appendChild(wk);
     });
     
@@ -741,7 +740,7 @@ function renderPiano() {
       div.dataset.octave = bk.octave;
       div.style.left = bk.left + 'px';
       div.innerHTML = `<span class="kn">${bk.eng}</span>`;
-      div.onclick = () => { playNote(note.name); container.dataset.lastNote = note.name; flashKey(container, 0, true); showFeedback(`🎹 ${getName(note.name)}`); };
+      div.onclick = () => { playNote(note.name, note.octave); container.dataset.lastNote = note.name + note.octave; flashKey(container, 0, true); showFeedback(`🎹 ${getName(note.name)}`); };
       container.appendChild(div);
     });
   });
@@ -755,7 +754,7 @@ function flashKey(container, idx, isSharp) {
   if (isSharp) {
     const noteName = container.dataset.lastNote || '';
     bks.forEach(bk => {
-      if (bk.dataset.noteName === noteName) {
+      if (bk.dataset.noteName + bk.dataset.octave === noteName) {
         bk.classList.add('lit');
         setTimeout(() => bk.classList.remove('lit'), 400);
       }
@@ -948,7 +947,7 @@ function showFeedback(text) {
 document.addEventListener('keydown', e => {
   const note = NOTES.find(n => n.key === e.key.toLowerCase());
   if (note) { 
-    playNote(note.name); 
+    playNote(note.name, note.octave); 
     const natIdx = NATURAL_NOTES.findIndex(n => n.name === note.name);
     if (natIdx !== -1) {
       const containers = document.querySelectorAll('.piano');
@@ -964,6 +963,8 @@ let earLevel = 1;
 let earCorrect = 0;
 let earTotal = 0;
 let currentEarNote = null;
+let earAwaiting = false; // true solo entre que suena la nota y la primera respuesta
+let earTimers = [];      // temporizadores de la pregunta en curso
 
 const EAR_LEVELS = {
   1: ['Do','Re','Mi','Sol'],
@@ -980,8 +981,8 @@ function earSetMode(mode) {
 }
 
 function earGetName(name) {
-  const idx = NOTES.findIndex(n => n.name === name);
-  return NAME_MODES[earMode][idx] || name;
+  const note = NOTES.find(n => n.name === name);
+  return note ? NATURAL_NAMES[earMode][note.whiteIdx % 7] : name;
 }
 
 function playEarNote(name, duration = 0.5) {
@@ -1042,6 +1043,10 @@ function playEarCadence() {
 }
 
 function earNewNote() {
+  // Cancela la pregunta anterior: solo puede haber una en curso
+  earTimers.forEach(clearTimeout);
+  earTimers = [];
+  earAwaiting = false;
   // Reference melody: 3-4 notas del nivel actual antes de la nota a adivinar
   const notes = EAR_LEVELS[earLevel] || EAR_LEVELS[1];
   const refNotes = notes.slice(0, Math.min(4, notes.length));
@@ -1053,20 +1058,22 @@ function earNewNote() {
   // 2. Reference melody (3-4 notas del nivel)
   let delay = 2000;
   refNotes.forEach((n, i) => {
-    setTimeout(() => playEarNote(n, 0.3), delay);
+    earTimers.push(setTimeout(() => playEarNote(n, 0.3), delay));
     delay += 350;
   });
   
   // 3. Nota a adivinar después de la referencia
-  setTimeout(() => {
+  earTimers.push(setTimeout(() => {
     playEarNote(currentEarNote, 0.5);
     showFeedback('🎧 Escucha...');
     renderEarOptions();
-  }, delay + 200);
+    earAwaiting = true;
+  }, delay + 200));
 }
 
 function checkEarAnswer(name) {
-  if (!currentEarNote) return;
+  if (!currentEarNote || !earAwaiting) return;
+  earAwaiting = false; // una sola respuesta por pregunta
   earTotal++;
   if (name === currentEarNote) {
     earCorrect++;
@@ -1094,7 +1101,7 @@ function checkEarAnswer(name) {
     document.getElementById('earProgress').style.width = pct + '%';
     document.getElementById('earStatus').textContent = 'Aciertos: ' + earCorrect + '/' + earTotal;
   }
-  setTimeout(earNewNote, 2000);
+  earTimers.push(setTimeout(earNewNote, 2000));
 }
 
 function renderEarOptions() {
@@ -1129,7 +1136,7 @@ var GAME_NAMES = { simon: 'Simón 🧠', pares: 'Pares 🎴', auditiva: 'Auditiv
 var GAME_KEYS = { simon: 'simon_best', pares: 'pares_best', auditiva: 'auditiva_best' };
 function openGame(key) {
   var c = document.getElementById('game-container'), f = document.getElementById('gameFrame'), t = document.getElementById('game-title');
-  if (!c||!f) return; c.style.display='block'; t.textContent=GAME_NAMES[key]||key; f.src=GAME_URLS[key]||'';
+  if (!c||!f) return; showTab('juegos'); c.style.display='block'; t.textContent=GAME_NAMES[key]||key; f.src=GAME_URLS[key]||'';
   c.scrollIntoView({behavior:'smooth'});
 }
 function closeGame() {
