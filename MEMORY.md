@@ -260,6 +260,49 @@ capinimx/
   - C1 (rango de edad de WPPSI-IV) sigue PENDIENTE de la psicologa
 - **P2 que el builder dejo sin tocar:** J10 Memoria Auditiva salta de ronda 1 a 3, J11 los records de Musica no se guardan, J9 los umbrales de estrellas no se ajustaron
 
+## Auditoria web P2 (29 de 31 hallazgos) - 29-dic-2026
+
+Commits `a3e06ad` (P2) y `1a6c4b0` (link relativo del Sudoku). 13 paginas en 200,
+0 errores de consola a 390x844 y 1280x900, sin scroll horizontal.
+
+- **S3 resuelto y VERIFICADO en produccion**: `_config.yml` en la raiz con `exclude:` de
+  Jekyll. MEMORY.md, USER.md, AGENTS.md, SOUL.md, package*.json y las notas internas de
+  docs/ ahora dan **404**; assets/, contenido_web/, index.html, docs/BRIEF-LONA-IQ.md y
+  docs/COPY-LONA-IQ-REDES.md siguen en 200.
+  **TRAMPA**: las reglas de exclude son globs de `File.fnmatch` (coincidencia completa).
+  `docs/AUDIT-` NO excluye nada; `docs/AUDIT-*` si. Validar con ruby antes de confiar.
+  NO agregar `.nojekyll` (desactivaria el exclude).
+- **S4**: los ninos de Puntos Kids salen de una constante editable y se guardan en
+  localStorage (`capini-puntos-ninos`); el sitio ya no expone nombres reales.
+- **S5**: Chart.js se sirve local en `assets/vendor/chart.umd.min.js` (sin CDN).
+- **L3**: `contenido_web/puntos-ninos/index.html` redirige a registro.html.
+- **L4**: lobby y Musica con rutas relativas. En el Sudoku quedan 2 URLs absolutas a
+  proposito (texto de WhatsApp/Telegram y el dibujado en la imagen del tablero).
+- **J9**: umbrales de estrellas proporcionales al maximo real (antes 3 estrellas eran
+  imposibles: pedian 400/700/1000 con maximos de 240/450/720).
+- **J12**: "Quitar puntos" sale de los dias anteriores (del mas reciente al mas antiguo);
+  hoy solo se toca si no alcanza. Medido: total 1000 -> 600 con hoy intacto en 100.
+- **J13**: Chart.js ausente y localStorage corrupto ya no rompen la pagina.
+- **A1**: 111 botones reales en el piano (0 divs con onclick), con aria-label por nota.
+- **A4/A5**: en Sudoku el foco entra al panel y se retiene (el atajo 5 se ignora con el
+  panel abierto y funciona con el cerrado); el foco sigue a la celda seleccionada.
+- **A2/A3**: `#333333` sobre turquesa/rosa (5.18/5.66) y `#00796B` sobre blanco (5.32).
+  `--turquesa` y `--rosa` NO se tocaron.
+- **A7**: h1 + main + prefers-reduced-motion en las 13 paginas.
+- **R1-R4, M1-M5**: Sudoku al grid del lobby, menu de la guia v2 completo a 390px,
+  "Juegos" dentro de la tablist, Volver sin solape, nombre oficial, sin promesas falsas,
+  encabezado comun con logo y lema en las 13, titulo de Lonas en espanol.
+- **PENDIENTE con la psicologa**: C1 (rango de edad de WPPSI-IV) y el permiso de uso
+  de Upbility (M4). M4 solo se separo en el texto; el permiso sigue sin confirmar.
+
+### Trampas del flujo con Claude Code en paralelo
+- `claude -p` con el prompt en el argumento rompe si el texto empieza con `--`:
+  pasarlo por stdin (`< /tmp/brief.md`).
+- Detached con `&` y `setsid` NO sobrevive; usar `tmux new-session -d`.
+- Tres de los cuatro trabajadores chocaron con el limite de uso de Claude
+  (`resets 5:10pm`). Conviene trabajo pequeno y briefs por archivo con scope exclusivo.
+- Verificar el trabajo de un subagente con TUS propias pruebas, no con su reporte.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
