@@ -251,6 +251,15 @@ capinimx/
 - **P2 principales:** contraste bajo (blanco sobre turquesa 2.44), teclado inaccesible en pianos y tarjetas,
   nombres de ninos visibles en el sitio, notas internas de CAPINI publicadas, Chart.js sin integrity.
 
+- **P1 ya corregidos** (commit `e36ec1e`, verificados por builder y reviewer):
+  - J1 Memoria Auditiva no cuenta doble; J2 los juegos abren desde Inicio; J3 nombres de nota correctos;
+    J4 cada tecla suena con su octava; J5 se guarda el puntaje real; J6 Velocidad Visual dura 30 s;
+    J7 error de sintaxis corregido en las dos guias; J8 Puntos Niños usa hora local;
+    J15 Oido acepta una respuesta por pregunta; L1 WhatsApp deja elegir contacto; L2 anclas del pie existen
+  - Detalle y pruebas: `docs/ARREGLOS-P1.md`
+  - C1 (rango de edad de WPPSI-IV) sigue PENDIENTE de la psicologa
+- **P2 que el builder dejo sin tocar:** J10 Memoria Auditiva salta de ronda 1 a 3, J11 los records de Musica no se guardan, J9 los umbrales de estrellas no se ajustaron
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
