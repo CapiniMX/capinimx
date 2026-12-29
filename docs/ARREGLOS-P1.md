@@ -1,7 +1,8 @@
 # Arreglos P1 de la web de CAPINI
 
 **Fecha:** 28 de diciembre de 2026
-**Estado:** cambios solo en la copia local, sin commit ni publicación. Revisión independiente pendiente.
+**Estado:** publicados. Otra sesión subió el commit `e36ec1e` a GitHub a las 8:22 p. m.; las ocho páginas en línea son idénticas a las revisadas.
+**Revisión independiente:** un segundo revisor probó los once arreglos por su cuenta y no encontró bloqueos. Aportó un pendiente menor en Oído.
 **Origen:** hallazgos P1 de función rota de [AUDIT-WEB-CAPINI.md](AUDIT-WEB-CAPINI.md).
 
 Los once arreglos están hechos. Cada prueba se ejecutó sobre la versión original (commit `eb7579b`) y sobre la corregida: el fallo aparece en la primera y no en la segunda.
@@ -35,8 +36,12 @@ Los once arreglos están hechos. Cada prueba se ejecutó sobre la versión origi
 - Safari, Firefox, celulares físicos y la app Android. Las pruebas usaron Chromium; la táctil fue simulada.
 - El sonido de oído: se midieron las frecuencias que genera la página, no lo que sale por la bocina.
 - El envío real por WhatsApp: se comprobó el enlace, no se abrió la aplicación.
-- Los juegos de Música se cargan desde la dirección pública del sitio. En la prueba se sirvieron los archivos locales; el arreglo J1 se verá dentro de Música cuando se publique.
-- La página publicada: no se ha publicado nada.
+- Los juegos de Música se cargan desde la dirección pública del sitio. En la prueba se sirvieron los archivos locales; dentro de Música, el arreglo J1 depende de la versión publicada.
+- El uso de la página publicada: las pruebas se hicieron con los archivos locales.
+
+## Pendiente encontrado en la revisión
+
+**P2, Oído: los sonidos pendientes no se cancelan.** Ya ocurría antes de estos arreglos. Al pulsar “Nueva Nota” dos veces seguidas, las notas de la primera petición se mezclan con las de la segunda. Al salir de Oído siguen sonando las que faltaban: cinco notas en la prueba. Está en `playEarCadence()`, `playResolution()` y `showTab()` de `musica-ninos/index.html`. Arreglo propuesto: reunir todos los temporizadores de Oído y cancelarlos al pedir otra nota o salir.
 
 ## Qué no se tocó
 

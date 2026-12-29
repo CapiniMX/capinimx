@@ -5,23 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>⭐ Puntos Kids</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234DB6AC'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white'>🏆</text></svg>">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="../../assets/vendor/chart.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Nunito', sans-serif; background: #F5F5F5; color: #333; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
-    h1 { font-family: 'Montserrat', sans-serif; color: #4DB6AC; margin-bottom: 20px; font-size: 2em; font-weight: 700; }
+    h1 { font-family: 'Montserrat', sans-serif; color: #00796B; margin-bottom: 20px; font-size: 2em; font-weight: 700; }
 
     .card { background: #fff; border-radius: 20px; padding: 20px; width: 100%; max-width: 480px; box-shadow: 0 4px 15px #0001; }
 
     .selector-nino { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; justify-content: center; }
+    .nino-btn span:last-child { max-width: 120px; overflow-wrap: anywhere; }
     .actividad-wrap { width: 100%; }
+
+    .brand-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; }
+    .brand-logo { height: 44px; width: auto; display: block; }
+    .brand-lemma { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #333; font-size: .95rem; }
+    main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #00796B; outline-offset: 2px; }
+
+    .editar { margin-bottom: 14px; border: 2px solid #B2DFDB; border-radius: 12px; padding: 8px 12px; }
+    .editar summary { cursor: pointer; color: #00796B; font-weight: 700; font-size: 0.9em; text-align: center; }
+    .editar p, .ayuda { color: #666; font-size: 0.82em; text-align: center; margin: 8px 0; }
+    .editar form { display: flex; gap: 6px; margin-top: 8px; }
+    .editar input { flex: 1; min-width: 0; padding: 8px 10px; border: 2px solid #B2DFDB; border-radius: 10px; font: inherit; color: #333; }
+    .editar button { padding: 8px 10px; border: 2px solid #4DB6AC; border-radius: 10px; background: #fff; color: #333; font: inherit; font-size: 0.85em; font-weight: 700; cursor: pointer; }
+    .editar button.eliminar { border-color: #F48FB1; }
+    .aviso { background: #FCE4EC; color: #333; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.9em; font-weight: 600; text-align: center; }
+    [hidden] { display: none !important; }
     .nino-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 16px; border: 2px solid #B2DFDB; border-radius: 16px; background: #fff; color: #333; font-size: 0.9em; font-weight: 600; cursor: pointer; transition: all 0.2s; min-width: 90px; }
     .nino-btn .icon { font-size: 1.8em; }
     .nino-btn:hover { border-color: #4DB6AC; background: #E0F2F1; }
     .nino-btn.active { border-color: #4DB6AC; background: #E0F2F1; box-shadow: 0 0 0 3px #B2DFDB; }
 
-    .puntos-display { font-family: 'Montserrat', sans-serif; font-size: 2.8em; color: #4DB6AC; margin: 15px 0; font-weight: 700; text-align: center; }
+    .puntos-display { font-family: 'Montserrat', sans-serif; font-size: 2.8em; color: #00796B; margin: 15px 0; font-weight: 700; text-align: center; }
 
     .puntos-botones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 15px; }
     .pto-btn { padding: 12px 4px; border: 2px solid #F48FB1; border-radius: 12px; background: #fff; color: #333; font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; }
@@ -29,37 +46,45 @@
     .pto-btn:active { transform: scale(0.95); }
 
     .action-bar { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; justify-content: center; }
-    .registrar-btn { padding: 12px 24px; background: #4DB6AC; color: #fff; border: none; border-radius: 12px; font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
-    .registrar-btn:hover { background: #3D9E91; transform: scale(1.05); }
-    .quitar-btn { padding: 12px 24px; background: #F48FB1; color: #fff; border: none; border-radius: 12px; font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
-    .quitar-btn:hover { background: #E91E63; transform: scale(1.05); }
-    .msg { margin-top: 8px; color: #4DB6AC; font-size: 0.9em; font-weight: 600; height: 20px; text-align: center; }
+    .registrar-btn { padding: 12px 24px; background: #4DB6AC; color: #333; border: none; border-radius: 12px; font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+    .registrar-btn:hover { background: #80CBC4; transform: scale(1.05); }
+    .quitar-btn { padding: 12px 24px; background: #F48FB1; color: #333; border: none; border-radius: 12px; font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+    .quitar-btn:hover { background: #F8BBD0; transform: scale(1.05); }
+    .msg { margin-top: 8px; color: #00796B; font-size: 0.9em; font-weight: 600; min-height: 20px; text-align: center; }
 
     .tabs { display: flex; gap: 6px; margin: 20px 0 12px; }
-    .tab { flex: 1; padding: 8px; border: 2px solid #B2DFDB; border-radius: 10px; background: #fff; color: #4DB6AC; font-size: 0.85em; font-weight: 600; cursor: pointer; text-align: center; font-family: 'Nunito', sans-serif; }
-    .tab.active { background: #4DB6AC; color: #fff; border-color: #4DB6AC; }
+    .tab { flex: 1; padding: 8px; border: 2px solid #B2DFDB; border-radius: 10px; background: #fff; color: #00796B; font-size: 0.85em; font-weight: 600; cursor: pointer; text-align: center; font-family: 'Nunito', sans-serif; }
+    .tab.active { background: #4DB6AC; color: #333; border-color: #4DB6AC; }
 
     .totales { background: #E0F2F1; padding: 15px; border-radius: 16px; margin-top: 10px; }
-    .totales h2 { color: #4DB6AC; margin-bottom: 10px; font-size: 1em; font-family: 'Montserrat', sans-serif; }
+    .totales h2 { color: #00796B; margin-bottom: 10px; font-size: 1em; font-family: 'Montserrat', sans-serif; }
     .totales-lista { list-style: none; }
     .totales-lista li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #B2DFDB; }
     .totales-lista li:last-child { border-bottom: none; }
     .totales-lista .pos { font-size: 1.2em; width: 30px; text-align: center; }
     .totales-lista .tnom { font-weight: 700; color: #333; }
-    .totales-lista .tpts { color: #4DB6AC; font-weight: 700; font-size: 1.1em; }
+    .totales-lista .tpts { color: #00796B; font-weight: 700; font-size: 1.1em; }
 
     .historial { margin-top: 20px; }
-    .historial h2 { color: #4DB6AC; margin-bottom: 10px; font-size: 1em; font-family: 'Montserrat', sans-serif; }
+    .historial h2 { color: #00796B; margin-bottom: 10px; font-size: 1em; font-family: 'Montserrat', sans-serif; }
     .historial-lista { list-style: none; max-height: 200px; overflow-y: auto; }
     .historial-lista li { background: #fff; padding: 8px 12px; border-radius: 10px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 4px #0001; }
     .historial-lista .nino { font-weight: 700; color: #333; }
-    .historial-lista .pts { font-weight: 700; color: #4DB6AC; }
-    .historial-lista .pts-neg { color: #F48FB1; font-weight: 700; }
-    .historial-lista .fecha { color: #999; font-size: 0.8em; }
+    .historial-lista .pts { font-weight: 700; color: #00796B; }
+    .historial-lista .pts-neg { color: #C2185B; font-weight: 700; }
+    .historial-lista .fecha { color: #666; font-size: 0.8em; }
 
-    .reset-btn { margin-top: 20px; padding: 8px 20px; background: #fff; color: #F48FB1; border: 2px solid #F48FB1; border-radius: 8px; cursor: pointer; font-size: 0.85em; font-family: 'Nunito', sans-serif; font-weight: 600; }
+    .reset-btn { margin-top: 20px; padding: 8px 20px; background: #fff; color: #C2185B; border: 2px solid #F48FB1; border-radius: 8px; cursor: pointer; font-size: 0.85em; font-family: 'Nunito', sans-serif; font-weight: 600; }
     .reset-btn:hover { background: #FCE4EC; }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
     @media (max-width: 400px) {
       .puntos-botones { gap: 5px; }
       .pto-btn { padding: 10px 2px; font-size: 0.9em; }
@@ -69,26 +94,30 @@
   </style>
 </head>
 <body>
+  <header class="brand-header">
+    <img src="../../assets/logo/capini-logo-transparent.png" alt="CAPINI - Creciendo Juntos" class="brand-logo">
+    <span class="brand-lemma">Creciendo Juntos</span>
+  </header>
+  <main>
   <h1>⭐ Puntos Kids</h1>
 
   <div class="card">
-    <div class="selector-nino">
-      <button class="nino-btn active" onclick="selNino('Luke')">
-        <span class="icon">👦</span>
-        <span>Luke</span>
-      </button>
-      <button class="nino-btn" onclick="selNino('Dalia')">
-        <span class="icon">👧</span>
-        <span>Dalia</span>
-      </button>
-      <button class="nino-btn" onclick="selNino('Iris')">
-        <span class="icon">👻</span>
-        <span>Iris</span>
-      </button>
-    </div>
+    <div class="aviso" id="aviso" role="status" hidden></div>
+    <div class="selector-nino" id="selector-nino" role="group" aria-label="Elige al niño o la niña"></div>
+
+    <details class="editar">
+      <summary>✏️ Editar nombres</summary>
+      <p>Los nombres se guardan solo en este navegador.</p>
+      <div id="lista-ninos"></div>
+      <form onsubmit="agregarNino(event)">
+        <input id="nuevo-nino" maxlength="20" autocomplete="off" aria-label="Nombre por agregar" placeholder="Otro nombre">
+        <button type="submit">Agregar</button>
+      </form>
+      <div class="msg" id="msg-ninos" aria-live="polite"></div>
+    </details>
 
     <div class="actividad-wrap">
-      <label for="actividadSelect" style="font-size:0.8em;color:#888;font-weight:600;margin-bottom:4px;display:block;text-align:center;">Actividad completada</label>
+      <label for="actividadSelect" style="font-size:0.8em;color:#666;font-weight:600;margin-bottom:4px;display:block;text-align:center;">Actividad completada</label>
       <select id="actividadSelect" onchange="actividad=this.value" style="width:100%;padding:9px 12px;border:2px solid #B2DFDB;border-radius:12px;font-size:0.95em;font-family:'Nunito',sans-serif;color:#555;background:#fff;cursor:pointer;margin-bottom:12px;">
         <option value="">-- Selecciona una actividad --</option>
         <option value="Hacer la tarea">📚 Hacer la tarea</option>
@@ -114,37 +143,41 @@
       </select>
     </div>
 
-    <div class="puntos-display" id="puntos-display">+100</div>
+    <div class="puntos-display" id="puntos-display" aria-live="polite">+100</div>
 
-    <div class="puntos-botones">
-      <button class="pto-btn" onclick="selPts(100, this)">100</button>
-      <button class="pto-btn" onclick="selPts(200, this)">200</button>
-      <button class="pto-btn" onclick="selPts(300, this)">300</button>
-      <button class="pto-btn" onclick="selPts(400, this)">400</button>
-      <button class="pto-btn" onclick="selPts(500, this)">500</button>
+    <div class="puntos-botones" role="group" aria-label="Cantidad de puntos">
+      <button class="pto-btn" aria-label="100 puntos" aria-pressed="true" onclick="selPts(100, this)">100</button>
+      <button class="pto-btn" aria-label="200 puntos" aria-pressed="false" onclick="selPts(200, this)">200</button>
+      <button class="pto-btn" aria-label="300 puntos" aria-pressed="false" onclick="selPts(300, this)">300</button>
+      <button class="pto-btn" aria-label="400 puntos" aria-pressed="false" onclick="selPts(400, this)">400</button>
+      <button class="pto-btn" aria-label="500 puntos" aria-pressed="false" onclick="selPts(500, this)">500</button>
     </div>
 
     <div class="action-bar">
       <button class="registrar-btn" onclick="registrar()">✅ Dar puntos</button>
       <button class="quitar-btn" onclick="quitar()">❌ Quitar puntos</button>
     </div>
-    <div class="msg" id="msg"></div>
+    <p class="ayuda">Quitar descuenta del total. Los puntos salen primero de días anteriores, del más reciente al más antiguo; los de hoy solo se tocan si no alcanza.</p>
+    <div class="msg" id="msg" aria-live="polite"></div>
 
-    <div class="tabs">
-      <button class="tab active" id="tab-diario" onclick="verDiario()">📅 Hoy</button>
-      <button class="tab" id="tab-semanal" onclick="verSemanal()">📆 Semana</button>
-      <button class="tab" id="tab-total" onclick="verTotal()">🏆 Total</button>
-      <button class="tab" id="tab-graficos" onclick="verGraficos()">📊 Gráficos</button>
+    <div class="tabs" role="group" aria-label="Periodo de los puntos">
+      <button class="tab active" aria-pressed="true" id="tab-diario" onclick="verDiario()">📅 Hoy</button>
+      <button class="tab" aria-pressed="false" id="tab-semanal" onclick="verSemanal()">📆 Semana</button>
+      <button class="tab" aria-pressed="false" id="tab-total" onclick="verTotal()">🏆 Total</button>
+      <button class="tab" aria-pressed="false" id="tab-graficos" onclick="verGraficos()">📊 Gráficos</button>
     </div>
 
     <div id="seccion-graficos" style="display:none">
+      <div class="aviso" id="aviso-grafico" role="status" hidden></div>
+      <div id="graficos">
       <div class="totales">
         <h2>📊 Puntos de la semana</h2>
-        <canvas id="chartSemanal" height="160"></canvas>
+        <canvas id="chartSemanal" height="160" role="img" aria-label="Gráfica de puntos por niño en los últimos siete días"></canvas>
       </div>
       <div class="totales" style="margin-top:12px">
         <h2>🥧 Total acumulado</h2>
-        <canvas id="chartTotal" height="160"></canvas>
+        <canvas id="chartTotal" height="160" role="img" aria-label="Gráfica del total acumulado por niño"></canvas>
+      </div>
       </div>
     </div>
 
@@ -160,13 +193,25 @@
 
     <button class="reset-btn" onclick="resetear()">🗑️ Limpiar todo</button>
   </div>
+  </main>
 
   <script>
-    let nino = 'Luke';
+    // Nombres de demostración. Los reales se escriben en "Editar nombres" y quedan solo en este navegador.
+    const NINOS = [
+      { id: 'n1', nombre: 'Niño 1', icono: '👦' },
+      { id: 'n2', nombre: 'Niño 2', icono: '👧' },
+      { id: 'n3', nombre: 'Niño 3', icono: '👻' }
+    ];
+    const ICONOS = ['👦', '👧', '👻', '🦊', '🐼', '🦁', '🐸', '🦄'];
+    const ninosKey = 'capini-puntos-ninos';
     let actividad = '';
     let puntos = 100;
     let vista = 'diario';
     const storageKey = 'puntos_kids_v4';
+    let msgTimer;
+
+    const num = v => Number.isFinite(v) ? v : 0;
+    const esObjeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 
     // Fecha local AAAA-MM-DD (toISOString usa UTC y cambia de día a las 6 p. m.)
     function dateKey(d) {
@@ -184,58 +229,198 @@
       return `${monday.getFullYear()}-${String(monday.getMonth()+1).padStart(2,'0')}-${String(monday.getDate()).padStart(2,'0')}`;
     }
 
-    function selNino(n) {
-      nino = n;
-      document.querySelectorAll('.nino-btn').forEach(b => b.classList.remove('active'));
-      document.querySelector(`.nino-btn[onclick="selNino('${n}')"]`).classList.add('active');
+    // Nombres que ya tienen datos guardados (permite conservar registros de versiones anteriores)
+    function nombresEnDatos(data) {
+      const nombres = new Set(Object.keys(data.totales));
+      [data.diario, data.semanal].forEach(g => Object.values(g).forEach(p => Object.keys(p).forEach(n => nombres.add(n))));
+      data.historial.forEach(r => { if (typeof r.n === 'string') nombres.add(r.n); });
+      return [...nombres];
     }
 
-    function selPts(p, el) {
+    function cargarNinos() {
+      try {
+        const lista = JSON.parse(localStorage.getItem(ninosKey));
+        if (Array.isArray(lista) && lista.length && lista.every(k => k && typeof k.id === 'string' && typeof k.nombre === 'string' && typeof k.icono === 'string')) return lista;
+      } catch (e) { /* lista dañada: se rehace con los datos guardados */ }
+      const previos = nombresEnDatos(getData());
+      const lista = previos.length
+        ? previos.map((nombre, i) => ({ id: `n${i + 1}`, nombre, icono: ICONOS[i % ICONOS.length] }))
+        : NINOS.map(k => ({ ...k }));
+      guardarNinos(lista);
+      return lista;
+    }
+
+    function guardarNinos(lista) { localStorage.setItem(ninosKey, JSON.stringify(lista)); }
+
+    function selNino(id) {
+      nino = ninos.find(k => k.id === id).nombre;
+      document.querySelectorAll('.nino-btn').forEach(b => {
+        const activo = b.dataset.id === id;
+        b.classList.toggle('active', activo);
+        b.setAttribute('aria-pressed', activo);
+      });
+    }
+
+    function el(tag, props, ...hijos) {
+      const e = Object.assign(document.createElement(tag), props);
+      e.append(...hijos);
+      return e;
+    }
+
+    function pintarNinos() {
+      if (!ninos.some(k => k.nombre === nino)) nino = ninos[0].nombre;
+      document.getElementById('selector-nino').replaceChildren(...ninos.map(k => {
+        const b = el('button', { type: 'button', className: 'nino-btn', onclick: () => selNino(k.id) },
+          el('span', { className: 'icon', textContent: k.icono, ariaHidden: 'true' }), el('span', { textContent: k.nombre }));
+        b.dataset.id = k.id;
+        return b;
+      }));
+      selNino(ninos.find(k => k.nombre === nino).id);
+
+      document.getElementById('lista-ninos').replaceChildren(...ninos.map(k => {
+        const campo = el('input', { value: k.nombre, maxLength: 20, autocomplete: 'off', ariaLabel: `Nombre de ${k.nombre}` });
+        return el('form', { onsubmit: ev => { ev.preventDefault(); renombrarNino(k.id, campo.value); } }, campo,
+          el('button', { type: 'submit', textContent: 'Guardar', ariaLabel: `Guardar nombre de ${k.nombre}` }),
+          el('button', { type: 'button', className: 'eliminar', textContent: 'Quitar', ariaLabel: `Quitar a ${k.nombre} de la lista`, onclick: () => eliminarNino(k.id) }));
+      }));
+    }
+
+    function avisoNinos(texto) { document.getElementById('msg-ninos').textContent = texto; }
+
+    // Devuelve el nombre limpio, o null (y avisa) si no se puede usar
+    function validarNombre(texto, id) {
+      const nombre = texto.trim().replace(/\s+/g, ' ');
+      const igual = k => k.id !== id && k.nombre.toLowerCase() === nombre.toLowerCase();
+      if (!nombre || nombre in {}) avisoNinos('Escribe un nombre válido.');
+      else if (ninos.some(igual)) avisoNinos('Ese nombre ya está en la lista.');
+      else return nombre;
+      return null;
+    }
+
+    function agregarNino(ev) {
+      ev.preventDefault();
+      const campo = document.getElementById('nuevo-nino');
+      const nombre = validarNombre(campo.value);
+      if (!nombre) return;
+      let n = 1;
+      while (ninos.some(k => k.id === `n${n}`)) n++;
+      ninos.push({ id: `n${n}`, nombre, icono: ICONOS.find(i => !ninos.some(k => k.icono === i)) || '⭐' });
+      guardarNinos(ninos);
+      campo.value = '';
+      refrescar();
+      avisoNinos(`Se agregó a ${nombre}.`);
+    }
+
+    function renombrarNino(id, texto) {
+      const k = ninos.find(x => x.id === id);
+      const nombre = validarNombre(texto, id);
+      if (!nombre || nombre === k.nombre) return;
+      const data = getData();
+      if (nombresEnDatos(data).includes(nombre)) {
+        avisoNinos('Ya hay puntos guardados con ese nombre. Usa otro para no mezclarlos.');
+        return;
+      }
+      const anterior = k.nombre;
+      [data.totales, ...Object.values(data.diario), ...Object.values(data.semanal)].forEach(g => {
+        if (anterior in g) { g[nombre] = g[anterior]; delete g[anterior]; }
+      });
+      data.historial.forEach(r => { if (r.n === anterior) r.n = nombre; });
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      k.nombre = nombre;
+      guardarNinos(ninos);
+      if (nino === anterior) nino = nombre;
+      refrescar();
+      avisoNinos('Nombre guardado.');
+    }
+
+    function eliminarNino(id) {
+      if (ninos.length === 1) { avisoNinos('Debe quedar al menos un nombre.'); return; }
+      const k = ninos.find(x => x.id === id);
+      if (!confirm(`¿Quitar a ${k.nombre} de la lista? Sus puntos se conservan en este navegador y vuelven si lo agregas otra vez con el mismo nombre.`)) return;
+      ninos = ninos.filter(x => x.id !== id);
+      guardarNinos(ninos);
+      refrescar();
+      avisoNinos(`Se quitó a ${k.nombre} de la lista.`);
+    }
+
+    function refrescar() {
+      const data = getData();
+      pintarNinos();
+      render(data);
+      if (vista === 'graficos') renderGraficos(data);
+    }
+
+    function selPts(p, boton) {
       puntos = p;
       document.getElementById('puntos-display').textContent = `+${puntos}`;
-      document.querySelectorAll('.pto-btn').forEach(b => b.style.borderColor = '#F48FB1');
-      el.style.borderColor = '#E91E63';
+      document.querySelectorAll('.pto-btn').forEach(b => { b.style.borderColor = '#F48FB1'; b.setAttribute('aria-pressed', 'false'); });
+      boton.style.borderColor = '#E91E63';
+      boton.setAttribute('aria-pressed', 'true');
     }
 
     function getData() {
-      return JSON.parse(localStorage.getItem(storageKey) || '{"historial":[],"totales":{"Luke":0,"Dalia":0,"Iris":0},"diario":{},"semanal":{}}');
+      const vacio = { historial: [], totales: {}, diario: {}, semanal: {} };
+      const guardado = localStorage.getItem(storageKey);
+      if (guardado === null) return vacio;
+      try {
+        const leido = JSON.parse(guardado);
+        if (!esObjeto(leido)) throw new Error('formato');
+        const data = { ...vacio, ...leido };
+        const sano = Array.isArray(data.historial) && data.historial.every(esObjeto) && esObjeto(data.totales) &&
+          [data.diario, data.semanal].every(g => esObjeto(g) && Object.values(g).every(esObjeto));
+        if (!sano) throw new Error('formato');
+        return data;
+      } catch (e) {
+        localStorage.setItem(storageKey + '_danado', guardado); // copia por si se puede recuperar
+        localStorage.setItem(storageKey, JSON.stringify(vacio));
+        const aviso = document.getElementById('aviso');
+        aviso.textContent = 'Se reiniciaron los datos guardados porque estaban dañados.';
+        aviso.hidden = false;
+        return vacio;
+      }
     }
 
     function calcTotales(data, filtro) {
-      const kids = ['Luke','Dalia','Iris'];
-      let result;
-      if (filtro === 'diario') {
-        const hoy = getToday();
-        result = kids.map(k => ({ n: k, p: (data.diario[hoy] && data.diario[hoy][k]) || 0 }));
-      } else if (filtro === 'semanal') {
-        const semana = getWeekKey(new Date());
-        result = kids.map(k => ({ n: k, p: (data.semanal[semana] && data.semanal[semana][k]) || 0 }));
-      } else {
-        result = kids.map(k => ({ n: k, p: data.totales[k] || 0 }));
-      }
-      return result.sort((a, b) => b.p - a.p);
+      const grupo = filtro === 'diario' ? data.diario[getToday()]
+        : filtro === 'semanal' ? data.semanal[getWeekKey(new Date())]
+        : data.totales;
+      return ninos.map(k => ({ n: k.nombre, i: k.icono, p: num(grupo && grupo[k.nombre]) })).sort((a, b) => b.p - a.p);
     }
 
     let chartS, chartT;
 
+    function activarTab(id) {
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.id === id);
+        t.setAttribute('aria-pressed', t.id === id);
+      });
+    }
+
     function verGraficos() {
       vista = 'graficos';
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById('tab-graficos').classList.add('active');
+      activarTab('tab-graficos');
       document.getElementById('totales-titulo').textContent = 'Gráficos';
       document.getElementById('seccion-graficos').style.display = 'block';
       setTimeout(() => renderGraficos(getData()), 50);
     }
 
     function renderGraficos(data) {
-      const kids = ['Luke','Dalia','Iris'];
-      const icons = ['👦','👧','👻'];
-      const colors = ['#4DB6AC','#F48FB1','#B2DFDB'];
-      const borderColors = ['#3D9E91','#E91E63','#80CBC4'];
+      const sinChart = typeof Chart === 'undefined';
+      const avisoGrafico = document.getElementById('aviso-grafico');
+      avisoGrafico.hidden = !sinChart;
+      avisoGrafico.textContent = sinChart ? 'No se pudo cargar el gráfico. Tus puntos siguen guardados.' : '';
+      document.getElementById('graficos').hidden = sinChart;
+      if (sinChart) return;
+
+      const kids = ninos.map(k => k.nombre);
+      const icons = ninos.map(k => k.icono);
+      const paleta = [['#4DB6AC','#3D9E91'], ['#F48FB1','#E91E63'], ['#B2DFDB','#80CBC4'], ['#F8BBD0','#F48FB1'], ['#00796B','#004D40'], ['#C2185B','#880E4F']];
+      const colors = kids.map((k, i) => paleta[i % paleta.length][0]);
+      const borderColors = kids.map((k, i) => paleta[i % paleta.length][1]);
 
       // Semana
       const semanaLabels = [];
-      const semanaData = [[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]];
+      const semanaData = kids.map(() => [0,0,0,0,0,0,0]);
       for (let i = 6; i >= 0; i--) {
         const d = new Date();
         d.setDate(d.getDate() - i);
@@ -244,7 +429,7 @@
         semanaLabels.push(label);
         kids.forEach((k, idx) => {
           if (data.diario[key]) {
-            semanaData[idx][6-i] = data.diario[key][k] || 0;
+            semanaData[idx][6-i] = num(data.diario[key][k]);
           }
         });
       }
@@ -267,13 +452,13 @@
         options: {
           responsive: true,
           plugins: { legend: { position: 'bottom', labels: { color: '#333', font: { family: 'Nunito', size: 12 } } } },
-          scales: { y: { beginAtZero: true, ticks: { color: '#888' }, grid: { color: '#eee' } }, x: { ticks: { color: '#888' }, grid: { display: false } } },
+          scales: { y: { beginAtZero: true, ticks: { color: '#666' }, grid: { color: '#eee' } }, x: { ticks: { color: '#666' }, grid: { display: false } } },
           animation: { duration: 800 }
         }
       });
 
       // Total
-      const totalData = kids.map(k => data.totales[k] || 0);
+      const totalData = kids.map(k => num(data.totales[k]));
       if (chartT) chartT.destroy();
       const ctxT = document.getElementById('chartTotal').getContext('2d');
       chartT = new Chart(ctxT, {
@@ -289,9 +474,9 @@
       });
     }
 
-    function verDiario() { vista = 'diario'; document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.getElementById('tab-diario').classList.add('active'); document.getElementById('totales-titulo').textContent = 'Puntos de hoy'; document.getElementById('seccion-graficos').style.display = 'none'; render(getData()); }
-    function verSemanal() { vista = 'semanal'; document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.getElementById('tab-semanal').classList.add('active'); document.getElementById('totales-titulo').textContent = 'Puntos de esta semana'; document.getElementById('seccion-graficos').style.display = 'none'; render(getData()); }
-    function verTotal() { vista = 'total'; document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.getElementById('tab-total').classList.add('active'); document.getElementById('totales-titulo').textContent = 'Total acumulado'; document.getElementById('seccion-graficos').style.display = 'none'; render(getData()); }
+    function verDiario() { vista = 'diario'; activarTab('tab-diario'); document.getElementById('totales-titulo').textContent = 'Puntos de hoy'; document.getElementById('seccion-graficos').style.display = 'none'; render(getData()); }
+    function verSemanal() { vista = 'semanal'; activarTab('tab-semanal'); document.getElementById('totales-titulo').textContent = 'Puntos de esta semana'; document.getElementById('seccion-graficos').style.display = 'none'; render(getData()); }
+    function verTotal() { vista = 'total'; activarTab('tab-total'); document.getElementById('totales-titulo').textContent = 'Total acumulado'; document.getElementById('seccion-graficos').style.display = 'none'; render(getData()); }
 
     function fmt() {
       return new Date().toLocaleString('es-MX', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -303,8 +488,9 @@
       calcTotales(data, vista).forEach((r, i) => {
         const li = document.createElement('li');
         const pos = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i+1}º`;
-        const icon = r.n === 'Luke' ? '👦' : r.n === 'Dalia' ? '👧' : '👻';
-        li.innerHTML = `<span><span class="pos">${pos}</span><span class="tnom">${icon} ${r.n}</span></span><span class="tpts">⭐ ${r.p}</span>`;
+        li.append(
+          el('span', {}, el('span', { className: 'pos', textContent: pos }), el('span', { className: 'tnom', textContent: `${r.i} ${r.n}` })),
+          el('span', { className: 'tpts', textContent: `⭐ ${r.p}` }));
         tot.appendChild(li);
       });
       const hist = document.getElementById('historial');
@@ -313,7 +499,13 @@
         const li = document.createElement('li');
         const cls = r.p < 0 ? 'pts-neg' : 'pts';
         const signo = r.p < 0 ? r.p : `+${r.p}`;
-        li.innerHTML = `<span><span class="nino">${r.n}</span> <span class="${cls}">${signo}</span>${r.a ? '<br><span style="color:#888;font-size:0.78em">'+r.a+'</span>' : ''}</span><span class="fecha">${r.f}</span>`;
+        const info = el('span', {}, el('span', { className: 'nino', textContent: r.n }), ' ', el('span', { className: cls, textContent: signo }));
+        if (r.a) {
+          const act = el('span', { textContent: r.a });
+          act.style.cssText = 'color:#666;font-size:0.78em';
+          info.append(el('br'), act);
+        }
+        li.append(info, el('span', { className: 'fecha', textContent: r.f }));
         hist.appendChild(li);
       });
     }
@@ -325,41 +517,68 @@
       data.historial.push({ n: nino, p: puntos, a: actividad, f: fmt() });
       actividad = '';
       document.getElementById('actividadSelect').value = '';
-      data.totales[nino] = (data.totales[nino] || 0) + puntos;
-      if (!data.diario[hoy]) data.diario[hoy] = { Luke: 0, Dalia: 0, Iris: 0 };
-      data.diario[hoy][nino] = (data.diario[hoy][nino] || 0) + puntos;
-      if (!data.semanal[semana]) data.semanal[semana] = { Luke: 0, Dalia: 0, Iris: 0 };
-      data.semanal[semana][nino] = (data.semanal[semana][nino] || 0) + puntos;
+      data.totales[nino] = num(data.totales[nino]) + puntos;
+      if (!data.diario[hoy]) data.diario[hoy] = {};
+      data.diario[hoy][nino] = num(data.diario[hoy][nino]) + puntos;
+      if (!data.semanal[semana]) data.semanal[semana] = {};
+      data.semanal[semana][nino] = num(data.semanal[semana][nino]) + puntos;
       localStorage.setItem(storageKey, JSON.stringify(data));
-      render(data);
-      const m = document.getElementById('msg');
-      m.textContent = `✅ +${puntos} para ${nino}`;
-      setTimeout(() => m.textContent = '', 2000);
+      refrescar();
+      mostrarMsg(`✅ +${puntos} para ${nino}`);
     }
 
+    function mostrarMsg(texto) {
+      const m = document.getElementById('msg');
+      m.textContent = texto;
+      clearTimeout(msgTimer);
+      msgTimer = setTimeout(() => m.textContent = '', 2000);
+    }
+
+    // Quitar baja el total y sale, en este orden, de: días anteriores (del más reciente al
+    // más antiguo), puntos del total sin día registrado y, solo si no alcanza, los de hoy.
     function quitar() {
       const data = getData();
       const hoy = getToday();
-      const semana = getWeekKey(new Date());
-      const quitarPts = Math.min(puntos, data.totales[nino] || 0);
+      const total = num(data.totales[nino]);
+      const quitarPts = Math.min(puntos, total);
+      if (quitarPts <= 0) { mostrarMsg(`${nino} no tiene puntos para quitar`); return; }
+
+      const conFecha = Object.values(data.diario).reduce((t, d) => t + num(d[nino]), 0);
+      let falta = quitarPts;
+      const descontar = dia => {
+        const grupo = data.diario[dia];
+        const n = Math.min(falta, num(grupo && grupo[nino]));
+        if (n <= 0) return;
+        grupo[nino] -= n;
+        const semana = data.semanal[getWeekKey(new Date(dia + 'T00:00'))];
+        if (semana) semana[nino] = Math.max(0, num(semana[nino]) - n);
+        falta -= n;
+      };
+      Object.keys(data.diario).filter(d => d !== hoy).sort().reverse().forEach(descontar);
+      falta -= Math.min(falta, Math.max(0, total - conFecha));
+      descontar(hoy);
+
+      data.totales[nino] = total - quitarPts;
+      // Registros de versiones anteriores pueden no cuadrar: hoy y la semana nunca superan el total
+      [data.diario[hoy], data.semanal[getWeekKey(new Date())]].forEach(g => {
+        if (g) g[nino] = Math.min(num(g[nino]), data.totales[nino]);
+      });
       data.historial.push({ n: nino, p: -quitarPts, f: fmt() });
-      data.totales[nino] = Math.max(0, (data.totales[nino] || 0) - quitarPts);
-      if (data.diario[hoy]) data.diario[hoy][nino] = Math.max(0, (data.diario[hoy][nino] || 0) - quitarPts);
-      if (data.semanal[semana]) data.semanal[semana][nino] = Math.max(0, (data.semanal[semana][nino] || 0) - quitarPts);
       localStorage.setItem(storageKey, JSON.stringify(data));
-      render(data);
-      const m = document.getElementById('msg');
-      m.textContent = `❌ -${quitarPts} para ${nino}`;
-      setTimeout(() => m.textContent = '', 2000);
+      refrescar();
+      mostrarMsg(`❌ -${quitarPts} para ${nino}`);
     }
 
     function resetear() {
       if (!confirm('¿Limpiar TODO el registro?')) return;
       localStorage.removeItem(storageKey);
-      render(getData());
+      localStorage.removeItem(storageKey + '_danado');
+      refrescar();
     }
 
-    render(getData());
+    let ninos = cargarNinos();
+    let nino = ninos[0].nombre;
+    refrescar();
   </script>
 </body>
 </html>

@@ -49,11 +49,13 @@
     --borde-tenue: #B2DFDB;
     --borde-fuerte: #00897B;
     --acento: #4DB6AC;
-    --acento-osc: #00897B;
-    --acento-hover: #00695C;
+    --acento-osc: #00695C;      /* AA tambien sobre las casillas resaltadas */
+    --acento-hover: #004D40;
     --acento-tenue: #E0F2F1;
     --acento-tenue-2: #B2DFDB;
-    --on-acento: #FFFFFF;       /* texto sobre boton de acento */
+    --on-acento: #333333;       /* texto sobre turquesa o rosa de marca */
+    --on-acento-osc: #FFFFFF;   /* texto sobre acento-osc o acento-hover */
+    --foco: #00695C;            /* anillo de foco */
     --rosa-tenue: #FDDCCC;
     --rosa-texto: #8E2C4A;      /* texto sobre rosa-tenue */
     --error-fondo: #FCE4EC;
@@ -82,11 +84,13 @@
     --borde-tenue: #CFC0A6;
     --borde-fuerte: #2E7D6E;
     --acento: #6FA89F;
-    --acento-osc: #2E7D6E;
-    --acento-hover: #24645A;
+    --acento-osc: #24645A;
+    --acento-hover: #1B4D45;
     --acento-tenue: #DCE7DF;
     --acento-tenue-2: #CFE0D4;
-    --on-acento: #FFFFFF;
+    --on-acento: #333333;
+    --on-acento-osc: #FFFFFF;
+    --foco: #24645A;
     --rosa-tenue: #F2D6BE;
     --rosa-texto: #8E2C4A;
     --error-fondo: #F6DADF;
@@ -119,6 +123,8 @@
     --acento-tenue: #23485C;
     --acento-tenue-2: #2C4A52;
     --on-acento: #0E1524;
+    --on-acento-osc: #0E1524;
+    --foco: #7FD8CF;
     --rosa-tenue: #3B2C46;
     --rosa-texto: #FFC0D2;
     --error-fondo: #4A2436;
@@ -160,13 +166,32 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--turquesa-osc);
+    outline: 3px solid var(--foco);
     outline-offset: 2px;
   }
 
   .hidden {
     display: none !important;
   }
+
+  .solo-lector, #status-banner.hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Oculto a la vista pero presente: una region viva con display:none
+     no siempre se anuncia al volver a mostrarse */
+  #status-banner.hidden { display: block !important; animation: none; }
+  #status-banner.hidden button { display: none; }
+
+  /* Los paneles reciben el foco al abrirse, pero no son un control */
+  .panel-config-caja:focus, .modal:focus { outline: none; }
 
   /* ============================================================
      HEADER
@@ -292,14 +317,14 @@
     box-shadow: 0 2px 6px rgba(77, 182, 172, .35);
   }
 
-  .btn-turquesa:hover { background: var(--turquesa-osc); }
+  .btn-turquesa:hover { background: var(--acento-hover); color: var(--on-acento-osc); }
 
   .btn-rosa {
     background: var(--rosa);
     color: var(--on-acento);
   }
 
-  .btn-rosa:hover { background: var(--rosa-osc); }
+  .btn-rosa:hover { background: var(--rosa-piel); }
 
   .btn-blanco {
     background: var(--superficie);
@@ -320,10 +345,10 @@
   /* Compartir por Telegram */
   .btn-telegram {
     background: #2AABEE;
-    color: #FFFFFF;
+    color: #333333;
   }
 
-  .btn-telegram:hover { background: #229ED9; }
+  .btn-telegram:hover { background: #5CC1F3; }
 
   .btn-capinibot {
     background: var(--acento-tenue);
@@ -428,7 +453,7 @@
   .toggle-wrap input:checked + .pista-visual { background: var(--acento); }
   .toggle-wrap input:checked + .pista-visual::after { transform: translateX(20px); }
   .toggle-wrap input:focus-visible + .pista-visual {
-    outline: 3px solid var(--turquesa-osc);
+    outline: 3px solid var(--foco);
     outline-offset: 2px;
   }
 
@@ -520,12 +545,16 @@
     z-index: 2;
     position: relative;
   }
+  /* El tablero recorta lo que sobresale: el anillo va por dentro */
+  .celda:focus-visible { outline: 3px solid var(--on-acento); outline-offset: -5px; }
   .celda--error { background: var(--error-fondo); color: var(--error-texto); }
   .celda--seleccionada.celda--error { background: var(--rosa); color: var(--on-acento); }
   .celda--fija { color: var(--texto); }
   .celda--usuario { color: var(--acento-osc); }
   .celda--usuario.celda--error { color: var(--error-texto); }
-  .celda--seleccionada.celda--usuario { color: var(--on-acento); }
+  .celda--seleccionada.celda--usuario,
+  .celda--seleccionada.celda--fija,
+  .celda--seleccionada .notas span { color: var(--on-acento); }
 
   /* El error siempre gana: se muestra en rosa-osc */
   .celda.celda--error { color: var(--error-texto); }
@@ -767,7 +796,7 @@
     width: 100%;
     min-height: 50px;
     background: var(--acento-osc);
-    color: var(--on-acento);
+    color: var(--on-acento-osc);
     border-radius: var(--radio);
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
@@ -1197,6 +1226,15 @@
     .herramienta { min-height: 62px; }
     .herramienta .etiqueta { font-size: 10px; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1313,6 +1351,7 @@
       <span id="status-text"></span>
       <button type="button" id="btn-close-banner" aria-label="Cerrar el mensaje" title="Cerrar mensaje">✕</button>
     </div>
+    <p id="anuncio-jugada" class="solo-lector" role="status" aria-live="polite"></p>
   </section>
 
   <!-- Columna derecha: herramientas -->
@@ -1352,7 +1391,7 @@
     <div class="teclado">
       <div class="teclado-cabecera">
         <span class="teclado-titulo">Teclado</span>
-        <span id="mode-indicator">Modo: Número normal</span>
+        <span id="mode-indicator" aria-live="polite">Modo: Número normal</span>
       </div>
       <div id="numpad" role="group" aria-label="Teclado numérico del 1 al 9"></div>
     </div>
@@ -1402,7 +1441,7 @@
 
 <!-- Panel de configuración de colores -->
 <div id="panel-config" class="panel-config" role="dialog" aria-modal="true" aria-labelledby="titulo-config">
-  <div class="panel-config-caja">
+  <div class="panel-config-caja" tabindex="-1">
     <div class="panel-config-cabecera">
       <h2 id="titulo-config">Configurar colores</h2>
       <button type="button" id="btn-cerrar-config" class="panel-config-cerrar" aria-label="Cerrar configuración" title="Cerrar">✕</button>
@@ -1465,8 +1504,8 @@
       <p class="grupo-config-titulo">Números y textos</p>
       <div class="fila-color">
         <label for="cfg-num-usuario">Números que pones tú</label>
-        <span class="hex" id="hex-num-usuario">#00897B</span>
-        <input type="color" id="cfg-num-usuario" value="#00897B">
+        <span class="hex" id="hex-num-usuario">#00695C</span>
+        <input type="color" id="cfg-num-usuario" value="#00695C">
       </div>
       <div class="fila-color">
         <label for="cfg-num-fijo">Números fijos</label>
@@ -1505,7 +1544,7 @@
 
 <!-- Modal de victoria -->
 <div id="victory-modal" class="modal-fondo hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
-  <div class="modal">
+  <div class="modal" tabindex="-1">
     <div class="trofeo" aria-hidden="true">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a4 4 0 004 4M17 6h3v1a4 4 0 01-4 4"/>
@@ -1613,6 +1652,55 @@
   const victoryModal = document.getElementById('victory-modal');
   const iconPause = document.getElementById('icon-pause');
   const iconPlay = document.getElementById('icon-play');
+
+  // ==========================================
+  // 0. FOCO EN PANELES
+  // ==========================================
+
+  // Paneles abiertos; el ultimo es el que manda. Puede haber dos: Colores
+  // se puede abrir con el raton mientras la partida esta en pausa.
+  const panelesAbiertos = [];
+
+  function celdaSeleccionada() {
+    return gridEl.children[state.selected.r * 9 + state.selected.c];
+  }
+
+  function abrirFoco(panel, inicial, origen, cerrar) {
+    if (panelesAbiertos.some(p => p.panel === panel)) return;
+    panelesAbiertos.push({ panel, origen, cerrar });
+    inicial.focus({ preventScroll: true });
+  }
+
+  // Llamar DESPUES de ocultar el panel. Devuelve el foco a quien lo abrio,
+  // salvo que la persona ya lo haya llevado a otro control.
+  function cerrarFoco(panel) {
+    const i = panelesAbiertos.findIndex(p => p.panel === panel);
+    if (i === -1) return;
+    const [{ origen }] = panelesAbiertos.splice(i, 1);
+    const activo = document.activeElement;
+    if (activo && activo !== document.body && !panel.contains(activo)) return;
+    const visible = origen && origen !== document.body && origen.getClientRects().length > 0;
+    const destino = visible ? origen : celdaSeleccionada();
+    if (destino) destino.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const actual = panelesAbiertos[panelesAbiertos.length - 1];
+    if (!actual) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      actual.cerrar();
+    } else if (e.key === 'Tab') {
+      const controles = Array.from(actual.panel.querySelectorAll('button, input, a[href]'))
+        .filter(el => !el.disabled && el.getClientRects().length > 0);
+      const i = controles.indexOf(document.activeElement);
+      const ultimo = controles.length - 1;
+      if (e.shiftKey ? i <= 0 : (i === -1 || i === ultimo)) {
+        e.preventDefault();
+        controles[e.shiftKey ? ultimo : 0].focus();
+      }
+    }
+  });
 
   // ==========================================
   // 1. GENERADOR Y SOLUCIONADOR DE SUDOKU
@@ -1841,6 +1929,8 @@
     hideBanner();
     victoryModal.classList.add('hidden');
     pauseOverlay.classList.add('hidden');
+    cerrarFoco(victoryModal);
+    cerrarFoco(pauseOverlay);
     updateDifficultyButtons();
     updateHintsBadge();
     resetTimer();
@@ -1875,6 +1965,8 @@
     hideBanner();
     victoryModal.classList.add('hidden');
     pauseOverlay.classList.add('hidden');
+    cerrarFoco(victoryModal);
+    cerrarFoco(pauseOverlay);
     updateHintsBadge();
     resetTimer();
     renderBoard();
@@ -1910,6 +2002,8 @@
     hideBanner();
     victoryModal.classList.add('hidden');
     pauseOverlay.classList.add('hidden');
+    cerrarFoco(victoryModal);
+    cerrarFoco(pauseOverlay);
     updateDifficultyButtons();
     updateHintsBadge();
     resetTimer(state.seconds);
@@ -1940,6 +2034,28 @@
     renderBoard();
   }
 
+  // Flechas: la seleccion y el foco van juntos. La pagina solo se desplaza
+  // si la celda quedo fuera de la vista o debajo del encabezado fijo.
+  function moverSeleccion(r, c) {
+    selectCell(r, c);
+    const celda = celdaSeleccionada();
+    celda.focus({ preventScroll: true });
+    const caja = celda.getBoundingClientRect();
+    const tope = document.querySelector('.capini-header').getBoundingClientRect().bottom;
+    if (caja.top < tope || caja.bottom > window.innerHeight) {
+      celda.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  // Lo que cambia en la celda elegida, para lectores de pantalla.
+  // Usa su aria-label, que solo menciona errores si estan a la vista.
+  function anunciarJugada() {
+    const errores = gridEl.querySelectorAll('[aria-label$="con error"]').length;
+    document.getElementById('anuncio-jugada').textContent =
+      celdaSeleccionada().getAttribute('aria-label') +
+      (errores ? `. Celdas con error: ${errores}` : '');
+  }
+
   function saveSnapshot() {
     state.history.push({
       board: state.board.map(row => [...row]),
@@ -1956,6 +2072,7 @@
     state.verifyHighlights.clear();
     hideBanner();
     renderBoard();
+    anunciarJugada();
   }
 
   function eraseCell() {
@@ -1971,6 +2088,7 @@
     state.verifyHighlights.delete(`${r}-${c}`);
     hideBanner();
     renderBoard();
+    anunciarJugada();
   }
 
   function handleNumberInput(num) {
@@ -2007,6 +2125,7 @@
     }
 
     renderBoard();
+    anunciarJugada();
     checkAutoCompletion();
   }
 
@@ -2136,8 +2255,16 @@
     document.getElementById('victory-time').textContent = formatTime(state.seconds);
     document.getElementById('victory-hints').textContent = String(state.hintsUsed);
     victoryModal.classList.remove('hidden');
+    // El foco va al cuadro y no a "Jugar otra partida": si se mantiene
+    // Enter presionado no debe empezar otra partida sin querer.
+    abrirFoco(victoryModal, victoryModal.querySelector('.modal'), document.activeElement, cerrarVictoria);
     clearSavedGame();
     saveGame();
+  }
+
+  function cerrarVictoria() {
+    victoryModal.classList.add('hidden');
+    cerrarFoco(victoryModal);
   }
 
   // ==========================================
@@ -2212,6 +2339,11 @@
         else desc += ', vacía';
         if (isConflict) desc += ', con error';
         cell.setAttribute('aria-label', desc);
+
+        // Una sola parada de Tab para todo el tablero: la celda elegida
+        cell.tabIndex = isSelected ? 0 : -1;
+        if (isSelected) cell.setAttribute('aria-current', 'true');
+        else cell.removeAttribute('aria-current');
       }
     }
 
@@ -2307,10 +2439,13 @@
       pauseOverlay.classList.remove('hidden');
       iconPause.classList.add('hidden');
       iconPlay.classList.remove('hidden');
+      abrirFoco(pauseOverlay, document.getElementById('btn-resume-overlay'),
+        document.getElementById('btn-toggle-timer'), togglePause);
     } else {
       pauseOverlay.classList.add('hidden');
       iconPause.classList.remove('hidden');
       iconPlay.classList.add('hidden');
+      cerrarFoco(pauseOverlay);
     }
     saveGame();
   }
@@ -2329,6 +2464,7 @@
 
   function hideBanner() {
     statusBanner.classList.add('hidden');
+    statusText.textContent = '';
   }
 
   // ==========================================
@@ -2361,7 +2497,7 @@
   });
 
   document.getElementById('btn-play-again').addEventListener('click', () => startNewGame(state.difficulty));
-  document.getElementById('btn-close-victory').addEventListener('click', () => victoryModal.classList.add('hidden'));
+  document.getElementById('btn-close-victory').addEventListener('click', cerrarVictoria);
 
   // ── Tema de color ───────────────────────────────────────
   const btnTema = document.getElementById('btn-tema');
@@ -2382,33 +2518,42 @@
   }
 
   if (btnTema && temaMenu) {
+    const opcionesTema = Array.from(temaMenu.querySelectorAll('.tema-opcion'));
+
+    const cerrarTema = () => {
+      temaMenu.classList.remove('abierto');
+      btnTema.setAttribute('aria-expanded', 'false');
+      cerrarFoco(temaMenu);
+    };
+
     btnTema.addEventListener('click', (e) => {
       e.stopPropagation();
-      const abierto = temaMenu.classList.toggle('abierto');
-      btnTema.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      if (temaMenu.classList.contains('abierto')) { cerrarTema(); return; }
+      temaMenu.classList.add('abierto');
+      btnTema.setAttribute('aria-expanded', 'true');
+      abrirFoco(temaMenu, temaMenu.querySelector('[aria-checked="true"]'), btnTema, cerrarTema);
     });
 
-    temaMenu.querySelectorAll('.tema-opcion').forEach(op => {
+    opcionesTema.forEach(op => {
       op.addEventListener('click', () => {
         aplicarTema(op.dataset.tema, true);
-        temaMenu.classList.remove('abierto');
-        btnTema.setAttribute('aria-expanded', 'false');
+        cerrarTema();
       });
+    });
+
+    temaMenu.addEventListener('keydown', (e) => {
+      const n = opcionesTema.length;
+      const i = opcionesTema.indexOf(document.activeElement);
+      const destino = { ArrowDown: (i + 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (destino === undefined) return;
+      e.preventDefault();
+      opcionesTema[destino].focus();
     });
 
     document.addEventListener('click', (e) => {
       if (!temaMenu.classList.contains('abierto')) return;
       if (temaMenu.contains(e.target) || btnTema.contains(e.target)) return;
-      temaMenu.classList.remove('abierto');
-      btnTema.setAttribute('aria-expanded', 'false');
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && temaMenu.classList.contains('abierto')) {
-        temaMenu.classList.remove('abierto');
-        btnTema.setAttribute('aria-expanded', 'false');
-        btnTema.focus();
-      }
+      cerrarTema();
     });
   }
 
@@ -2434,7 +2579,7 @@
     { id: 'cfg-tablero-sel',   var: '--tablero-sel',    hex: 'hex-tablero-sel',   def: '#4DB6AC' },
     { id: 'cfg-borde',         var: '--borde-celda',    hex: 'hex-borde',        def: '#D9E4E3' },
     { id: 'cfg-borde-fuerte',  var: '--borde-fuerte',   hex: 'hex-borde-fuerte', def: '#00897B' },
-    { id: 'cfg-num-usuario',   var: '--acento-osc',     hex: 'hex-num-usuario',  def: '#00897B' },
+    { id: 'cfg-num-usuario',   var: '--acento-osc',     hex: 'hex-num-usuario',  def: '#00695C' },
     { id: 'cfg-num-fijo',      var: '--texto',          hex: 'hex-num-fijo',     def: '#333333' },
     { id: 'cfg-notas',         var: '--texto-suave',    hex: 'hex-notas',        def: '#6B7B7A' },
     { id: 'cfg-texto',         var: '--texto-principal',hex: 'hex-texto',        def: '#333333' },
@@ -2501,11 +2646,13 @@
     refrescarPanel();
     panelConfig.classList.add('abierto');
     document.body.style.overflow = 'hidden';
+    abrirFoco(panelConfig, panelConfig.querySelector('.panel-config-caja'), btnConfig, cerrarPanel);
   }
 
   function cerrarPanel() {
     panelConfig.classList.remove('abierto');
     document.body.style.overflow = '';
+    cerrarFoco(panelConfig);
   }
 
   if (btnConfig && panelConfig) {
@@ -2513,9 +2660,6 @@
     document.getElementById('btn-cerrar-config').addEventListener('click', cerrarPanel);
     panelConfig.addEventListener('click', (e) => {
       if (e.target === panelConfig) cerrarPanel();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && panelConfig.classList.contains('abierto')) cerrarPanel();
     });
 
     // Vista previa en vivo mientras se mueve el color
@@ -2786,7 +2930,7 @@
 
   // Soporte completo para teclado físico
   document.addEventListener('keydown', (e) => {
-    if (state.isPaused) return;
+    if (panelesAbiertos.length > 0 || state.isPaused) return;
     const { r, c } = state.selected;
 
     if (e.key >= '1' && e.key <= '9') {
@@ -2803,16 +2947,16 @@
       undo();
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      selectCell((r + 8) % 9, c);
+      moverSeleccion((r + 8) % 9, c);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      selectCell((r + 1) % 9, c);
+      moverSeleccion((r + 1) % 9, c);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      selectCell(r, (c + 8) % 9);
+      moverSeleccion(r, (c + 8) % 9);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      selectCell(r, (c + 1) % 9);
+      moverSeleccion(r, (c + 1) % 9);
     }
   });
 

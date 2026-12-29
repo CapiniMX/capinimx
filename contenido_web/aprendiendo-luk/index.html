@@ -29,6 +29,21 @@
       min-height: 100vh;
     }
 
+    /* ENCABEZADO DE MARCA */
+    .brand-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #fff; }
+    .brand-logo { height: 44px; width: auto; display: block; }
+    .brand-lemma { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #333; font-size: .95rem; }
+
+    /* Con un juego en pantalla se oculta la portada */
+    body.playing .brand-header,
+    body.playing .nav-tabs,
+    body.playing .section { display: none; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+
     /* NAV TABS */
     .nav-tabs {
       display: flex;
@@ -48,26 +63,25 @@
       cursor: pointer;
       border: none;
       background: none;
-      color: white;
+      color: #333333;
       font-weight: 600;
       font-size: 14px;
       transition: all 0.3s ease;
     }
 
     .nav-tab.active {
-      background: rgba(0, 0, 0, 0.2);
-      border-bottom: 4px solid white;
+      background: rgba(255, 255, 255, 0.35);
+      border-bottom: 4px solid #333333;
     }
 
     .nav-tab:hover {
-      background: rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     /* BACK BUTTON */
     .back-btn {
-      position: absolute;
-      top: 10px;
-      left: 10px;
+      display: block;
+      margin-bottom: 16px;
       background: var(--accent-teal);
       border: none;
       padding: 10px 16px;
@@ -75,8 +89,8 @@
       color: var(--bg-primary);
       cursor: pointer;
       font-weight: 700;
-      z-index: 101;
       font-size: 14px;
+      min-height: 44px;
     }
 
     .back-btn:hover {
@@ -189,6 +203,8 @@
       border-radius: 16px;
       padding: 30px;
       text-align: center;
+      color: white;
+      font-family: inherit;
       cursor: pointer;
       transition: all 0.3s ease;
     }
@@ -198,6 +214,8 @@
       border-color: var(--accent-pink);
       box-shadow: 0 15px 40px rgba(77, 182, 172, 0.3);
     }
+
+    .game-card span { display: block; }
 
     .game-icon {
       font-size: 56px;
@@ -219,6 +237,16 @@
     }
 
     /* DIFFICULTY SELECTOR */
+    .difficulty-dialog {
+      margin: auto; padding: 40px; border: none; border-radius: 20px;
+      background: var(--bg-secondary); color: white; text-align: center; max-width: 400px;
+    }
+    .difficulty-dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+    .dialog-cancel {
+      margin-top: 20px; padding: 10px 20px; background: transparent; border: 2px solid var(--accent-teal);
+      color: var(--accent-teal); border-radius: 8px; cursor: pointer; font-weight: 700;
+    }
+
     .difficulty-selector {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -246,6 +274,7 @@
     }
 
     .difficulty-btn:hover {
+      color: var(--bg-primary);
       background: var(--accent-pink);
       border-color: var(--accent-pink);
     }
@@ -277,6 +306,9 @@
       font-size: 20px;
       color: var(--accent-teal);
     }
+
+    /* Reciben el foco por código, no con Tab */
+    #gameTitle:focus, #arena:focus { outline: none; }
 
     /* TIMER/PROGRESS */
     .progress-bar {
@@ -395,6 +427,9 @@
       justify-content: center;
       font-weight: 700;
       font-size: 24px;
+      font-family: inherit;
+      color: var(--bg-primary);
+      border: none;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.1s ease;
@@ -422,7 +457,7 @@
     }
 
     .correct { color: #2ecc71; }
-    .wrong { color: #e74c3c; }
+    .wrong { color: #FF8A7A; }
 
     /* RESULTS */
     .results-container {
@@ -487,7 +522,7 @@
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      .app-title { font-size: 36px; }
+      .app-title { font-size: clamp(24px, 8vw, 36px); }
       .operation { font-size: 36px; }
       .answers-grid { grid-template-columns: 1fr; }
       .difficulty-selector { grid-template-columns: 1fr; }
@@ -495,21 +530,36 @@
       .visual-arena { height: 300px; }
       .nav-tab { font-size: 12px; padding: 12px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <header class="brand-header">
+    <img src="../../assets/logo/capini-logo-transparent.png" alt="CAPINI - Creciendo Juntos" class="brand-logo">
+    <span class="brand-lemma">Creciendo Juntos</span>
+  </header>
+
   <!-- NAV TABS -->
-  <div class="nav-tabs">
-    <button class="nav-tab active" onclick="showTab('home')">🏠 Inicio</button>
-    <button class="nav-tab" onclick="showTab('games')">🎮 Juegos</button>
-    <button class="nav-tab" onclick="showTab('history')">📊 Historial</button>
+  <div class="nav-tabs" role="tablist" aria-label="Secciones de AprendiendoLuk">
+    <button class="nav-tab active" role="tab" id="tab-home" aria-controls="home" aria-selected="true" onclick="showTab('home')">🏠 Inicio</button>
+    <button class="nav-tab" role="tab" id="tab-games" aria-controls="games" aria-selected="false" tabindex="-1" onclick="showTab('games')">🎮 Juegos</button>
+    <button class="nav-tab" role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1" onclick="showTab('history')">📊 Historial</button>
   </div>
 
+  <main>
   <!-- HOME -->
-  <div id="home" class="section active">
+  <div id="home" class="section active" role="tabpanel" aria-labelledby="tab-home">
     <div class="home-container">
       <div class="app-header">
-        <div class="app-title">🧠 AprendiendoLuk</div>
+        <h1 class="app-title">🧠 AprendiendoLuk</h1>
         <div class="app-subtitle">Entrena tu mente con 3 juegos desafiantes</div>
       </div>
       <div class="stats">
@@ -527,32 +577,38 @@
   </div>
 
   <!-- GAMES -->
-  <div id="games" class="section">
-    <h1 style="text-align: center; margin-bottom: 40px; font-family: 'Montserrat', sans-serif;">Elige un Juego</h1>
+  <div id="games" class="section" role="tabpanel" aria-labelledby="tab-games">
+    <h2 style="text-align: center; font-size: 2em; margin-bottom: 40px; font-family: 'Montserrat', sans-serif;">Elige un Juego</h2>
     <div class="game-cards">
-      <div class="game-card" onclick="selectGame('suma')">
-        <div class="game-icon">🔢</div>
-        <div class="game-title">Suma Rápida</div>
-        <div class="game-description">Resuelve operaciones matemáticas lo más rápido que puedas</div>
-      </div>
-      <div class="game-card" onclick="selectGame('memoria')">
-        <div class="game-icon">🎨</div>
-        <div class="game-title">Memoria Secuencial</div>
-        <div class="game-description">Memoriza y repite secuencias de colores</div>
-      </div>
-      <div class="game-card" onclick="selectGame('visual')">
-        <div class="game-icon">👁️</div>
-        <div class="game-title">Velocidad Visual</div>
-        <div class="game-description">Identifica y toca los elementos correctos</div>
-      </div>
+      <button class="game-card" onclick="selectGame('suma')">
+        <span class="game-icon">🔢</span>
+        <span class="game-title">Suma Rápida</span>
+        <span class="game-description">Resuelve operaciones matemáticas lo más rápido que puedas</span>
+      </button>
+      <button class="game-card" onclick="selectGame('memoria')">
+        <span class="game-icon">🎨</span>
+        <span class="game-title">Memoria Secuencial</span>
+        <span class="game-description">Memoriza y repite secuencias de colores</span>
+      </button>
+      <button class="game-card" onclick="selectGame('visual')">
+        <span class="game-icon">👁️</span>
+        <span class="game-title">Velocidad Visual</span>
+        <span class="game-description">Identifica y toca los elementos correctos</span>
+      </button>
     </div>
   </div>
 
   <!-- HISTORY -->
-  <div id="history" class="section">
-    <h1 style="text-align: center; margin-bottom: 40px; font-family: 'Montserrat', sans-serif;">📊 Historial</h1>
+  <div id="history" class="section" role="tabpanel" aria-labelledby="tab-history">
+    <h2 style="text-align: center; font-size: 2em; margin-bottom: 40px; font-family: 'Montserrat', sans-serif;">📊 Historial</h2>
     <div id="historyList" style="max-width: 600px; margin: 0 auto;"></div>
   </div>
+
+  <!-- JUEGO EN PANTALLA -->
+  <div id="gameRoot"></div>
+  </main>
+
+  <div id="liveMsg" class="sr-only" role="status" aria-live="polite"></div>
 
   <script>
     const STORAGE_KEY = 'brainage_v1';
@@ -582,8 +638,12 @@
     function showTab(tabName) {
       document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
       document.getElementById(tabName).classList.add('active');
-      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const selected = btn.id === 'tab-' + tabName;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-selected', selected);
+        btn.tabIndex = selected ? 0 : -1;
+      });
 
       if (tabName === 'home') updateHome();
       if (tabName === 'history') updateHistory();
@@ -632,24 +692,45 @@
     // Show difficulty selector
     function showDifficultySelector(gameType) {
       const html = `
-        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000;">
-          <div style="background: var(--bg-secondary); padding: 40px; border-radius: 20px; text-align: center; max-width: 400px;">
-            <h2 style="margin-bottom: 20px; font-family: 'Montserrat', sans-serif;">Selecciona Dificultad</h2>
-            <div class="difficulty-selector">
-              <button class="difficulty-btn active" onclick="playGame('${gameType}', 'facil')">Fácil</button>
-              <button class="difficulty-btn" onclick="playGame('${gameType}', 'medio')">Medio</button>
-              <button class="difficulty-btn" onclick="playGame('${gameType}', 'dificil')">Difícil</button>
-            </div>
-            <button onclick="this.parentElement.parentElement.remove()" style="margin-top: 20px; padding: 10px 20px; background: transparent; border: 2px solid var(--accent-teal); color: var(--accent-teal); border-radius: 8px; cursor: pointer; font-weight: 700;">Cancelar</button>
+        <dialog class="difficulty-dialog" id="difficultyDialog" aria-labelledby="difficultyTitle" onclose="this.remove()">
+          <h2 id="difficultyTitle" style="margin-bottom: 20px; font-family: 'Montserrat', sans-serif;">Selecciona Dificultad</h2>
+          <div class="difficulty-selector">
+            <button class="difficulty-btn active" onclick="playGame('${gameType}', 'facil')">Fácil</button>
+            <button class="difficulty-btn" onclick="playGame('${gameType}', 'medio')">Medio</button>
+            <button class="difficulty-btn" onclick="playGame('${gameType}', 'dificil')">Difícil</button>
           </div>
-        </div>
+          <button class="dialog-cancel" onclick="this.closest('dialog').close()">Cancelar</button>
+        </dialog>
       `;
       document.body.insertAdjacentHTML('beforeend', html);
+      document.getElementById('difficultyDialog').showModal();
+    }
+
+    // Muestra una pantalla del juego y oculta la portada (ver body.playing en el CSS)
+    function renderGame(html) {
+      const root = document.getElementById('gameRoot');
+      const first = !document.body.classList.contains('playing');
+      const focusId = root.contains(document.activeElement) ? document.activeElement.id : '';
+      const hadFocus = root.contains(document.activeElement);
+      root.innerHTML = html;
+      document.body.classList.add('playing');
+      if (first) window.scrollTo(0, 0);
+      // Cada pantalla se vuelve a dibujar: se conserva el foco para jugar con teclado
+      if (first || hadFocus) {
+        const target = (focusId && document.getElementById(focusId)) ||
+                       document.getElementById('arena') || document.getElementById('gameTitle');
+        if (target) target.focus({ preventScroll: true });
+      }
+    }
+
+    // Mensaje para lectores de pantalla
+    function announce(text) {
+      document.getElementById('liveMsg').textContent = text;
     }
 
     // Play game
     function playGame(gameType, difficulty) {
-      document.body.innerHTML = document.body.innerHTML.split('<div style="position: fixed')[0];
+      document.getElementById('difficultyDialog')?.close();
 
       STATE.game = {
         type: gameType,
@@ -713,17 +794,17 @@
         <div class="game-container">
           <button class="back-btn" onclick="location.reload()">← Volver</button>
           <div class="game-header">
-            <div class="game-title-active">🔢 Suma Rápida</div>
+            <h1 class="game-title-active" id="gameTitle" tabindex="-1">🔢 Suma Rápida</h1>
             <div class="game-score">${STATE.game.suma.totalScore}</div>
           </div>
           <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
           <div class="operation">${a} ${op} ${b}</div>
           <div class="answers-grid">
-            ${answers.map(ans => `<button class="answer-btn" onclick="checkSumaAnswer(${ans})">${ans}</button>`).join('')}
+            ${answers.map((ans, i) => `<button class="answer-btn" id="answer-${i}" onclick="checkSumaAnswer(${ans})">${ans}</button>`).join('')}
           </div>
         </div>
       `;
-      document.body.innerHTML = html + document.body.innerHTML.split('<div class="game-container">')[0];
+      renderGame(html);
     }
 
     function checkSumaAnswer(ans) {
@@ -736,7 +817,26 @@
 
       STATE.game.suma.totalScore += pts;
       STATE.game.suma.round++;
+      announce(correct ? `Correcto, ${pts} puntos` : 'Incorrecto');
       nextSumaRound();
+    }
+
+    // Puntaje máximo de la partida actual, según las reglas de cada juego
+    function maxScore() {
+      const mult = { facil: 1, medio: 1.5, dificil: 2 }[STATE.game.difficulty];
+      const g = STATE.game[STATE.game.type];
+      if (STATE.game.type === 'suma') return g.config.rondas * Math.floor(30 * mult);
+      if (STATE.game.type === 'memoria') {
+        let total = 0;
+        for (let level = 1; level <= g.config.levels; level++) total += Math.floor((10 + level * 5) * mult);
+        return total;
+      }
+      return g.targetsShown * 10; // visual: depende de cuántos elementos correctos salieron
+    }
+
+    // 3 estrellas desde 75% del máximo, 2 desde 50%
+    function starsFor(score, max) {
+      return score > 0 && score >= max * 0.75 ? 3 : score > 0 && score >= max * 0.5 ? 2 : 1;
     }
 
     // Finish game
@@ -744,9 +844,7 @@
       if (STATE.game.finished) return; // cada partida se guarda una sola vez
       STATE.game.finished = true;
       const score = STATE.game[STATE.game.type]?.totalScore || 0;
-      const stars = { facil: score >= 400 ? 3 : score >= 200 ? 2 : 1,
-                     medio: score >= 700 ? 3 : score >= 350 ? 2 : 1,
-                     dificil: score >= 1000 ? 3 : score >= 500 ? 2 : 1 }[STATE.game.difficulty];
+      const stars = starsFor(score, maxScore());
 
       STATE.storage.totalSessions++;
       STATE.storage.bestScore = Math.max(STATE.storage.bestScore, score);
@@ -763,8 +861,8 @@
       const html = `
         <div class="results-container">
           <button class="back-btn" onclick="location.reload()">← Volver</button>
-          <div class="stars">${'⭐'.repeat(stars)}</div>
-          <div class="result-title">${['¡Bien!', '¡Excelente!', '¡Perfecto!'][stars - 1]}</div>
+          <div class="stars" role="img" aria-label="${stars} de 3 estrellas">${'⭐'.repeat(stars)}</div>
+          <h1 class="result-title" id="gameTitle" tabindex="-1">${['¡Bien!', '¡Excelente!', '¡Perfecto!'][stars - 1]}</h1>
           <div class="result-score">${score}</div>
           <div class="result-buttons">
             <button class="btn-primary" onclick="location.reload()">Jugar de Nuevo</button>
@@ -772,7 +870,9 @@
           </div>
         </div>
       `;
-      document.body.innerHTML = html + document.body.innerHTML.split('<div class="results-container">')[0];
+      renderGame(html);
+      window.scrollTo(0, 0);
+      announce(`Juego terminado. ${score} puntos, ${stars} de 3 estrellas.`);
     }
 
     // MEMORIA SECUENCIAL
@@ -787,6 +887,7 @@
       STATE.game.memoria = {
         config,
         colors: colorMap.slice(0, config.colors),
+        names: ['Rosa', 'Turquesa', 'Amarillo', 'Azul', 'Verde', 'Naranja'],
         sequence: [],
         playerInput: [],
         level: 1,
@@ -815,20 +916,20 @@
         <div class="game-container">
           <button class="back-btn" onclick="location.reload()">← Volver</button>
           <div class="game-header">
-            <div class="game-title-active">🎨 Memoria</div>
+            <h1 class="game-title-active" id="gameTitle" tabindex="-1">🎨 Memoria</h1>
             <div class="game-score">${mem.totalScore}</div>
           </div>
           <div class="level-info">Nivel ${mem.level} / ${mem.config.levels}</div>
           <div class="memoria-grid">
             ${mem.colors.map((color, i) => `
               <button class="color-btn" style="background-color: ${color};"
-                onclick="clickMemoriaColor(${i})" id="color-${i}"></button>
+                onclick="clickMemoriaColor(${i})" id="color-${i}" aria-label="${mem.names[i]}"></button>
             `).join('')}
           </div>
           <p style="text-align: center; color: #aaa; margin-top: 30px;">Repite la secuencia...</p>
         </div>
       `;
-      document.body.innerHTML = html + document.body.innerHTML.split('<div class="game-container">')[0];
+      renderGame(html);
 
       playMemoriaSequenceAnimation();
     }
@@ -859,6 +960,7 @@
 
       if (color !== mem.sequence[mem.playerInput.length - 1]) {
         mem.attemptsLeft--;
+        announce(`Color equivocado. Intentos restantes: ${mem.attemptsLeft}`);
         if (mem.attemptsLeft <= 0) {
           setTimeout(() => finishGame(), 1000);
         } else {
@@ -872,6 +974,7 @@
         const diffMult = { facil: 1, medio: 1.5, dificil: 2 }[STATE.game.difficulty];
         const pts = Math.floor((10 + mem.level * 5) * diffMult);
         mem.totalScore += pts;
+        announce(`Secuencia correcta, ${pts} puntos`);
         mem.level++;
         setTimeout(nextMemoriaLevel, 800);
       }
@@ -891,6 +994,7 @@
         correct: 0,
         wrong: 0,
         totalScore: 0,
+        targetsShown: 0,
         timeLeft: config.time,
         targets: ['par', 'impar', 'rojo', 'azul'][Math.floor(Math.random() * 2)],
         itemId: 0
@@ -911,26 +1015,26 @@
         <div class="game-container">
           <button class="back-btn" onclick="location.reload()">← Volver</button>
           <div class="game-header">
-            <div class="game-title-active">👁️ Velocidad Visual</div>
+            <h1 class="game-title-active" id="gameTitle" tabindex="-1">👁️ Velocidad Visual</h1>
             <div class="game-score">${vis.totalScore}</div>
           </div>
           <div class="progress-bar"><div class="progress-fill" style="width: ${vis.timeLeft / vis.config.time * 100}%; transition: width 0.5s linear;"></div></div>
           <div class="visual-target">${targetText}</div>
-          <div class="visual-arena" id="arena">
+          <div class="visual-arena" id="arena" role="group" aria-label="Zona de juego" tabindex="-1">
             ${vis.items.map(item => `
-              <div class="visual-item" style="left: ${item.x}px; top: ${item.y}px; background: ${item.color};"
+              <button class="visual-item" id="visual-${item.id}" style="left: ${item.x}px; top: ${item.y}px; background: ${item.color};"
                 onclick="clickVisualItem(${item.id})">
                 ${item.text}
-              </div>
+              </button>
             `).join('')}
           </div>
           <div class="visual-stats">
-            <span class="correct">✓ ${vis.correct}</span>
-            <span class="wrong">✗ ${vis.wrong}</span>
+            <span class="correct"><span class="sr-only">Aciertos: </span>✓ ${vis.correct}</span>
+            <span class="wrong"><span class="sr-only">Errores: </span>✗ ${vis.wrong}</span>
           </div>
         </div>
       `;
-      document.body.innerHTML = html + document.body.innerHTML.split('<div class="game-container">')[0];
+      renderGame(html);
     }
 
     function spawnVisualItems() {
@@ -940,6 +1044,10 @@
 
         const isCorrect = Math.random() > 0.4;
         let item;
+        // Dentro del área visible: en celular mide menos y los de abajo quedaban cortados
+        const arena = document.getElementById('arena');
+        const maxX = Math.min(250, arena.clientWidth - 60);
+        const maxY = Math.min(300, arena.clientHeight - 60);
 
         if (['par', 'impar'].includes(vis.targets)) {
           const num = Math.floor(Math.random() * 10);
@@ -948,8 +1056,8 @@
             id: vis.itemId++,
             text: num,
             color: correct ? '#4DB6AC' : '#FF6B35',
-            x: Math.random() * 250,
-            y: Math.random() * 300,
+            x: Math.random() * maxX,
+            y: Math.random() * maxY,
             correct
           };
         } else {
@@ -958,13 +1066,14 @@
             id: vis.itemId++,
             text: '',
             color: correct ? '#FF6B9D' : '#3498db',
-            x: Math.random() * 250,
-            y: Math.random() * 300,
+            x: Math.random() * maxX,
+            y: Math.random() * maxY,
             correct
           };
         }
 
         vis.items.push(item);
+        if (item.correct) vis.targetsShown++;
         setTimeout(() => {
           if (vis.timeLeft <= 0) return; // la partida ya terminó
           vis.items = vis.items.filter(i => i.id !== item.id);
@@ -1007,6 +1116,18 @@
         }
       }, 100);
     }
+
+    // Flechas, Inicio y Fin para moverse entre pestañas
+    document.querySelector('.nav-tabs').addEventListener('keydown', e => {
+      const tabs = [...document.querySelectorAll('.nav-tab')];
+      const i = tabs.indexOf(document.activeElement);
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined || i < 0) return;
+      e.preventDefault();
+      const tab = tabs[(next + tabs.length) % tabs.length];
+      tab.click();
+      tab.focus();
+    });
 
     // Init
     loadStorage();

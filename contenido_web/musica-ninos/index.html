@@ -10,7 +10,7 @@
   /* ═══ PALETA CAPINIMX ═══ */
   :root {
     --turquesa:      #4DB6AC;
-    --turquesa-osc:  #00897B;
+    --turquesa-osc:  #00796B;
     --turquesa-cl:   #B2DFDB;
     --rosa:          #F48FB1;
     --rosa-osc:      #EC407A;
@@ -40,10 +40,10 @@
     padding: 18px 10px 16px;
     border-radius: 0 0 24px 24px;
     box-shadow: 0 4px 14px rgba(77, 182, 172, 0.18);
-    color: #fff;
+    color: #333333;
   }
-  .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #fff; font-weight: 800; }
-  .header > div[style*="font-size:0.75em"] { color: rgba(255,255,255,0.95) !important; }
+  .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #333333; font-weight: 800; }
+  .header-sub { font-size: 0.75em; margin-top: 4px; }
 
   .tabs {
     display: flex;
@@ -69,7 +69,7 @@
   .tab:not(.active):hover { color: var(--rosa-osc); border-color: var(--rosa); background: var(--rosa-cl); }
   .tab.active {
     background: var(--turquesa);
-    color: #fff;
+    color: #333333;
     border-color: var(--turquesa-osc);
   }
 
@@ -116,6 +116,7 @@
     transform: translateX(2px);
     box-shadow: 0 4px 12px rgba(244, 143, 177, 0.18);
   }
+  .lesson-btn:hover .title, .lesson-btn:hover .desc { color: #333333; }
   .lesson-btn .emoji { font-size: 1.4em; margin-right: 10px; }
   .lesson-btn .title { display: block; color: var(--turquesa-osc); }
   .lesson-btn .desc { display: block; font-size: 0.78em; opacity: 0.85; margin-top: 2px; color: var(--texto-suave); font-weight: 500; }
@@ -133,7 +134,7 @@
     transition: background 0.15s;
     font-family: inherit;
   }
-  .back-btn:hover { background: var(--turquesa-cl); }
+  .back-btn:hover { background: var(--turquesa-cl); color: #333333; }
 
   .name-mode-bar {
     display: flex;
@@ -189,6 +190,7 @@
   .piano-wrap::-webkit-scrollbar-thumb:hover { background: var(--turquesa); }
   .piano { display: flex; position: relative; min-width: 2100px; height: 150px; }
 
+  .wk, .bk { font-family: inherit; font-size: inherit; }
   .wk {
     width: 48px;
     height: 150px;
@@ -211,15 +213,16 @@
   }
   .wk:hover { background: linear-gradient(180deg, var(--turquesa-cl) 0%, #E0F2F1 100%); }
   .wk.lit {
-    background: linear-gradient(180deg, var(--rosa) 0%, var(--rosa-osc) 100%);
-    color: #fff;
+    background: linear-gradient(180deg, #F8BBD0 0%, var(--rosa) 100%);
+    color: #333333;
     box-shadow: 0 3px 10px rgba(244, 143, 177, 0.5);
     transform: translateY(2px);
   }
   .wk .kn { font-size: 0.7em; }
-  .wk .ki { font-size: 0.5em; opacity: 0.7; }
+  .wk .ki { font-size: 0.5em; }
 
   .bk {
+    border: 0;
     width: 30px;
     height: 95px;
     background: linear-gradient(180deg, #455A64 0%, #263238 100%);
@@ -243,11 +246,12 @@
     transform: translateY(2px);
   }
   .bk .kn { font-size: 0.55em; color: #ccc; font-weight: 700; }
+  .bk.lit .kn { color: #fff; }
 
   .controls { display: flex; justify-content: center; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
   .play-btn {
     background: linear-gradient(135deg, var(--turquesa), var(--rosa));
-    color: white;
+    color: #333333;
     border: none;
     border-radius: 50%;
     width: 64px;
@@ -261,6 +265,9 @@
   .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 16px rgba(244, 143, 177, 0.45); }
   .play-btn:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
 
+  /* Botón con texto: rectangular, para que el texto quepa */
+  .play-btn.wide { width: auto; height: auto; max-width: 100%; margin-top: 8px; padding: 12px 22px; border-radius: 16px; font-size: 1em; font-family: inherit; }
+
   .secondary-btn {
     background: #fff;
     color: var(--turquesa-osc);
@@ -273,7 +280,7 @@
     transition: background 0.15s;
     font-family: inherit;
   }
-  .secondary-btn:hover { background: var(--turquesa-cl); }
+  .secondary-btn:hover { background: var(--turquesa-cl); color: #333333; }
 
   .speed-select {
     background: var(--azul-cielo-cl);
@@ -318,7 +325,7 @@
     transition: transform 0.15s, background 0.15s;
     background: #fff;
     border: 1.5px solid var(--turquesa);
-    color: var(--turquesa-osc);
+    color: #000; /* el fondo es el color de cada nota */
     font-family: inherit;
   }
   .note-hint-btn:hover { transform: scale(1.1); background: var(--turquesa-cl); }
@@ -329,7 +336,7 @@
     left: 50%;
     transform: translateX(-50%);
     background: linear-gradient(135deg, var(--turquesa), var(--rosa));
-    color: white;
+    color: #333333;
     padding: 10px 22px;
     border-radius: 22px;
     font-weight: 800;
@@ -355,7 +362,7 @@
   .version-badge {
     font-size: 0.65em;
     background: rgba(255,255,255,0.25);
-    color: #fff;
+    color: #333333;
     padding: 3px 10px;
     border-radius: 12px;
     margin-left: 6px;
@@ -365,37 +372,61 @@
 
 
   .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .hub-card { background: #fff; border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; display: block; color: #333; text-decoration: none; }
+  .hub-card { background: #fff; border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; justify-content: flex-start; color: #333; text-decoration: none; font: inherit; }
   .hub-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
   .hub-card:active { transform: scale(0.97); }
   .hub-card .emoji { font-size: 2.4em; display: block; margin-bottom: 6px; }
   .hub-card .title { font-size: 0.82em; font-weight: 800; display: block; margin-bottom: 2px; }
   .hub-card .desc { font-size: 0.68em; color: #666; display: block; line-height: 1.3; }
   .stat-chip { display: inline-block; border-radius: 50px; padding: 4px 12px; font-size: 0.75em; font-weight: 700; background: #f5f5f5; color: #333; margin-top: 6px; }
-  .stat-chip span { color: #00897B; }
+  .hub-card .stat-chip { align-self: center; }
+  #homeStats:not(:empty) { margin-bottom: 12px; }
   .stats-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+    /* Encabezado de marca */
+    .brand-header{display:flex;align-items:center;gap:12px;padding:14px 18px}
+    .brand-logo{height:44px;width:auto;display:block}
+    .brand-lemma{font-family:'Montserrat',sans-serif;font-weight:700;color:#333;font-size:.95rem}
+
+    /* Foco visible con teclado */
+    :focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
+    .wk:focus-visible { outline-offset: -4px; }
+    .bk:focus-visible { outline-color: #FFFFFF; outline-offset: -4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
 
 </style>
 </head>
 <body>
+<header class="brand-header">
+  <img src="../../assets/logo/capini-logo-transparent.png" alt="CAPINI - Creciendo Juntos" class="brand-logo">
+  <span class="brand-lemma">Creciendo Juntos</span>
+</header>
 
 <div class="header">
-  <div style="font-size:1.6em;">🎹</div>
+  <div style="font-size:1.6em;" aria-hidden="true">🎹</div>
   <h1>La Aventura Musical <span class="version-badge">v3.9</span></h1>
-  <div style="font-size:0.75em;color:#aaa;margin-top:4px;">Alexander, 6 años · Aprende piano jugando</div>
+  <div class="header-sub">Toca con Alexander, el personaje del juego · Aprende piano jugando</div>
 </div>
 
-<div class="tabs">
-  <button class="tab active" onclick="showTab('home')">🏠 Inicio</button>
-  <button class="tab" onclick="showTab('lessons')">📚 Lecciones</button>
-  <button class="tab" onclick="showTab('piano')">🎹 Piano</button>
-  <button class="tab" onclick="showTab('ear')">🎧 Oído</button>
+<div class="tabs" role="tablist" aria-label="Secciones">
+  <button type="button" class="tab active" role="tab" id="tab-home" aria-controls="home" aria-selected="true" onclick="showTab('home')">🏠 Inicio</button>
+  <button type="button" class="tab" role="tab" id="tab-lessons" aria-controls="lessons" aria-selected="false" onclick="showTab('lessons')">📚 Lecciones</button>
+  <button type="button" class="tab" role="tab" id="tab-piano" aria-controls="piano" aria-selected="false" onclick="showTab('piano')">🎹 Piano</button>
+  <button type="button" class="tab" role="tab" id="tab-ear" aria-controls="ear" aria-selected="false" onclick="showTab('ear')">🎧 Oído</button>
+  <button type="button" class="tab" role="tab" id="tab-juegos" aria-controls="juegos" aria-selected="false" onclick="showTab('juegos')">🎮 Juegos <span style="background:var(--rosa);color:#333333;font-size:0.65em;padding:1px 6px;border-radius:10px;font-weight:800;">NEW</span></button>
 </div>
-  <button class="tab" onclick="showTab('juegos')">🎮 Juegos <span style="background:#EC407A;color:white;font-size:0.65em;padding:1px 6px;border-radius:10px;font-weight:800;">NEW</span></button>
 
-<div class="content">
+<main class="content">
   
-  <div id="ear" class="section">
+  <div id="ear" class="section" role="tabpanel" aria-labelledby="tab-ear">
     <button class="back-btn" onclick="showTab('home')">← Inicio</button>
     <div class="card">
       <h2>🎧 Entrena tu Oído</h2>
@@ -407,8 +438,8 @@
     </div>
     <div class="card">
       <div class="name-mode-bar" style="margin-bottom:10px;">
-        <button class="name-mode-btn active" id="ear-mode-do" onclick="earSetMode('do')"><span>🎵</span> DO RE MI</button>
-        <button class="name-mode-btn" id="ear-mode-letter" onclick="earSetMode('letter')"><span>🔤</span> A B C</button>
+        <button class="name-mode-btn active" aria-pressed="true" id="ear-mode-do" onclick="earSetMode('do')"><span>🎵</span> DO RE MI</button>
+        <button class="name-mode-btn" aria-pressed="false" id="ear-mode-letter" onclick="earSetMode('letter')"><span>🔤</span> A B C</button>
       </div>
       <div id="earCadenceBtn" class="controls" style="margin-bottom:10px;">
         <button class="secondary-btn" onclick="playEarCadence()">🔊 Escuchar Cadencia</button>
@@ -418,7 +449,7 @@
       <div class="lesson-progress" style="margin-top:12px;">
         <div class="lesson-progress-fill" id="earProgress" style="width:0%"></div>
       </div>
-      <div class="lesson-status" id="earStatus">Aciertos: 0</div>
+      <div class="lesson-status" id="earStatus" aria-live="polite">Aciertos: 0</div>
       <div class="info-box" style="margin-top:10px;">
         <h3>Nivel <span id="earLevel">1</span></h3>
         <p id="earLevelDesc">4 notas: Do, Re, Mi, Sol</p>
@@ -426,16 +457,16 @@
     </div>
   </div>
   
-  <div id="home" class="section active">
+  <div id="home" class="section active" role="tabpanel" aria-labelledby="tab-home">
     <div class="card">
       <h2>🎹 ¡Tu Piano Mágico!</h2>
       <p>Toca las teclas y escucha la música</p>
-      <button class="play-btn" onclick="showTab('piano')">▶</button>
+      <button class="play-btn" onclick="showTab('piano')" aria-label="Abrir el piano">▶</button>
     </div>
     <div class="card">
       <h2>📚 Lecciones</h2>
       <p>Aprende nota por nota jugando</p>
-      <button class="play-btn" onclick="showTab('lessons')">📚</button>
+      <button class="play-btn" onclick="showTab('lessons')" aria-label="Abrir las lecciones">📚</button>
     </div>
     <div class="card">
       <h2>🏆 Tus Logros</h2>
@@ -446,35 +477,17 @@
     <div class="card card-link" onclick="window.location='piano-acordes.html'">
       <h2>🎼 Acordes, Escalas y Progresiones</h2>
       <p>Teclado interactivo · 11 escalas · progresiones en cualquier clave</p>
-      <button class="play-btn" style="background:#e94560;">→</button>
+      <button class="play-btn" style="background:#e94560;color:#fff;" aria-label="Abrir acordes, escalas y progresiones">→</button>
     </div>
     <div class="card card-special">
       <h2>📲 ¡Descarga la App!</h2>
       <p>Usa la app completa en tu celular</p>
-      <button class="play-btn" style="background:#25d366;" onclick="window.open('https://t.me/Capinibot?start=download','_blank');">📥 Descargar App</button>
+      <button class="play-btn wide" style="background:#25d366;" onclick="window.open('https://t.me/Capinibot?start=download','_blank');">📥 Descargar App</button>
     </div>
   </div>
   
 
-  <div class="hub-grid" style="margin:12px 0 0;">
-    <div class="hub-card" style="border:3px solid #F48FB1;" onclick="openGame('simon')">
-      <span class="emoji">🧠</span><span class="title">Simón Dice</span><span class="desc">Repite la secuencia musical</span>
-      <div class="stat-chip" id="simon-best">🏆 Mejor: —</div>
-    </div>
-    <div class="hub-card" style="border:3px solid #4DB6AC;" onclick="openGame('pares')">
-      <span class="emoji">🎴</span><span class="title">Memoria de Notas</span><span class="desc">Encuentra los 6 pares</span>
-      <div class="stat-chip" id="pares-best">🏆 Mejor: —</div>
-    </div>
-    <div class="hub-card" style="border:3px solid #FF8A65;" onclick="openGame('auditiva')">
-      <span class="emoji">🎵</span><span class="title">Memoria Auditiva</span><span class="desc">Repite melodías 3-7 notas</span>
-      <div class="stat-chip" id="auditiva-best">🏆 Mejor: —</div>
-    </div>
-    <div class="hub-card" style="border:3px solid #BA68C8;" onclick="window.open('piano-acordes.html','_blank')">
-      <span class="emoji">🎼</span><span class="title">Acordes y Escalas</span><span class="desc">11 escalas · progresiones</span>
-    </div>
-  </div>
-
-  <div id="juegos" class="section">
+  <div id="juegos" class="section" role="tabpanel" aria-labelledby="tab-juegos">
     <button class="back-btn" onclick="showTab('home')">← Inicio</button>
     <div class="card">
       <h2>🎮 Sala de Juegos Musicales</h2>
@@ -482,33 +495,33 @@
       <div id="gamesStats" class="stats-row" style="margin-top:8px;"></div>
     </div>
     <div class="hub-grid">
-      <div class="hub-card" style="border:3px solid #F48FB1;" onclick="openGame('simon')">
+      <button type="button" class="hub-card" style="border:3px solid #F48FB1;" onclick="openGame('simon')">
         <span class="emoji">🧠</span><span class="title">Simón Dice Musical</span><span class="desc">Repite la secuencia · 4 notas Do-Mi-Sol-Do</span>
-        <div class="stat-chip" id="simon-best2">🏆 Mejor: —</div>
-      </div>
-      <div class="hub-card" style="border:3px solid #4DB6AC;" onclick="openGame('pares')">
+        <span class="stat-chip" id="simon-best">🏆 Mejor: —</span>
+      </button>
+      <button type="button" class="hub-card" style="border:3px solid #4DB6AC;" onclick="openGame('pares')">
         <span class="emoji">🎴</span><span class="title">Memoria de Notas</span><span class="desc">Encuentra los 6 pares de notas</span>
-        <div class="stat-chip" id="pares-best2">🏆 Mejor: —</div>
-      </div>
-      <div class="hub-card" style="border:3px solid #FF8A65;" onclick="openGame('auditiva')">
+        <span class="stat-chip" id="pares-best">🏆 Mejor: —</span>
+      </button>
+      <button type="button" class="hub-card" style="border:3px solid #FF8A65;" onclick="openGame('auditiva')">
         <span class="emoji">🎵</span><span class="title">Memoria Auditiva</span><span class="desc">Repite melodías de 3 a 7 notas</span>
-        <div class="stat-chip" id="auditiva-best2">🏆 Mejor: —</div>
-      </div>
-      <div class="hub-card" style="border:3px solid #BA68C8;" onclick="window.open('piano-acordes.html','_blank')">
+        <span class="stat-chip" id="auditiva-best">🏆 Mejor: —</span>
+      </button>
+      <a class="hub-card" style="border:3px solid #BA68C8;" href="./piano-acordes.html" target="_blank" rel="noopener">
         <span class="emoji">🎼</span><span class="title">Acordes y Escalas</span><span class="desc">11 escalas · progresiones en cualquier clave</span>
-      </div>
+      </a>
     </div>
     <div id="game-container" style="display:none;margin-top:12px;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
         <span id="game-title" style="font-weight:800;font-size:0.9em;color:#333;"></span>
         <button class="secondary-btn" onclick="closeGame()" style="margin-left:auto;">← Cerrar</button>
       </div>
-      <iframe id="gameFrame" style="width:100%;height:520px;border:none;border-radius:12px;background:#fff;" src="" allow="autoplay"></iframe>
+      <iframe id="gameFrame" title="Juego musical" style="width:100%;height:520px;border:none;border-radius:12px;background:#fff;" src="" allow="autoplay"></iframe>
     </div>
   </div>
 
 
-  <div id="lessons" class="section">
+  <div id="lessons" class="section" role="tabpanel" aria-labelledby="tab-lessons">
     <button class="back-btn" onclick="showTab('home')">← Inicio</button>
     <button class="lesson-btn" onclick="startLesson(1)"><span class="emoji">🎵</span><span class="title">Lección 1: Las 7 Notas Mágicas</span><span class="desc">Aprende DO RE MI FA SOL LA SI</span></button>
     <button class="lesson-btn" onclick="startLesson(2)"><span class="emoji">🖐️</span><span class="title">Lección 2: Tus Manos en el Piano</span><span class="desc">Sube y baja por las teclas</span></button>
@@ -525,9 +538,9 @@
       <p class="lesson-instruction" id="lessonInstruction"></p>
       
       <div class="name-mode-bar">
-        <button class="name-mode-btn active" id="mode-do" onclick="setMode('do')"><span>🎵</span> DO RE MI</button>
-        <button class="name-mode-btn" id="mode-letter" onclick="setMode('letter')"><span>🔤</span> A B C D</button>
-        <button class="name-mode-btn" id="mode-number" onclick="setMode('number')"><span>🔢</span> 1 2 3 4</button>
+        <button class="name-mode-btn active" aria-pressed="true" id="mode-do" onclick="setMode('do')"><span>🎵</span> DO RE MI</button>
+        <button class="name-mode-btn" aria-pressed="false" id="mode-letter" onclick="setMode('letter')"><span>🔤</span> A B C D</button>
+        <button class="name-mode-btn" aria-pressed="false" id="mode-number" onclick="setMode('number')"><span>🔢</span> 1 2 3 4</button>
       </div>
       
       <div class="note-hint-row" id="noteHint"></div>
@@ -539,8 +552,8 @@
       
       <div class="controls">
         <button class="secondary-btn" onclick="repeatDemo()">🔄 Repetir</button>
-        <button class="play-btn" id="playBtn" onclick="playOrComplete()">▶</button>
-        <select class="speed-select" id="speedSelect" onchange="lessonSpeed=parseInt(this.value)">
+        <button class="play-btn" id="playBtn" aria-label="Reproducir la lección" onclick="playOrComplete()">▶</button>
+        <select aria-label="Velocidad" class="speed-select" id="speedSelect" onchange="lessonSpeed=parseInt(this.value)">
           <option value="1000">🐢 Lento</option>
           <option value="600" selected>🐇 Normal</option>
           <option value="350">⚡ Rápido</option>
@@ -556,13 +569,13 @@
     </div>
   </div>
   
-  <div id="piano" class="section">
+  <div id="piano" class="section" role="tabpanel" aria-labelledby="tab-piano">
     <button class="back-btn" onclick="showTab('home')">← Inicio</button>
     
     <div class="name-mode-bar">
-      <button class="name-mode-btn active" id="piano-mode-do" onclick="setMode('do');renderPiano()"><span>🎵</span> DO RE MI</button>
-      <button class="name-mode-btn" id="piano-mode-letter" onclick="setMode('letter');renderPiano()"><span>🔤</span> A B C D</button>
-      <button class="name-mode-btn" id="piano-mode-number" onclick="setMode('number');renderPiano()"><span>🔢</span> 1 2 3 4</button>
+      <button class="name-mode-btn active" aria-pressed="true" id="piano-mode-do" onclick="setMode('do');renderPiano()"><span>🎵</span> DO RE MI</button>
+      <button class="name-mode-btn" aria-pressed="false" id="piano-mode-letter" onclick="setMode('letter');renderPiano()"><span>🔤</span> A B C D</button>
+      <button class="name-mode-btn" aria-pressed="false" id="piano-mode-number" onclick="setMode('number');renderPiano()"><span>🔢</span> 1 2 3 4</button>
     </div>
     
     <div class="card">
@@ -582,9 +595,9 @@
     </div>
   </div>
   
-</div>
+</main>
 
-<div class="feedback" id="feedback"></div>
+<div class="feedback" id="feedback" role="status"></div>
 
 <script>
 // Nombres de las 7 notas naturales (teclas blancas), en orden Do..Si.
@@ -711,16 +724,25 @@ function getName(name) {
   return NATURAL_NAMES[currentMode][note.whiteIdx % 7];
 }
 
+// Nombre accesible de una tecla: "Do, octava 3", "Do sostenido, octava 3"
+function keyLabel(note) {
+  return `${getName(note.name).replace('#', ' sostenido')}, octava ${note.octave}`;
+}
+
 // Render piano in a container
 function renderPiano() {
   ['lessonPiano','pianoDiv'].forEach(id => {
     const container = document.getElementById(id);
     if (!container) return;
     container.innerHTML = '';
+    // Mantener Enter pulsado no repite la nota
+    container.onkeydown = e => { if (e.repeat && e.key === 'Enter') e.preventDefault(); };
     
     const naturalNotes = NOTES.filter(n => !n.isSharp);
     naturalNotes.forEach((note, i) => {
-      const wk = document.createElement('div');
+      const wk = document.createElement('button');
+      wk.type = 'button';
+      wk.setAttribute('aria-label', keyLabel(note));
       wk.className = 'wk';
       wk.dataset.noteName = note.name;
       wk.dataset.natIdx = i;
@@ -733,7 +755,9 @@ function renderPiano() {
     BLACK_KEYS.forEach(bk => {
       const note = NOTES.find(n => n.eng === bk.eng && n.isSharp && n.octave === bk.octave);
       if (!note) return;
-      const div = document.createElement('div');
+      const div = document.createElement('button');
+      div.type = 'button';
+      div.setAttribute('aria-label', keyLabel(note));
       div.className = 'bk';
       div.dataset.noteName = note.name;
       div.dataset.eng = bk.eng;
@@ -783,8 +807,12 @@ function clearLights() {
 // Mode change
 function setMode(mode) {
   currentMode = mode;
-  document.querySelectorAll('.name-mode-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll(`[id$="mode-${mode}"], [id^="mode-${mode}"]`).forEach(b => b.classList.add('active'));
+  // Los botones de Oído tienen su propio modo (earSetMode)
+  document.querySelectorAll('.name-mode-btn:not([id^="ear-"])').forEach(b => {
+    const on = b.id.endsWith('mode-' + mode);
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  });
   renderPiano();
   updateNoteHint();
 }
@@ -928,13 +956,15 @@ function playFreeDemo() {
 
 function showTab(name) {
   document.querySelectorAll('.tab').forEach((t,i) => {
-    t.classList.toggle('active', ['home','lessons','piano','ear','juegos'][i] === name);
+    const on = ['home','lessons','piano','ear','juegos'][i] === name;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on);
   });
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById(name).classList.add('active');
   if (name === 'piano') setTimeout(renderPiano, 50);
   if (name === 'ear') { renderEarOptions(); playEarCadence(); }
-  if (name === 'juegos') updateGamesStats();
+  updateGamesStats();
 }
 
 function showFeedback(text) {
@@ -974,9 +1004,11 @@ const EAR_LEVELS = {
 
 function earSetMode(mode) {
   earMode = mode;
-  document.querySelectorAll('[id^="ear-mode-"]').forEach(b => b.classList.remove('active'));
-  const btn = document.getElementById('ear-mode-' + mode);
-  if (btn) btn.classList.add('active');
+  document.querySelectorAll('[id^="ear-mode-"]').forEach(b => {
+    const on = b.id === 'ear-mode-' + mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  });
   renderEarOptions();
 }
 
@@ -1093,7 +1125,7 @@ function checkEarAnswer(name) {
   } else {
     // Mostrar la nota correcta con su nombre
     const note = NOTES.find(n => n.name === currentEarNote);
-    const colorBox = note ? `<span style="background:${note.color};padding:2px 6px;border-radius:8px;">${earGetName(currentEarNote)}</span>` : earGetName(currentEarNote);
+    const colorBox = note ? `<span style="background:${note.color};color:#000;padding:2px 6px;border-radius:8px;">${earGetName(currentEarNote)}</span>` : earGetName(currentEarNote);
     showFeedback('❌ Era ' + colorBox);
     playResolution(currentEarNote); // Resolver a la tónica
     earCorrect = Math.max(0, earCorrect - 1);
@@ -1107,6 +1139,7 @@ function checkEarAnswer(name) {
 function renderEarOptions() {
   const div = document.getElementById('earOptions');
   if (!div) return;
+  const focused = [...div.children].indexOf(document.activeElement);
   div.innerHTML = '';
   const notes = EAR_LEVELS[earLevel] || EAR_LEVELS[1];
   notes.forEach(n => {
@@ -1119,6 +1152,7 @@ function renderEarOptions() {
     btn.onclick = () => checkEarAnswer(n);
     div.appendChild(btn);
   });
+  if (focused >= 0 && div.children[focused]) div.children[focused].focus(); // no perder el foco al redibujar
 }
 
 // Init
@@ -1128,44 +1162,55 @@ renderEarOptions();
 
 // ── GAMES SYSTEM ──
 var GAME_URLS = {
-  simon: 'https://capinimx.github.io/capinimx/contenido_web/musica-ninos/memoria-secuencial.html',
-  pares: 'https://capinimx.github.io/capinimx/contenido_web/musica-ninos/memoria-pares.html',
-  auditiva: 'https://capinimx.github.io/capinimx/contenido_web/musica-ninos/memoria-auditiva.html'
+  simon: './memoria-secuencial.html',
+  pares: './memoria-pares.html',
+  auditiva: './memoria-auditiva.html'
 };
 var GAME_NAMES = { simon: 'Simón 🧠', pares: 'Pares 🎴', auditiva: 'Auditiva 🎵' };
 var GAME_KEYS = { simon: 'simon_best', pares: 'pares_best', auditiva: 'auditiva_best' };
 function openGame(key) {
   var c = document.getElementById('game-container'), f = document.getElementById('gameFrame'), t = document.getElementById('game-title');
-  if (!c||!f) return; showTab('juegos'); c.style.display='block'; t.textContent=GAME_NAMES[key]||key; f.src=GAME_URLS[key]||'';
-  c.scrollIntoView({behavior:'smooth'});
+  if (!c||!f) return; showTab('juegos'); c.style.display='block'; t.textContent=GAME_NAMES[key]||key; f.title='Juego: '+t.textContent; f.src=GAME_URLS[key]||'';
+  c.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function closeGame() {
   var c=document.getElementById('game-container'), f=document.getElementById('gameFrame');
-  if(!c||!f)return; c.style.display='none'; f.src='';
+  if(!c||!f)return; c.style.display='none'; f.src=''; updateGamesStats();
 }
+// Qué significa el récord de cada juego (lo guarda el propio juego al terminar)
+var GAME_BEST = {
+  simon: function(n){ return n + ' puntos'; },
+  pares: function(n){ return n + ' movimientos'; }, // menos es mejor
+  auditiva: function(n){ return 'ronda ' + n; }
+};
 function updateGamesStats() {
+  var rows = [document.getElementById('gamesStats'), document.getElementById('homeStats')];
+  rows.forEach(function(r){ r.innerHTML=''; });
   ['simon','pares','auditiva'].forEach(function(k){
-    var b=localStorage.getItem(GAME_KEYS[k]);
-    var el=document.getElementById(k+'-best'); if(el) el.textContent=b?'🏆 Mejor: '+b:'🏆 Mejor: —';
-    var el2=document.getElementById(k+'-best2'); if(el2) el2.textContent=b?'🏆 Mejor: '+b:'🏆 Mejor: —';
-    var se=document.getElementById('gamesStats');
-    if(se&&b&&!se.querySelector('[data-key="'+k+'"]')){
-      var ch=document.createElement('div'); ch.className='stat-chip'; ch.setAttribute('data-key',k);
-      ch.innerHTML='<span style="color:#00897B;font-weight:900;">'+(GAME_NAMES[k]||k)+': '+b+'</span>';
-      se.appendChild(ch);
-    }
-  });
-  var he=document.getElementById('homeStats');
-  if(he){ he.innerHTML='';
-    ['simon','pares','auditiva'].forEach(function(k){
-      var b=localStorage.getItem(GAME_KEYS[k]);
-      if(!b)return;
-      var ch=document.createElement('div'); ch.className='stat-chip';
-      ch.innerHTML='<span style="color:#00897B;font-weight:900;">'+b+'</span>';
-      he.appendChild(ch);
+    var n = parseInt(localStorage.getItem(GAME_KEYS[k]), 10);
+    var best = isNaN(n) ? null : GAME_BEST[k](n);
+    document.getElementById(k+'-best').textContent = '🏆 Mejor: ' + (best || '—');
+    if (!best) return;
+    rows.forEach(function(r){
+      var ch = document.createElement('div'); ch.className = 'stat-chip';
+      ch.textContent = GAME_NAMES[k] + ': ' + best;
+      r.appendChild(ch);
     });
-  }
+  });
 }
+// El juego corre en un iframe (o en otra pestaña): "storage" avisa cuando guarda un récord
+window.addEventListener('storage', updateGamesStats);
+window.addEventListener('pageshow', updateGamesStats);
+
+// Flechas izquierda/derecha entre pestañas
+document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+  const tabs = [...e.currentTarget.querySelectorAll('[role="tab"]')];
+  const i = tabs.indexOf(e.target);
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (i < 0 || !step) return;
+  e.preventDefault();
+  tabs[(i + step + tabs.length) % tabs.length].focus();
+});
 
 </script>
 

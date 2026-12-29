@@ -10,7 +10,7 @@
   <style>
     :root {
       --turquesa:      #4DB6AC;
-      --turquesa-osc:  #00897B;
+      --turquesa-osc:  #00796B;
       --turquesa-cl:   #B2DFDB;
       --rosa:          #F48FB1;
       --rosa-osc:      #EC407A;
@@ -39,14 +39,14 @@
       padding: 18px 10px 16px;
       border-radius: 0 0 24px 24px;
       box-shadow: 0 4px 14px rgba(77, 182, 172, 0.18);
-      color: #fff;
+      color: #333333;
     }
-    .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #fff; font-weight: 800; }
-    .header p  { font-size: 0.85em; color: rgba(255,255,255,0.95); }
+    .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #333333; font-weight: 800; }
+    .header p  { font-size: 0.85em; color: #333333; }
     .back-btn {
       display: inline-block;
       background: rgba(255,255,255,0.25);
-      color: #fff;
+      color: #333333;
       border: 1.5px solid rgba(255,255,255,0.45);
       border-radius: 20px;
       padding: 6px 14px;
@@ -99,6 +99,8 @@
       cursor: pointer;
       font-weight: 800;
       font-size: 1em;
+      font-family: inherit;
+      border: 0;
       color: #fff;
       user-select: none;
       -webkit-user-select: none;
@@ -150,7 +152,7 @@
       width: 100%;
       padding: 16px;
       background: linear-gradient(135deg, var(--turquesa), var(--rosa));
-      color: #fff;
+      color: #333333;
       border: none;
       border-radius: 16px;
       font-size: 1.1em;
@@ -189,17 +191,38 @@
       padding: 5px 10px;
       border-radius: 10px;
       background: var(--turquesa-cl);
-      color: var(--turquesa-osc);
+      color: #333333;
       font-size: 0.8em;
       font-weight: 700;
     }
     .seq-note.current {
       background: var(--rosa);
-      color: #fff;
+      color: #333333;
+    }
+
+    /* Encabezado de marca */
+    .brand-header{display:flex;align-items:center;gap:12px;padding:14px 18px}
+    .brand-logo{height:44px;width:auto;display:block}
+    .brand-lemma{font-family:'Montserrat',sans-serif;font-weight:700;color:#333;font-size:.95rem}
+
+    /* Foco visible con teclado */
+    :focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
+<header class="brand-header">
+  <img src="../../assets/logo/capini-logo-transparent.png" alt="CAPINI - Creciendo Juntos" class="brand-logo">
+  <span class="brand-lemma">Creciendo Juntos</span>
+</header>
 
 <div class="header">
   <a class="back-btn" href="./">← Música para Niños</a>
@@ -207,7 +230,7 @@
   <p>Repite la secuencia de notas</p>
 </div>
 
-<div class="game-wrap">
+<main class="game-wrap">
   <!-- Stats -->
   <div class="stats-bar">
     <div class="stat">
@@ -229,33 +252,33 @@
 
   <!-- Pads -->
   <div class="pads-grid">
-    <div class="pad pad-c" data-note="C4" id="pad-c">
-      <span class="note">🎵</span>
+    <button type="button" class="pad pad-c" data-note="C4" id="pad-c">
+      <span class="note" aria-hidden="true">🎵</span>
       <span class="label">Do</span>
-    </div>
-    <div class="pad pad-e" data-note="E4" id="pad-e">
-      <span class="note">🎶</span>
+    </button>
+    <button type="button" class="pad pad-e" data-note="E4" id="pad-e">
+      <span class="note" aria-hidden="true">🎶</span>
       <span class="label">Mi</span>
-    </div>
-    <div class="pad pad-g" data-note="G4" id="pad-g">
-      <span class="note">🎼</span>
+    </button>
+    <button type="button" class="pad pad-g" data-note="G4" id="pad-g">
+      <span class="note" aria-hidden="true">🎼</span>
       <span class="label">Sol</span>
-    </div>
-    <div class="pad pad-c5" data-note="C5" id="pad-c5">
-      <span class="note">🎹</span>
+    </button>
+    <button type="button" class="pad pad-c5" data-note="C5" id="pad-c5">
+      <span class="note" aria-hidden="true">🎹</span>
       <span class="label">Do alto</span>
-    </div>
+    </button>
   </div>
 
   <!-- Status message -->
-  <div class="status-msg" id="status">Pulsa "¡Jugar!" para comenzar</div>
+  <div class="status-msg" id="status" role="status">Pulsa "¡Jugar!" para comenzar</div>
 
   <!-- Start button -->
   <button class="start-btn" id="start-btn" onclick="startGame()">🎮 ¡Jugar!</button>
 
   <!-- Result (hidden initially) -->
-  <div id="result-area"></div>
-</div>
+  <div id="result-area" aria-live="polite"></div>
+</main>
 
 <script>
 // ════════════════════════════════════════════════════
@@ -493,8 +516,17 @@ function handlePadClick(note) {
   }
 }
 
+// Guarda el récord que muestra musica-ninos/index.html
+function saveBest(key, value, lowerIsBetter = false) {
+  try {
+    const prev = parseInt(localStorage.getItem(key), 10);
+    if (isNaN(prev) || (lowerIsBetter ? value < prev : value > prev)) localStorage.setItem(key, String(value));
+  } catch (e) { /* sin almacenamiento: se juega igual, sin récord */ }
+}
+
 function showResult() {
   state.gameOver = true;
+  saveBest('simon_best', state.score);
   state.inputActive = false;
   disablePads(true);
   $startBtn.disabled = false;
@@ -519,8 +551,8 @@ function showResult() {
 
 function disablePads(val) {
   pads.forEach(p => {
-    if (val) p.classList.add('disabled');
-    else p.classList.remove('disabled');
+    p.classList.toggle('disabled', val);
+    p.setAttribute('aria-disabled', val); // sigue enfocable: el foco no se pierde entre rondas
   });
 }
 
@@ -536,6 +568,10 @@ pads.forEach(pad => {
     e.preventDefault();
     handlePadClick(pad.dataset.note);
   }, { passive: false });
+  // Enter/Espacio y lectores de pantalla: click sin puntero (detail 0).
+  // El ratón ya se atendió en mousedown y el táctil en touchstart.
+  pad.addEventListener('click', e => { if (e.detail === 0) handlePadClick(pad.dataset.note); });
+  pad.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
 });
 </script>
 </body>

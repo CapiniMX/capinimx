@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lonas CAPINI — IQ y Psychology — Vista previa</title>
-<meta name="description" content="Vista previa de las lonas y tarjetas impresas de CAPINI: evaluación de coeficiente intelectual (Wechsler) y Psychology." />
+<title>Lonas CAPINI — IQ y Psicología — Vista previa</title>
+<meta name="description" content="Vista previa de las lonas y tarjetas impresas de CAPINI: evaluación de coeficiente intelectual (Wechsler) y psicología." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
   :root {
     --turquesa: #4DB6AC;
     --turquesa-claro: #B2DFDB;
-    --turquesa-osc: #00897B;
+    --turquesa-osc: #00796B;
     --rosa: #F48FB1;
     --rosa-piel: #FDDCCC;
     --negro: #333333;
@@ -40,20 +40,20 @@
   .marca { display: flex; align-items: center; gap: 12px; }
   .marca img { width: 58px; height: auto; display: block; }
   .marca .n { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 27px; letter-spacing: 2px; color: var(--turquesa-osc); line-height: 1; }
-  .marca .t { font-size: 15px; color: #6B7B7A; font-style: italic; }
+  .marca .t { font-size: 15px; color: #5d6b6a; font-style: italic; }
   .volver {
     margin-left: auto; text-decoration: none; font-family: 'Montserrat', sans-serif;
     font-weight: 700; font-size: 14px; color: var(--turquesa-osc);
     border: 2px solid var(--turquesa); border-radius: 999px; padding: 9px 18px;
   }
-  .volver:hover { background: var(--turquesa); color: var(--blanco); }
+  .volver:hover { background: var(--turquesa); color: var(--negro); }
 
   h1 {
     font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(26px, 5vw, 44px);
     color: var(--negro); margin: 34px 0 6px; line-height: 1.1;
   }
   h1 span { color: var(--turquesa-osc); }
-  .intro { font-size: 17px; color: #5d6b6a; margin-bottom: 30px; max-width: 780px; }
+  .intro { font-size: 17px; color: #4a5655; margin-bottom: 30px; max-width: 780px; }
 
   .ficha {
     background: var(--blanco); border-radius: var(--radio); padding: 18px 22px;
@@ -61,7 +61,7 @@
     display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 22px;
   }
   .ficha div { display: flex; flex-direction: column; gap: 3px; }
-  .ficha b { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #8b9a99; font-family: 'Montserrat', sans-serif; }
+  .ficha b { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #5d6b6a; font-family: 'Montserrat', sans-serif; }
   .ficha span { font-size: 15px; color: var(--negro); font-weight: 700; }
 
   .pieza { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); overflow: hidden; margin-bottom: 34px; }
@@ -76,7 +76,7 @@
     background: var(--rosa-piel); color: #8E2C4A;
   }
   .chip.turq { background: #E0F2F1; color: var(--turquesa-osc); }
-  .pieza-cab .med { margin-left: auto; font-size: 13px; color: #7c8b8a; }
+  .pieza-cab .med { margin-left: auto; font-size: 13px; color: #5d6b6a; }
   .pieza img { width: 100%; display: block; background: #eef2f2; }
 
   .notas { padding: 16px 22px; font-size: 15px; color: #55605f; }
@@ -88,15 +88,23 @@
   .descargas a {
     font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
     text-decoration: none; border-radius: 999px; padding: 10px 18px;
-    background: var(--turquesa); color: var(--blanco);
+    background: var(--turquesa); color: var(--negro);
   }
   .descargas a.sec { background: transparent; color: var(--turquesa-osc); border: 2px solid var(--turquesa); }
 
   footer {
-    text-align: center; padding: 26px 18px; font-size: 14px; color: #6b7b7a;
+    text-align: center; padding: 26px 18px; font-size: 14px; color: #5d6b6a;
     border-top: 1px solid #dfe8e8; margin-top: 12px;
   }
   footer strong { color: var(--turquesa-osc); font-family: 'Montserrat', sans-serif; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -113,9 +121,9 @@
     </div>
   </header>
 
-  <div class="wrap">
+  <main class="wrap">
     <h1>Materiales impresos <span>CAPINI</span></h1>
-    <p class="intro">Vista previa de las piezas de la campana. Sirven como referencia de diseño y como muestra para la imprenta. Los archivos originales (HTML, PDF y PNG de alta resolución) están en el repositorio del proyecto.</p>
+    <p class="intro">Vista previa de las piezas de la campaña. Sirven como referencia de diseño y como muestra para la imprenta. Los archivos originales (HTML, PDF y PNG de alta resolución) están en el repositorio del proyecto.</p>
 
     <div class="ficha">
       <div><b>Marca</b><span>CAPINI — Creciendo Juntos</span></div>
@@ -193,13 +201,13 @@
       <img src="tarjeta-degradado.png" alt="Tarjeta CAPINI 30 por 10 cm, versión degradado: evaluación de IQ" />
       <div class="notas">
         <b>Versión degradado.</b> Fondo turquesa a rosa con las líneas geométricas
-        de la familia de lonas. Es la que más armónica se ve con la lona grande.
+        de la familia de lonas. Es la que se ve más armónica con la lona grande.
       </div>
       <div class="descargas">
         <a href="../../assets/banners/iq/Tarjeta-IQ-degradado-300x100mm.pdf" target="_blank" rel="noopener">Ver PDF de imprenta</a>
       </div>
     </div>
-  </div>
+  </main>
 
   <footer>
     <strong>CAPINI</strong> · Centro de Atención Psicológica Integral y Neurodesarrollo Infantil<br />

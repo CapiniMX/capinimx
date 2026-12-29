@@ -10,7 +10,7 @@
   <style>
     :root {
       --turquesa:      #4DB6AC;
-      --turquesa-osc:  #00897B;
+      --turquesa-osc:  #00796B;
       --turquesa-cl:   #B2DFDB;
       --rosa:          #F48FB1;
       --rosa-osc:      #EC407A;
@@ -39,14 +39,14 @@
       padding: 18px 10px 16px;
       border-radius: 0 0 24px 24px;
       box-shadow: 0 4px 14px rgba(77, 182, 172, 0.18);
-      color: #fff;
+      color: #333333;
     }
-    .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #fff; font-weight: 800; }
-    .header p  { font-size: 0.85em; color: rgba(255,255,255,0.95); }
+    .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #333333; font-weight: 800; }
+    .header p  { font-size: 0.85em; color: #333333; }
     .back-btn {
       display: inline-block;
       background: rgba(255,255,255,0.25);
-      color: #fff;
+      color: #333333;
       border: 1.5px solid rgba(255,255,255,0.45);
       border-radius: 20px;
       padding: 6px 14px;
@@ -99,7 +99,10 @@
       justify-content: center;
       cursor: pointer;
       font-weight: 800;
-      color: #fff;
+      font-family: inherit;
+      font-size: inherit;
+      border: 0;
+      color: #333333;
       user-select: none;
       -webkit-user-select: none;
       transition: transform 0.2s, box-shadow 0.2s;
@@ -112,11 +115,11 @@
       box-shadow: 0 6px 16px rgba(77, 182, 172, 0.35);
     }
     .card.flipped {
-      background: linear-gradient(135deg, var(--rosa) 0%, var(--rosa-osc) 100%);
+      background: linear-gradient(135deg, #F8BBD0 0%, var(--rosa) 100%);
       cursor: default;
     }
     .card.matched {
-      background: linear-gradient(135deg, #66BB6A, #388E3C);
+      background: linear-gradient(135deg, #81C784, #66BB6A);
       cursor: default;
     }
     .card.disabled { pointer-events: none; }
@@ -126,7 +129,6 @@
     }
     .card .card-note {
       font-size: 0.65em;
-      opacity: 0.9;
       margin-top: 2px;
     }
     .card .question-mark {
@@ -167,7 +169,7 @@
       width: 100%;
       padding: 16px;
       background: linear-gradient(135deg, var(--turquesa), var(--rosa));
-      color: #fff;
+      color: #333333;
       border: none;
       border-radius: 16px;
       font-size: 1.1em;
@@ -193,9 +195,30 @@
     .result-stars { font-size: 2.5em; margin-bottom: 10px; }
     .result-title { font-size: 1.3em; font-weight: 800; color: var(--turquesa-osc); margin-bottom: 6px; }
     .result-detail { font-size: 0.9em; color: var(--texto-suave); }
+
+    /* Encabezado de marca */
+    .brand-header{display:flex;align-items:center;gap:12px;padding:14px 18px}
+    .brand-logo{height:44px;width:auto;display:block}
+    .brand-lemma{font-family:'Montserrat',sans-serif;font-weight:700;color:#333;font-size:.95rem}
+
+    /* Foco visible con teclado */
+    :focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+<header class="brand-header">
+  <img src="../../assets/logo/capini-logo-transparent.png" alt="CAPINI - Creciendo Juntos" class="brand-logo">
+  <span class="brand-lemma">Creciendo Juntos</span>
+</header>
 
 <div class="header">
   <a class="back-btn" href="./">← Música para Niños</a>
@@ -203,7 +226,7 @@
   <p>Encuentra las parejas de notas musicales</p>
 </div>
 
-<div class="game-wrap">
+<main class="game-wrap">
   <!-- Stats -->
   <div class="stats-bar">
     <div class="stat">
@@ -224,14 +247,14 @@
   <div class="card-grid" id="card-grid"></div>
 
   <!-- Status -->
-  <div class="status-msg" id="status">Pulsa "¡Jugar!" para comenzar</div>
+  <div class="status-msg" id="status" role="status">Pulsa "¡Jugar!" para comenzar</div>
 
   <!-- Start -->
   <button class="start-btn" id="start-btn" onclick="startGame()">🎮 ¡Jugar!</button>
 
   <!-- Result -->
-  <div id="result-area"></div>
-</div>
+  <div id="result-area" aria-live="polite"></div>
+</main>
 
 <script>
 // ════════════════════════════════════════════════════
@@ -378,20 +401,21 @@ function buildCards() {
 function renderGrid() {
   $grid.innerHTML = '';
   state.cards.forEach((card, i) => {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'card';
     el.dataset.idx = i;
 
     const emoji = EMOJIS[NOTE_PAIRS.findIndex(p => p.note === card.note)] || '🎵';
 
     el.innerHTML = `
-      <div class="back-face">
+      <span class="back-face">
         <span class="question-mark">❓</span>
-      </div>
-      <div class="front-face">
+      </span>
+      <span class="front-face">
         <span class="card-face">${emoji}</span>
         <span class="card-note">${card.label}</span>
-      </div>`;
+      </span>`;
 
     if (card.flipped || card.matched) {
       el.classList.add(card.matched ? 'matched' : 'flipped');
@@ -399,7 +423,15 @@ function renderGrid() {
 
     el.addEventListener('click', () => handleCardClick(i));
     $grid.appendChild(el);
+    labelCard(i);
   });
+}
+
+// Nombre accesible: no revela la nota mientras la carta está tapada
+function labelCard(i) {
+  const card = state.cards[i];
+  const face = card.matched ? card.label + ', pareja encontrada' : card.flipped ? card.label : 'tapada';
+  $grid.children[i].setAttribute('aria-label', `Carta ${i + 1}: ${face}`);
 }
 
 function startGame() {
@@ -441,6 +473,7 @@ function handleCardClick(idx) {
 
   const el = $grid.children[idx];
   el.classList.add('flipped');
+  labelCard(idx);
 
   if (state.flipped.length === 2) {
     state.moves++;
@@ -460,6 +493,8 @@ function checkMatch() {
     c2.matched = true;
     $grid.children[i1].classList.add('matched');
     $grid.children[i2].classList.add('matched');
+    labelCard(i1);
+    labelCard(i2);
     state.flipped = [];
     state.pairs++;
     $pairs.textContent = state.pairs + ' / 6';
@@ -477,6 +512,8 @@ function checkMatch() {
       c2.flipped = false;
       $grid.children[i1].classList.remove('flipped');
       $grid.children[i2].classList.remove('flipped');
+      labelCard(i1);
+      labelCard(i2);
       state.flipped = [];
       state.locked = false;
       setStatus('Sigue buscando 👆', '');
@@ -484,9 +521,18 @@ function checkMatch() {
   }
 }
 
+// Guarda el récord que muestra musica-ninos/index.html
+function saveBest(key, value, lowerIsBetter = false) {
+  try {
+    const prev = parseInt(localStorage.getItem(key), 10);
+    if (isNaN(prev) || (lowerIsBetter ? value < prev : value > prev)) localStorage.setItem(key, String(value));
+  } catch (e) { /* sin almacenamiento: se juega igual, sin récord */ }
+}
+
 function showResult() {
   clearInterval(state.timerInterval);
   state.gameOver = true;
+  saveBest('pares_best', state.moves, true); // menos movimientos es mejor
   const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
   const timeStr = formatTime(elapsed);
   $startBtn.disabled = false;

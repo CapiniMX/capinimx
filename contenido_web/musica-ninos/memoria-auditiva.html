@@ -10,7 +10,7 @@
   <style>
     :root {
       --turquesa:      #4DB6AC;
-      --turquesa-osc:  #00897B;
+      --turquesa-osc:  #00796B;
       --turquesa-cl:   #B2DFDB;
       --rosa:          #F48FB1;
       --rosa-osc:      #EC407A;
@@ -39,14 +39,14 @@
       padding: 18px 10px 16px;
       border-radius: 0 0 24px 24px;
       box-shadow: 0 4px 14px rgba(77, 182, 172, 0.18);
-      color: #fff;
+      color: #333333;
     }
-    .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #fff; font-weight: 800; }
-    .header p  { font-size: 0.85em; color: rgba(255,255,255,0.95); }
+    .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #333333; font-weight: 800; }
+    .header p  { font-size: 0.85em; color: #333333; }
     .back-btn {
       display: inline-block;
       background: rgba(255,255,255,0.25);
-      color: #fff;
+      color: #333333;
       border: 1.5px solid rgba(255,255,255,0.45);
       border-radius: 20px;
       padding: 6px 14px;
@@ -105,14 +105,14 @@
       padding: 5px 12px;
       border-radius: 10px;
       background: var(--turquesa-cl);
-      color: var(--turquesa-osc);
+      color: #333333;
       font-size: 0.85em;
       font-weight: 700;
       transition: background 0.2s, transform 0.2s;
     }
     .melody-note.current {
       background: var(--rosa);
-      color: #fff;
+      color: #333333;
       transform: scale(1.12);
     }
     .melody-note.done {
@@ -181,7 +181,7 @@
       flex: 1;
       padding: 14px 10px;
       background: linear-gradient(135deg, var(--turquesa), var(--rosa));
-      color: #fff;
+      color: #333333;
       border: none;
       border-radius: 14px;
       font-size: 0.95em;
@@ -206,7 +206,7 @@
       font-family: inherit;
       transition: background 0.15s;
     }
-    .secondary-btn:hover:not(:disabled) { background: var(--turquesa-cl); }
+    .secondary-btn:hover:not(:disabled) { background: var(--turquesa-cl); color: #333333; }
     .secondary-btn:disabled { color: #ccc; border-color: #ccc; cursor: not-allowed; }
 
     .start-btn {
@@ -214,7 +214,7 @@
       width: 100%;
       padding: 16px;
       background: linear-gradient(135deg, var(--turquesa), var(--rosa));
-      color: #fff;
+      color: #333333;
       border: none;
       border-radius: 16px;
       font-size: 1.1em;
@@ -258,6 +258,7 @@
       pointer-events: none;
     }
 
+    .white-key, .black-key { font-family: inherit; }
     .white-key {
       position: absolute;
       width: 48px;
@@ -283,14 +284,15 @@
     }
     .white-key:hover { background: linear-gradient(180deg, var(--turquesa-cl) 0%, #E0F2F1 100%); }
     .white-key.playing {
-      background: linear-gradient(180deg, var(--rosa) 0%, var(--rosa-osc) 100%);
-      color: #fff;
+      background: linear-gradient(180deg, #F8BBD0 0%, var(--rosa) 100%);
+      color: #333333;
       box-shadow: 0 3px 10px rgba(244, 143, 177, 0.5);
       transform: translateY(2px);
     }
     .white-key.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
 
     .black-key {
+      border: 0;
       width: 30px;
       height: 95px;
       background: linear-gradient(180deg, #455A64 0%, #263238 100%);
@@ -331,9 +333,32 @@
     .result-stars { font-size: 2.5em; margin-bottom: 10px; }
     .result-title { font-size: 1.3em; font-weight: 800; color: var(--turquesa-osc); margin-bottom: 6px; }
     .result-detail { font-size: 0.9em; color: var(--texto-suave); }
+
+    /* Encabezado de marca */
+    .brand-header{display:flex;align-items:center;gap:12px;padding:14px 18px}
+    .brand-logo{height:44px;width:auto;display:block}
+    .brand-lemma{font-family:'Montserrat',sans-serif;font-weight:700;color:#333;font-size:.95rem}
+
+    /* Foco visible con teclado */
+    :focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
+    .white-key:focus-visible { outline-offset: -4px; }
+    .black-key:focus-visible { outline-color: #FFFFFF; outline-offset: -4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+<header class="brand-header">
+  <img src="../../assets/logo/capini-logo-transparent.png" alt="CAPINI - Creciendo Juntos" class="brand-logo">
+  <span class="brand-lemma">Creciendo Juntos</span>
+</header>
 
 <div class="header">
   <a class="back-btn" href="./">← Música para Niños</a>
@@ -341,7 +366,7 @@
   <p>Escucha la melodía y repítela en el piano</p>
 </div>
 
-<div class="game-wrap">
+<main class="game-wrap">
   <!-- Stats -->
   <div class="stats-bar">
     <div class="stat">
@@ -375,7 +400,7 @@
   </div>
 
   <!-- Status -->
-  <div class="status-msg" id="status">Pulsa "Nueva melodía" para comenzar</div>
+  <div class="status-msg" id="status" role="status">Pulsa "Nueva melodía" para comenzar</div>
 
   <!-- Buttons -->
   <div class="btn-row">
@@ -392,8 +417,8 @@
   </div>
 
   <!-- Result -->
-  <div id="result-area"></div>
-</div>
+  <div id="result-area" aria-live="polite"></div>
+</main>
 
 <script>
 // ════════════════════════════════════════════════════
@@ -485,7 +510,9 @@ function buildPiano(id, ww, wh, bw, bh) {
   container.style.width  = (PIANO_WHITE_NOTES.length * ww) + 'px';
   container.style.height = wh + 'px';
   PIANO_WHITE_NOTES.forEach((note, i) => {
-    const key = document.createElement('div');
+    const key = document.createElement('button');
+    key.type = 'button';
+    key.setAttribute('aria-label', NOTE_NAMES[note]);
     key.className = 'white-key';
     key.dataset.note = note;
     key.textContent = note.replace(/\d/, '');
@@ -495,7 +522,9 @@ function buildPiano(id, ww, wh, bw, bh) {
     container.appendChild(key);
   });
   PIANO_BLACK_NOTES.forEach(([note, rightIdx]) => {
-    const key = document.createElement('div');
+    const key = document.createElement('button');
+    key.type = 'button';
+    key.setAttribute('aria-label', NOTE_NAMES[note]);
     key.className = 'black-key';
     key.dataset.note = note;
     key.style.left   = (rightIdx * ww - Math.round(bw / 2)) + 'px';
@@ -550,6 +579,12 @@ function attachPianoEvents() {
   piano.querySelectorAll('.white-key, .black-key').forEach(key => {
     key.addEventListener('mousedown', e => { e.preventDefault(); pressKey(key); });
     key.addEventListener('touchstart', e => { e.preventDefault(); pressKey(key); }, { passive: false });
+    // Enter/Espacio y lectores de pantalla: click sin puntero (detail 0).
+    // El ratón ya se atendió en mousedown y el táctil en touchstart: así cuenta una sola vez.
+    key.addEventListener('click', e => {
+      if (e.detail === 0 && !key.classList.contains('disabled')) pressKey(key);
+    });
+    key.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   });
 }
 
@@ -631,8 +666,8 @@ function renderUserInput() {
 
 function disablePiano(val) {
   document.querySelectorAll('.piano .white-key, .piano .black-key').forEach(k => {
-    if (val) k.classList.add('disabled');
-    else k.classList.remove('disabled');
+    k.classList.toggle('disabled', val);
+    k.setAttribute('aria-disabled', val); // sigue enfocable: el foco no se pierde entre rondas
   });
 }
 
@@ -709,8 +744,7 @@ function handleUserInput(note) {
       disablePiano(true);
       $replayBtn.disabled = true;
       setStatus('🎉 ¡Melodía perfecta!', 'success');
-      state.round++;
-      // Next round: longer melody
+      // Next round: longer melody (nextRound avanza la ronda)
       setTimeout(nextRound, 1500);
     }
     // else: continue waiting for more input
@@ -767,8 +801,17 @@ function updateLives() {
   $lives.textContent = hearts(state.lives);
 }
 
+// Guarda el récord que muestra musica-ninos/index.html
+function saveBest(key, value, lowerIsBetter = false) {
+  try {
+    const prev = parseInt(localStorage.getItem(key), 10);
+    if (isNaN(prev) || (lowerIsBetter ? value < prev : value > prev)) localStorage.setItem(key, String(value));
+  } catch (e) { /* sin almacenamiento: se juega igual, sin récord */ }
+}
+
 function showResult() {
   state.gameOver = true;
+  saveBest('auditiva_best', state.round); // ronda alcanzada
   state.inputActive = false;
   disablePiano(true);
   $replayBtn.disabled = true;

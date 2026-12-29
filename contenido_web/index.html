@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CAPINI - Centro de Atención y Prevención de Infancias - Apps Educativas</title>
+  <title>CAPINI - Centro de Atención Psicológica Integral y Neurodesarrollo Infantil - Apps Educativas</title>
   <meta name="description" content="Descubre nuestras apps educativas diseñadas para el desarrollo integral de niños y niñas. Música, entrenamiento mental y gamificación.">
 
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -62,13 +62,13 @@
     .tagline {
       font-size: 18px;
       font-weight: 600;
-      opacity: 0.95;
+      color: #333333;
     }
 
     .header-subtitle {
       font-size: 14px;
       margin-top: 8px;
-      opacity: 0.85;
+      color: #333333;
     }
 
     /* CONTAINER */
@@ -106,7 +106,8 @@
     /* APPS GRID */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      grid-auto-rows: 1fr;
       gap: 40px;
       margin-bottom: 80px;
     }
@@ -230,7 +231,7 @@
 
     .status-ready {
       background: rgba(46, 204, 113, 0.2);
-      color: var(--success);
+      color: #6EE7A0;
       border: 1px solid var(--success);
     }
 
@@ -381,6 +382,15 @@
     .app-card:nth-child(3) {
       animation-delay: 0.2s;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -392,7 +402,7 @@
   </header>
 
   <!-- MAIN CONTENT -->
-  <div class="container">
+  <main class="container">
     <!-- INTRO -->
     <section class="intro">
       <h1>Creciendo Juntos 🚀</h1>
@@ -402,35 +412,13 @@
         y neurodesarrollo para potenciar habilidades cognitivas, creativas y emocionales.
         Cada experiencia es un paso hacia el crecimiento pleno de tu hijo.
       </p>
-
-      <!-- APP 5: SUDOKU PIZARRA -->
-      <article class="app-card">
-        <div class="app-card-icon">🔢</div>
-        <div class="app-card-content">
-          <h2>Sudoku Pizarra</h2>
-          <div class="subtitle">Entrenamiento Mental</div>
-          <p>
-            Sudoku digital con pizarra limpia: sin borrones, sin números encimados.
-            Entrena la atención, el razonamiento lógico y la memoria de trabajo.
-          </p>
-          <ul class="app-features">
-            <li>3 niveles: Fácil, Medio y Difícil</li>
-            <li>Modo notas, pistas y deshacer</li>
-            <li>Cronómetro y partida guardada</li>
-          </ul>
-          <div class="status-badge status-ready">✓ Listo</div>
-          <a href="https://capinimx.github.io/capinimx/contenido_web/sudoku-pizarra/" class="app-card-button" style="margin-top: auto;">
-            Jugar Ahora →
-          </a>
-        </div>
-      </article>
     </section>
 
     <!-- APPS GRID -->
     <section class="apps-grid" id="apps">
       <!-- APP 1: APRENDIENDO LUK -->
       <article class="app-card">
-        <div class="app-card-icon">🧠</div>
+        <div class="app-card-icon" aria-hidden="true">🧠</div>
         <div class="app-card-content">
           <h2>AprendiendoLuk</h2>
           <div class="subtitle">Entrenamiento Mental</div>
@@ -444,7 +432,7 @@
             <li>Velocidad Visual - Observa y reacciona</li>
           </ul>
           <div class="status-badge status-ready">✓ Listo</div>
-          <a href="https://capinimx.github.io/capinimx/contenido_web/aprendiendo-luk/" class="app-card-button" style="margin-top: auto;">
+          <a href="./aprendiendo-luk/" aria-label="Jugar Ahora: AprendiendoLuk" class="app-card-button" style="margin-top: auto;">
             Jugar Ahora →
           </a>
         </div>
@@ -452,21 +440,21 @@
 
       <!-- APP 2: MUSICA NIÑOS -->
       <article class="app-card">
-        <div class="app-card-icon">🎵</div>
+        <div class="app-card-icon" aria-hidden="true">🎵</div>
         <div class="app-card-content">
           <h2>Música Niños</h2>
           <div class="subtitle">Exploración Musical</div>
           <p>
-            Introduce a los niños al mundo de la música con una interfaz interactiva
-            que permite crear melodías, explorar notas y disfrutar del arte musical.
+            Introduce a los niños al mundo de la música con un piano en pantalla,
+            lecciones paso a paso, entrenamiento de oído y juegos de memoria.
           </p>
           <ul class="app-features">
-            <li>Reproductor visual de notas</li>
-            <li>Grabación de melodías</li>
-            <li>Exploración sonora</li>
+            <li>Piano interactivo y 5 lecciones</li>
+            <li>Entrenamiento de oído</li>
+            <li>Juegos de memoria musical</li>
           </ul>
           <div class="status-badge status-ready">✓ Listo</div>
-          <a href="https://capinimx.github.io/capinimx/contenido_web/musica-ninos/" class="app-card-button" style="margin-top: auto;">
+          <a href="./musica-ninos/" class="app-card-button" style="margin-top: auto;">
             Explorar Música →
           </a>
         </div>
@@ -474,28 +462,51 @@
 
       <!-- APP 3: PUNTOS NIÑOS -->
       <article class="app-card">
-        <div class="app-card-icon">🏆</div>
+        <div class="app-card-icon" aria-hidden="true">🏆</div>
         <div class="app-card-content">
           <h2>Puntos Niños</h2>
-          <div class="subtitle">Gamificación & Registro</div>
+          <div class="subtitle">Registro de puntos</div>
           <p>
-            Sistema de registro y gamificación donde los niños pueden registrarse,
-            ganar puntos y desbloquear logros en sus actividades diarias.
+            Registro familiar de puntos: elige la actividad que completó cada niño,
+            suma o quita puntos y consulta cuántos lleva.
           </p>
           <ul class="app-features">
-            <li>Registro de usuarios</li>
-            <li>Sistema de puntos</li>
-            <li>Logros y recompensas</li>
+            <li>Puntos por actividades diarias</li>
+            <li>Totales de hoy, semana y acumulado</li>
+            <li>Gráficas y últimos registros</li>
           </ul>
           <div class="status-badge status-ready">✓ Listo</div>
-          <a href="https://capinimx.github.io/capinimx/contenido_web/puntos-ninos/registro.html" class="app-card-button" style="margin-top: auto;">
-            Registrarse →
+          <a href="./puntos-ninos/registro.html" class="app-card-button" style="margin-top: auto;">
+            Registrar puntos →
           </a>
         </div>
       </article>
 
+      <!-- APP 4: SUDOKU PIZARRA -->
       <article class="app-card">
-        <div class="app-card-icon">🧩</div>
+        <div class="app-card-icon" aria-hidden="true">🔢</div>
+        <div class="app-card-content">
+          <h2>Sudoku Pizarra</h2>
+          <div class="subtitle">Entrenamiento Mental</div>
+          <p>
+            Sudoku digital con pizarra limpia: sin borrones, sin números encimados.
+            Entrena la atención, el razonamiento lógico y la memoria de trabajo.
+          </p>
+          <ul class="app-features">
+            <li>3 niveles: Fácil, Medio y Difícil</li>
+            <li>Modo notas, pistas y deshacer</li>
+            <li>Cronómetro y partida guardada</li>
+          </ul>
+          <div class="status-badge status-ready">✓ Listo</div>
+          <a href="./sudoku-pizarra/" aria-label="Jugar Ahora: Sudoku Pizarra" class="app-card-button" style="margin-top: auto;">
+            Jugar Ahora →
+          </a>
+        </div>
+      </article>
+
+      <!-- GUÍA: FUNCIONES EJECUTIVAS -->
+      <article class="app-card">
+        <div class="app-card-icon" aria-hidden="true">🧩</div>
         <div class="app-card-content">
           <h2>Funciones Ejecutivas</h2>
           <div class="subtitle">Guía para padres y docentes</div>
@@ -510,7 +521,7 @@
             <li>Juegos de memoria</li>
           </ul>
           <div class="status-badge status-ready">✓ Listo</div>
-          <a href="https://capinimx.github.io/capinimx/contenido_web/presentacion-funciones-ejecutivas/" class="app-card-button" style="margin-top: auto;">
+          <a href="./presentacion-funciones-ejecutivas/" class="app-card-button" style="margin-top: auto;">
             Abrir guía →
           </a>
         </div>
@@ -522,32 +533,32 @@
       <h2>¿Por qué CAPINI?</h2>
       <div class="features-list">
         <div class="feature-item">
-          <div class="feature-icon">🧠</div>
+          <div class="feature-icon" aria-hidden="true">🧠</div>
           <h3>Basado en Neurociencia</h3>
           <p>Diseñado por expertos en psicología infantil y neurodesarrollo</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">👶</div>
+          <div class="feature-icon" aria-hidden="true">👶</div>
           <h3>Desarrollo Integral</h3>
           <p>Potenciamos habilidades cognitivas, emocionales y creativas</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">🎮</div>
+          <div class="feature-icon" aria-hidden="true">🎮</div>
           <h3>Gamificación Educativa</h3>
-          <p>Aprendizaje mediante juego interactivo y desafiantes</p>
+          <p>Aprendizaje mediante juegos interactivos y desafiantes</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">🔒</div>
-          <h3>Entorno Seguro</h3>
-          <p>Plataforma controlada y segura para el bienestar de los niños</p>
+          <div class="feature-icon" aria-hidden="true">🔒</div>
+          <h3>Sin Cuentas</h3>
+          <p>Se juega sin registrarse ni crear un usuario</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">📊</div>
-          <h3>Seguimiento Progresivo</h3>
-          <p>Historial de progreso para monitorear el desarrollo</p>
+          <div class="feature-icon" aria-hidden="true">📊</div>
+          <h3>Historial Local</h3>
+          <p>Algunas apps guardan puntos, récords o partidas en el navegador que usas</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">✨</div>
+          <div class="feature-icon" aria-hidden="true">✨</div>
           <h3>Experiencia Profesional</h3>
           <p>Desde 2023, confianza de familias en el desarrollo infantil</p>
         </div>
@@ -559,23 +570,23 @@
       <h2>Contacto</h2>
       <div class="features-list">
         <div class="feature-item">
-          <div class="feature-icon">💬</div>
+          <div class="feature-icon" aria-hidden="true">💬</div>
           <h3>WhatsApp</h3>
           <p><a href="https://wa.me/523411365236">341 136 5236</a></p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">📍</div>
+          <div class="feature-icon" aria-hidden="true">📍</div>
           <h3>Visítanos</h3>
           <p>Ricardo Flores Magón #7<br>Tamazula de Gordiano, Jalisco<br>Lunes a viernes, 9:00 a 18:00</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">📷</div>
+          <div class="feature-icon" aria-hidden="true">📷</div>
           <h3>Instagram</h3>
           <p><a href="https://instagram.com/CAPINImx">@CAPINImx</a></p>
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -600,19 +611,19 @@
       </div>
 
       <div class="footer-links">
-        <a href="https://capinimx.github.io/capinimx/contenido_web/">Inicio</a>
+        <a href="./">Inicio</a>
         <a href="#apps">Apps Educativas</a>
-        <a href="https://capinimx.github.io/capinimx/contenido_web/lonas-iq/">Materiales impresos</a>
+        <a href="./lonas-iq/">Materiales impresos</a>
         <a href="#about">Sobre CAPINI</a>
         <a href="#contact">Contacto</a>
       </div>
 
-      <p style="margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, 0.6); border-top: 1px solid rgba(77, 182, 172, 0.2); padding-top: 20px;">
+      <p style="margin-top: 20px; font-size: 13px; color: var(--text-secondary); border-top: 1px solid rgba(77, 182, 172, 0.2); padding-top: 20px;">
         © 2023-2026 <strong>CAPINI</strong> - Centro de Atención Psicológica Integral y Neurodesarrollo Infantil<br>
         Todos los derechos reservados. | Plataforma de Apps Educativas
       </p>
 
-      <p style="margin-top: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.5);">
+      <p style="margin-top: 10px; font-size: 12px; color: var(--text-secondary);">
         💡 Diseñado con ❤️ para el desarrollo integral de niños y niñas
       </p>
     </div>

@@ -19,7 +19,7 @@
       */
       :root {
         --turquesa:      #4DB6AC;
-        --turquesa-osc:  #00897B;
+        --turquesa-osc:  #00796B;
         --turquesa-cl:   #B2DFDB;
         --rosa:          #F48FB1;
         --rosa-osc:      #EC407A;
@@ -51,12 +51,12 @@
         border-radius: 0 0 24px 24px;
         box-shadow: 0 4px 14px rgba(77, 182, 172, 0.18);
       }
-      .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #fff; font-weight: 800; }
-      .header p  { font-size: 0.85em; color: rgba(255,255,255,0.95); }
+      .header h1 { font-size: 1.4em; margin-bottom: 4px; color: #333333; font-weight: 800; }
+      .header p  { font-size: 0.85em; color: #333333; }
       .back-btn  {
         display: inline-block;
         background: rgba(255,255,255,0.25);
-        color: #fff;
+        color: #333333;
         border: 1.5px solid rgba(255,255,255,0.45);
         border-radius: 20px;
         padding: 6px 14px;
@@ -103,7 +103,7 @@
         display: block;
         text-align: center;
         font-size: 0.78em;
-        color: var(--turquesa-osc);
+        color: #333333;
         background: linear-gradient(180deg, transparent, var(--turquesa-cl) 40%);
         padding: 6px 0 2px;
         margin-top: 2px;
@@ -117,6 +117,7 @@
       .mini-wrap  { overflow-x: auto; }
       .mini-piano { position: relative; margin: 0 auto; user-select: none; display: block; }
 
+      .white-key, .black-key { font-family: inherit; font-size: inherit; }
       .white-key {
         position: absolute; top: 0;
         background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
@@ -136,13 +137,14 @@
         background: linear-gradient(180deg, var(--turquesa-cl) 0%, #E0F2F1 100%);
       }
       .white-key.active {
-        background: linear-gradient(180deg, var(--rosa) 0%, var(--rosa-osc) 100%);
-        color: #fff;
+        background: linear-gradient(180deg, #F8BBD0 0%, var(--rosa) 100%);
+        color: #333333;
         box-shadow: 0 3px 10px rgba(244, 143, 177, 0.45);
         transform: translateY(2px);
       }
 
       .black-key {
+        border: 0;
         position: absolute; top: 0;
         background: linear-gradient(180deg, #455A64 0%, #263238 100%);
         border-radius: 0 0 4px 4px;
@@ -163,6 +165,7 @@
       /* Estado "playing" — toque directo del usuario (transitorio) */
       .white-key.playing {
         background: linear-gradient(180deg, var(--turquesa-cl) 0%, #80CBC4 100%);
+        color: #333333;
         box-shadow: 0 2px 6px rgba(77, 182, 172, 0.4);
       }
       .black-key.playing {
@@ -228,13 +231,13 @@
         font-weight: 700;
         transition: background 0.15s, color 0.15s;
       }
-      .key-btn:hover { background: var(--turquesa-cl); }
-      .key-btn.active { background: var(--turquesa); color: #fff; border-color: var(--turquesa-osc); }
+      .key-btn:hover { background: var(--turquesa-cl); color: #333333; }
+      .key-btn.active { background: var(--turquesa); color: #333333; border-color: var(--turquesa-osc); }
 
       .prog-nav { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-bottom: 0.8rem; }
       .prog-nav button {
         background: var(--rosa);
-        color: #fff;
+        color: #333333;
         border: none;
         border-radius: 20px;
         padding: 0.32rem 0.95rem;
@@ -243,7 +246,7 @@
         font-weight: 700;
         transition: background 0.15s, transform 0.08s;
       }
-      .prog-nav button:hover { background: var(--rosa-osc); }
+      .prog-nav button:hover { background: #F8BBD0; }
       .prog-nav button:active { transform: scale(0.97); }
       .prog-counter { font-family: monospace; font-size: 0.85em; color: var(--texto-suave); min-width: 60px; text-align: center; font-weight: 700; }
 
@@ -309,7 +312,7 @@
       .tab-btn:hover { color: var(--rosa-osc); border-color: var(--rosa); background: var(--rosa-cl); }
       .tab-btn.active {
         background: var(--turquesa);
-        color: #fff;
+        color: #333333;
         border-color: var(--turquesa-osc);
       }
       .tab-content { display: none; padding: 12px 8px 80px; }
@@ -352,7 +355,7 @@
 
       /* ──── Tables ──── */
       .prog-table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 0.85em; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-      .prog-table th { background: var(--turquesa); color: #fff; padding: 9px 10px; text-align: left; font-weight: 700; }
+      .prog-table th { background: var(--turquesa); color: #333333; padding: 9px 10px; text-align: left; font-weight: 700; }
       .prog-table td { padding: 8px 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; color: var(--texto); }
       .prog-table tr:nth-child(even) td { background: var(--fondo-alt); }
       .prog-table tbody tr { cursor: pointer; transition: background 0.15s; }
@@ -379,6 +382,9 @@
         font-weight: 700;
       }
 
+      /* Botón dentro de la primera celda: hace la fila usable con teclado */
+      .row-btn { background: transparent; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+
       /* ──── Scale cards ──── */
       .scale-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 6px 0 14px; }
       .scale-card {
@@ -400,6 +406,7 @@
         background: var(--turquesa-cl);
       }
       .scale-card h3 { margin: 0.2rem 0; font-size: 0.92em; color: var(--turquesa-osc); font-weight: 800; }
+      .chord-card.selected h3, .scale-card.selected h3, .scale-card.selected .desc, .chord-window.current .win-chord-name { color: #333333; }
       .scale-card .desc { font-size: 0.74em; color: var(--texto-suave); margin-top: 0.25rem; line-height: 1.4; }
       .scale-badge {
         display: inline-block;
@@ -410,7 +417,7 @@
         letter-spacing: 0.05em;
         text-transform: uppercase;
       }
-      .scale-badge.basic { background: var(--turquesa-cl); color: var(--turquesa-osc); border: 1px solid var(--turquesa); }
+      .scale-badge.basic { background: var(--turquesa-cl); color: #333333; border: 1px solid var(--turquesa); }
       .scale-badge.penta { background: #FFF3E0; color: #E65100; border: 1px solid #FFB74D; }
       .scale-badge.blues { background: var(--azul-cielo-cl); color: #0277BD; border: 1px solid var(--azul-cielo); }
       .scale-badge.mode  { background: #F3E5F5; color: #6A1B9A; border: 1px solid #CE93D8; }
@@ -443,7 +450,7 @@
       .print-controls { background: #fff; border: 1.5px solid var(--turquesa); border-radius: 14px; padding: 14px; margin: 10px 0; box-shadow: 0 2px 8px rgba(77, 182, 172, 0.10); }
       .print-controls label { font-size: 0.78em; color: var(--texto-suave); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
       .print-controls select { background: var(--azul-cielo-cl); color: var(--turquesa-osc); border: 1.5px solid var(--turquesa); border-radius: 10px; padding: 8px 12px; font-size: 0.88em; font-family: inherit; margin-bottom: 12px; width: 100%; cursor: pointer; font-weight: 700; }
-      .print-btn { display: block; width: 100%; padding: 12px; background: linear-gradient(135deg, var(--turquesa), var(--rosa)); border: none; border-radius: 12px; color: white; font-size: 0.95em; font-weight: 800; cursor: pointer; margin-top: 8px; transition: transform 0.1s; }
+      .print-btn { display: block; width: 100%; padding: 12px; background: linear-gradient(135deg, var(--turquesa), var(--rosa)); border: none; border-radius: 12px; color: #333333; font-size: 0.95em; font-weight: 800; cursor: pointer; margin-top: 8px; transition: transform 0.1s; }
       .print-btn:hover { transform: scale(1.02); }
 
       /* ──── Printable Scale Cards (3 per column, vertical) ──── */
@@ -460,7 +467,7 @@
       /* ──── Print Styles ──── */
       @media print {
         body { background: white !important; color: black !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .header, .piano-wrap, #chord-display, #scale-notes-display, #prog-viewer, .tab-bar,
+        .brand-header, .header, .piano-wrap, #chord-display, #scale-notes-display, #prog-viewer, .tab-bar,
         .tab-content:not(#tab-imprimir), .print-controls, .back-btn, .feedback { display: none !important; }
         .tab-content { display: none !important; }
         #tab-imprimir { display: block !important; padding: 0 !important; }
@@ -475,10 +482,32 @@
         .print-piano .pp-bk.lit { background: var(--rosa-osc) !important; }
         @page { margin: 0.5cm; size: portrait; }
       }
->>>>>>> 8529090 (feat(piano): redesign UI + add audio synth + responsive sizing)
+
+    /* Encabezado de marca */
+    .brand-header{display:flex;align-items:center;gap:12px;padding:14px 18px}
+    .brand-logo{height:44px;width:auto;display:block}
+    .brand-lemma{font-family:'Montserrat',sans-serif;font-weight:700;color:#333;font-size:.95rem}
+
+    /* Foco visible con teclado */
+    :focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
+    .white-key:focus-visible { outline-offset: -4px; }
+    .black-key:focus-visible { outline-color: #FFFFFF; outline-offset: -4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
     </style>
   </head>
   <body>
+    <header class="brand-header">
+      <img src="../../assets/logo/capini-logo-transparent.png" alt="CAPINI - Creciendo Juntos" class="brand-logo">
+      <span class="brand-lemma">Creciendo Juntos</span>
+    </header>
 
     <div class="header">
       <a class="back-btn" href="./">← Música para Niños</a>
@@ -486,14 +515,14 @@
       <p>Referencia visual interactiva — haz clic para iluminar el teclado</p>
     </div>
 
-    <div style="padding: 8px 8px 0;">
+    <main style="padding: 8px 8px 0;">
 
       <!-- ═══ TECLADO SIEMPRE VISIBLE ═══ -->
       <div class="piano-wrap">
         <div class="piano" id="piano"></div>
       </div>
-      <div id="chord-display"></div>
-      <div id="scale-notes-display"></div>
+      <div id="chord-display" aria-live="polite"></div>
+      <div id="scale-notes-display" aria-live="polite"></div>
 
       <!-- ═══ VISOR DOS VENTANAS ═══ -->
       <div id="prog-viewer">
@@ -503,13 +532,13 @@
           <div class="key-selector-wrap">
             <div class="key-selector-label">Transponer a tonalidad</div>
             <div class="key-selector" id="prog-key-sel">
-              <button class="key-btn active" data-key="C">Do</button>
-              <button class="key-btn" data-key="D">Re</button>
-              <button class="key-btn" data-key="E">Mi</button>
-              <button class="key-btn" data-key="F">Fa</button>
-              <button class="key-btn" data-key="G">Sol</button>
-              <button class="key-btn" data-key="A">La</button>
-              <button class="key-btn" data-key="Bb">Sib</button>
+              <button class="key-btn active" aria-pressed="true" data-key="C">Do</button>
+              <button class="key-btn" aria-pressed="false" data-key="D">Re</button>
+              <button class="key-btn" aria-pressed="false" data-key="E">Mi</button>
+              <button class="key-btn" aria-pressed="false" data-key="F">Fa</button>
+              <button class="key-btn" aria-pressed="false" data-key="G">Sol</button>
+              <button class="key-btn" aria-pressed="false" data-key="A">La</button>
+              <button class="key-btn" aria-pressed="false" data-key="Bb">Sib</button>
             </div>
           </div>
         </div>
@@ -535,112 +564,112 @@
       </div>
 
       <!-- ═══ TABS ═══ -->
-      <div class="tab-bar">
-        <button class="tab-btn active" data-tab="tab-acordes">🎵 Acordes</button>
-        <button class="tab-btn" data-tab="tab-progresiones">🔁 Progresiones</button>
-        <button class="tab-btn" data-tab="tab-tonalidades">🎯 Tonalidades</button>
-        <button class="tab-btn" data-tab="tab-escalas">📐 Escalas</button>
-        <button class="tab-btn" data-tab="tab-consejos">💡 Tips</button>
-        <button class="tab-btn" data-tab="tab-imprimir">🖨️ Imprimir</button>
+      <div class="tab-bar" role="tablist" aria-label="Secciones">
+        <button class="tab-btn active" role="tab" id="btn-tab-acordes" aria-controls="tab-acordes" aria-selected="true" data-tab="tab-acordes">🎵 Acordes</button>
+        <button class="tab-btn" role="tab" id="btn-tab-progresiones" aria-controls="tab-progresiones" aria-selected="false" data-tab="tab-progresiones">🔁 Progresiones</button>
+        <button class="tab-btn" role="tab" id="btn-tab-tonalidades" aria-controls="tab-tonalidades" aria-selected="false" data-tab="tab-tonalidades">🎯 Tonalidades</button>
+        <button class="tab-btn" role="tab" id="btn-tab-escalas" aria-controls="tab-escalas" aria-selected="false" data-tab="tab-escalas">📐 Escalas</button>
+        <button class="tab-btn" role="tab" id="btn-tab-consejos" aria-controls="tab-consejos" aria-selected="false" data-tab="tab-consejos">💡 Tips</button>
+        <button class="tab-btn" role="tab" id="btn-tab-imprimir" aria-controls="tab-imprimir" aria-selected="false" data-tab="tab-imprimir">🖨️ Imprimir</button>
       </div>
 
       <!-- TAB: ACORDES -->
-      <div class="tab-content active" id="tab-acordes">
+      <div class="tab-content active" id="tab-acordes" role="tabpanel" aria-labelledby="btn-tab-acordes">
         <p class="sec-intro">Haz clic en una tarjeta para iluminar las notas en el teclado.</p>
         <div class="chord-grid">
-          <div class="chord-card" data-notes="C4,E4,G4" data-label="Do Mayor (C)"><h3>Do Mayor (C)</h3><span class="notes">C – E – G</span><p class="desc">Alegre, brillante. Base del sistema tonal.</p></div>
-          <div class="chord-card" data-notes="G4,B4,D5" data-label="Sol Mayor (G)"><h3>Sol Mayor (G)</h3><span class="notes">G – B – D</span><p class="desc">Cálido y poderoso. Muy común en pop y folk.</p></div>
-          <div class="chord-card" data-notes="F4,A4,C5" data-label="Fa Mayor (F)"><h3>Fa Mayor (F)</h3><span class="notes">F – A – C</span><p class="desc">Suave y redondo. Cierra la progresión I-IV-V.</p></div>
-          <div class="chord-card" data-notes="D4,Gb4,A4" data-label="Re Mayor (D)"><h3>Re Mayor (D)</h3><span class="notes">D – F# – A</span><p class="desc">Brillante y enérgico.</p></div>
-          <div class="chord-card" data-notes="A4,Db5,E5" data-label="La Mayor (A)"><h3>La Mayor (A)</h3><span class="notes">A – C# – E</span><p class="desc">Claro y directo. Dominante natural del Re.</p></div>
-          <div class="chord-card" data-notes="E4,Ab4,B4" data-label="Mi Mayor (E)"><h3>Mi Mayor (E)</h3><span class="notes">E – G# – B</span><p class="desc">Brillante y tenso. Rock y flamenco.</p></div>
-          <div class="chord-card" data-notes="A4,C5,E5" data-label="La menor (Am)"><h3>La menor (Am)</h3><span class="notes">A – C – E</span><p class="desc">Melancólico. El menor más básico del piano.</p></div>
-          <div class="chord-card" data-notes="E4,G4,B4" data-label="Mi menor (Em)"><h3>Mi menor (Em)</h3><span class="notes">E – G – B</span><p class="desc">Oscuro y profundo.</p></div>
-          <div class="chord-card" data-notes="D4,F4,A4" data-label="Re menor (Dm)"><h3>Re menor (Dm)</h3><span class="notes">D – F – A</span><p class="desc">Triste y dramático. Muy usado en baladas.</p></div>
-          <div class="chord-card" data-notes="G4,B4,D5,F5" data-label="Sol 7 (G7)"><h3>Sol 7 (G7)</h3><span class="notes">G – B – D – F</span><p class="desc">Dominante de Do. Resuelve en C.</p></div>
-          <div class="chord-card" data-notes="C4,E4,G4,B4" data-label="Do Maj7 (Cmaj7)"><h3>Do Maj7 (Cmaj7)</h3><span class="notes">C – E – G – B</span><p class="desc">Suave y jazzy. Bossa nova y soul.</p></div>
-          <div class="chord-card" data-notes="A4,C5,E5,G5" data-label="La m7 (Am7)"><h3>La m7 (Am7)</h3><span class="notes">A – C – E – G</span><p class="desc">Melancólico. Jazz y R&B.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="C4,E4,G4" data-label="Do Mayor (C)"><h3>Do Mayor (C)</h3><span class="notes">C – E – G</span><p class="desc">Alegre, brillante. Base del sistema tonal.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="G4,B4,D5" data-label="Sol Mayor (G)"><h3>Sol Mayor (G)</h3><span class="notes">G – B – D</span><p class="desc">Cálido y poderoso. Muy común en pop y folk.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="F4,A4,C5" data-label="Fa Mayor (F)"><h3>Fa Mayor (F)</h3><span class="notes">F – A – C</span><p class="desc">Suave y redondo. Cierra la progresión I-IV-V.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="D4,Gb4,A4" data-label="Re Mayor (D)"><h3>Re Mayor (D)</h3><span class="notes">D – F# – A</span><p class="desc">Brillante y enérgico.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="A4,Db5,E5" data-label="La Mayor (A)"><h3>La Mayor (A)</h3><span class="notes">A – C# – E</span><p class="desc">Claro y directo. Dominante natural del Re.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="E4,Ab4,B4" data-label="Mi Mayor (E)"><h3>Mi Mayor (E)</h3><span class="notes">E – G# – B</span><p class="desc">Brillante y tenso. Rock y flamenco.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="A4,C5,E5" data-label="La menor (Am)"><h3>La menor (Am)</h3><span class="notes">A – C – E</span><p class="desc">Melancólico. El menor más básico del piano.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="E4,G4,B4" data-label="Mi menor (Em)"><h3>Mi menor (Em)</h3><span class="notes">E – G – B</span><p class="desc">Oscuro y profundo.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="D4,F4,A4" data-label="Re menor (Dm)"><h3>Re menor (Dm)</h3><span class="notes">D – F – A</span><p class="desc">Triste y dramático. Muy usado en baladas.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="G4,B4,D5,F5" data-label="Sol 7 (G7)"><h3>Sol 7 (G7)</h3><span class="notes">G – B – D – F</span><p class="desc">Dominante de Do. Resuelve en C.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="C4,E4,G4,B4" data-label="Do Maj7 (Cmaj7)"><h3>Do Maj7 (Cmaj7)</h3><span class="notes">C – E – G – B</span><p class="desc">Suave y jazzy. Bossa nova y soul.</p></div>
+          <div class="chord-card" role="button" tabindex="0" aria-pressed="false" data-notes="A4,C5,E5,G5" data-label="La m7 (Am7)"><h3>La m7 (Am7)</h3><span class="notes">A – C – E – G</span><p class="desc">Melancólico. Jazz y R&B.</p></div>
         </div>
       </div>
 
       <!-- TAB: PROGRESIONES -->
-      <div class="tab-content" id="tab-progresiones">
+      <div class="tab-content" id="tab-progresiones" role="tabpanel" aria-labelledby="btn-tab-progresiones">
         <p class="sec-intro">Haz clic en una fila. Las que tienen grados (I, IV...) se pueden transponer a cualquier clave.</p>
         <table class="prog-table" id="prog-table">
           <thead><tr><th>Progresión</th><th>En Do</th><th>Géneros</th></tr></thead>
           <tbody>
-            <tr data-prog="I – IV – V" data-chords="C,F,G" data-degrees="0,3,4"><td><span class="prog-tag">I – IV – V</span></td><td>C – F – G</td><td><span class="genre-badge">Rock</span> <span class="genre-badge">Blues</span></td></tr>
-            <tr data-prog="I – V – vi – IV" data-chords="C,G,Am,F" data-degrees="0,4,5,3"><td><span class="prog-tag">I – V – vi – IV</span></td><td>C – G – Am – F</td><td><span class="genre-badge">Pop</span> <span class="genre-badge">Balada</span></td></tr>
-            <tr data-prog="vi – IV – I – V" data-chords="Am,F,C,G" data-degrees="5,3,0,4"><td><span class="prog-tag">vi – IV – I – V</span></td><td>Am – F – C – G</td><td><span class="genre-badge">Pop</span> <span class="genre-badge">Indie</span></td></tr>
-            <tr data-prog="I – vi – IV – V" data-chords="C,Am,F,G" data-degrees="0,5,3,4"><td><span class="prog-tag">I – vi – IV – V</span></td><td>C – Am – F – G</td><td><span class="genre-badge">50s</span> <span class="genre-badge">Pop</span></td></tr>
-            <tr data-prog="ii – V – I" data-chords="Dm,G,C" data-degrees="1,4,0"><td><span class="prog-tag">ii – V – I</span></td><td>Dm – G – C</td><td><span class="genre-badge">Jazz</span> <span class="genre-badge">Bossa</span></td></tr>
-            <tr data-prog="I – IV – vi – V" data-chords="C,F,Am,G" data-degrees="0,3,5,4"><td><span class="prog-tag">I – IV – vi – V</span></td><td>C – F – Am – G</td><td><span class="genre-badge">Pop</span> <span class="genre-badge">Soul</span></td></tr>
-            <tr data-prog="i – VII – VI – VII (menor)" data-chords="Am,G,F,G"><td><span class="prog-tag">i – VII – VI – VII</span></td><td>Am – G – F – G</td><td><span class="genre-badge">Rock</span> <span class="genre-badge">Metal</span></td></tr>
-            <tr data-prog="Canon de Pachelbel" data-chords="C,G,Am,Em,F" data-degrees="0,4,5,2,3"><td><span class="prog-tag">I – V – vi – iii – IV</span></td><td>C – G – Am – Em – F</td><td><span class="genre-badge">Clásico</span></td></tr>
-            <tr data-prog="Blues 12 compases" data-chords="C,C,C,C,F,F,C,C,G,F,C,G" data-degrees="0,0,0,0,3,3,0,0,4,3,0,4"><td><span class="prog-tag">12 compases blues</span></td><td>C C C C / F F C C / G F C G</td><td><span class="genre-badge">Blues</span></td></tr>
+            <tr data-prog="I – IV – V" data-chords="C,F,G" data-degrees="0,3,4"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">I – IV – V</span></button></td><td>C – F – G</td><td><span class="genre-badge">Rock</span> <span class="genre-badge">Blues</span></td></tr>
+            <tr data-prog="I – V – vi – IV" data-chords="C,G,Am,F" data-degrees="0,4,5,3"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">I – V – vi – IV</span></button></td><td>C – G – Am – F</td><td><span class="genre-badge">Pop</span> <span class="genre-badge">Balada</span></td></tr>
+            <tr data-prog="vi – IV – I – V" data-chords="Am,F,C,G" data-degrees="5,3,0,4"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">vi – IV – I – V</span></button></td><td>Am – F – C – G</td><td><span class="genre-badge">Pop</span> <span class="genre-badge">Indie</span></td></tr>
+            <tr data-prog="I – vi – IV – V" data-chords="C,Am,F,G" data-degrees="0,5,3,4"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">I – vi – IV – V</span></button></td><td>C – Am – F – G</td><td><span class="genre-badge">50s</span> <span class="genre-badge">Pop</span></td></tr>
+            <tr data-prog="ii – V – I" data-chords="Dm,G,C" data-degrees="1,4,0"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">ii – V – I</span></button></td><td>Dm – G – C</td><td><span class="genre-badge">Jazz</span> <span class="genre-badge">Bossa</span></td></tr>
+            <tr data-prog="I – IV – vi – V" data-chords="C,F,Am,G" data-degrees="0,3,5,4"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">I – IV – vi – V</span></button></td><td>C – F – Am – G</td><td><span class="genre-badge">Pop</span> <span class="genre-badge">Soul</span></td></tr>
+            <tr data-prog="i – VII – VI – VII (menor)" data-chords="Am,G,F,G"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">i – VII – VI – VII</span></button></td><td>Am – G – F – G</td><td><span class="genre-badge">Rock</span> <span class="genre-badge">Metal</span></td></tr>
+            <tr data-prog="Canon de Pachelbel" data-chords="C,G,Am,Em,F" data-degrees="0,4,5,2,3"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">I – V – vi – iii – IV</span></button></td><td>C – G – Am – Em – F</td><td><span class="genre-badge">Clásico</span></td></tr>
+            <tr data-prog="Blues 12 compases" data-chords="C,C,C,C,F,F,C,C,G,F,C,G" data-degrees="0,0,0,0,3,3,0,0,4,3,0,4"><td><button type="button" class="row-btn" aria-pressed="false"><span class="prog-tag">12 compases blues</span></button></td><td>C C C C / F F C C / G F C G</td><td><span class="genre-badge">Blues</span></td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- TAB: TONALIDADES -->
-      <div class="tab-content" id="tab-tonalidades">
+      <div class="tab-content" id="tab-tonalidades" role="tabpanel" aria-labelledby="btn-tab-tonalidades">
         <p class="sec-intro">Haz clic en una tonalidad para navegar sus 7 acordes diatónicos en los dos teclados.</p>
         <table class="prog-table" id="key-table">
           <thead><tr><th>Tonalidad</th><th>I</th><th>ii</th><th>iii</th><th>IV</th><th>V</th><th>vi</th><th>vii°</th></tr></thead>
           <tbody>
-            <tr data-key="C"><td><strong>Do (C)</strong></td><td>C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td><td>Am</td><td>Bdim</td></tr>
-            <tr data-key="G"><td><strong>Sol (G)</strong></td><td>G</td><td>Am</td><td>Bm</td><td>C</td><td>D</td><td>Em</td><td>F#dim</td></tr>
-            <tr data-key="D"><td><strong>Re (D)</strong></td><td>D</td><td>Em</td><td>F#m</td><td>G</td><td>A</td><td>Bm</td><td>C#dim</td></tr>
-            <tr data-key="A"><td><strong>La (A)</strong></td><td>A</td><td>Bm</td><td>C#m</td><td>D</td><td>E</td><td>F#m</td><td>G#dim</td></tr>
-            <tr data-key="E"><td><strong>Mi (E)</strong></td><td>E</td><td>F#m</td><td>G#m</td><td>A</td><td>B</td><td>C#m</td><td>D#dim</td></tr>
-            <tr data-key="F"><td><strong>Fa (F)</strong></td><td>F</td><td>Gm</td><td>Am</td><td>Bb</td><td>C</td><td>Dm</td><td>Edim</td></tr>
-            <tr data-key="Bb"><td><strong>Sib (Bb)</strong></td><td>Bb</td><td>Cm</td><td>Dm</td><td>Eb</td><td>F</td><td>Gm</td><td>Adim</td></tr>
+            <tr data-key="C"><td><button type="button" class="row-btn" aria-pressed="false"><strong>Do (C)</strong></button></td><td>C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td><td>Am</td><td>Bdim</td></tr>
+            <tr data-key="G"><td><button type="button" class="row-btn" aria-pressed="false"><strong>Sol (G)</strong></button></td><td>G</td><td>Am</td><td>Bm</td><td>C</td><td>D</td><td>Em</td><td>F#dim</td></tr>
+            <tr data-key="D"><td><button type="button" class="row-btn" aria-pressed="false"><strong>Re (D)</strong></button></td><td>D</td><td>Em</td><td>F#m</td><td>G</td><td>A</td><td>Bm</td><td>C#dim</td></tr>
+            <tr data-key="A"><td><button type="button" class="row-btn" aria-pressed="false"><strong>La (A)</strong></button></td><td>A</td><td>Bm</td><td>C#m</td><td>D</td><td>E</td><td>F#m</td><td>G#dim</td></tr>
+            <tr data-key="E"><td><button type="button" class="row-btn" aria-pressed="false"><strong>Mi (E)</strong></button></td><td>E</td><td>F#m</td><td>G#m</td><td>A</td><td>B</td><td>C#m</td><td>D#dim</td></tr>
+            <tr data-key="F"><td><button type="button" class="row-btn" aria-pressed="false"><strong>Fa (F)</strong></button></td><td>F</td><td>Gm</td><td>Am</td><td>Bb</td><td>C</td><td>Dm</td><td>Edim</td></tr>
+            <tr data-key="Bb"><td><button type="button" class="row-btn" aria-pressed="false"><strong>Sib (Bb)</strong></button></td><td>Bb</td><td>Cm</td><td>Dm</td><td>Eb</td><td>F</td><td>Gm</td><td>Adim</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- TAB: ESCALAS -->
-      <div class="tab-content" id="tab-escalas">
+      <div class="tab-content" id="tab-escalas" role="tabpanel" aria-labelledby="btn-tab-escalas">
         <p class="sec-intro">Elige tonalidad y haz clic en una escala para verla en el teclado.</p>
         <div class="key-selector-wrap">
           <div class="key-selector-label">Tonalidad base</div>
           <div class="key-selector" id="scale-key-sel">
-            <button class="key-btn active" data-key="C">Do</button>
-            <button class="key-btn" data-key="D">Re</button>
-            <button class="key-btn" data-key="E">Mi</button>
-            <button class="key-btn" data-key="F">Fa</button>
-            <button class="key-btn" data-key="G">Sol</button>
-            <button class="key-btn" data-key="A">La</button>
-            <button class="key-btn" data-key="Bb">Sib</button>
+            <button class="key-btn active" aria-pressed="true" data-key="C">Do</button>
+            <button class="key-btn" aria-pressed="false" data-key="D">Re</button>
+            <button class="key-btn" aria-pressed="false" data-key="E">Mi</button>
+            <button class="key-btn" aria-pressed="false" data-key="F">Fa</button>
+            <button class="key-btn" aria-pressed="false" data-key="G">Sol</button>
+            <button class="key-btn" aria-pressed="false" data-key="A">La</button>
+            <button class="key-btn" aria-pressed="false" data-key="Bb">Sib</button>
           </div>
         </div>
         <p class="sec-title">Escalas Básicas</p>
         <div class="scale-grid">
-          <div class="scale-card" data-scale="major"><span class="scale-badge basic">Básica</span><h3>Mayor</h3><p class="desc">Alegre y luminosa. Base del sistema tonal.</p></div>
-          <div class="scale-card" data-scale="natural_minor"><span class="scale-badge basic">Básica</span><h3>menor natural</h3><p class="desc">Melancólica y oscura. Baladas y rock.</p></div>
-          <div class="scale-card" data-scale="harmonic_minor"><span class="scale-badge basic">Básica</span><h3>menor armónica</h3><p class="desc">Tensión exótica. Clásica, flamenco y metal.</p></div>
-          <div class="scale-card" data-scale="melodic_minor"><span class="scale-badge basic">Básica</span><h3>menor melódica</h3><p class="desc">Sube diferente. Jazz y orquesta.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="major"><span class="scale-badge basic">Básica</span><h3>Mayor</h3><p class="desc">Alegre y luminosa. Base del sistema tonal.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="natural_minor"><span class="scale-badge basic">Básica</span><h3>menor natural</h3><p class="desc">Melancólica y oscura. Baladas y rock.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="harmonic_minor"><span class="scale-badge basic">Básica</span><h3>menor armónica</h3><p class="desc">Tensión exótica. Clásica, flamenco y metal.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="melodic_minor"><span class="scale-badge basic">Básica</span><h3>menor melódica</h3><p class="desc">Sube diferente. Jazz y orquesta.</p></div>
         </div>
         <p class="sec-title">Pentatónicas y Blues</p>
         <div class="scale-grid">
-          <div class="scale-card" data-scale="major_pentatonic"><span class="scale-badge penta">Pentatónica</span><h3>Pentatónica Mayor</h3><p class="desc">5 notas sin disonancias. Folk y country.</p></div>
-          <div class="scale-card" data-scale="minor_pentatonic"><span class="scale-badge penta">Pentatónica</span><h3>Pentatónica menor</h3><p class="desc">El sonido del rock moderno.</p></div>
-          <div class="scale-card" data-scale="blues"><span class="scale-badge blues">Blues</span><h3>Blues</h3><p class="desc">Pentatónica menor + blue note (b5).</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="major_pentatonic"><span class="scale-badge penta">Pentatónica</span><h3>Pentatónica Mayor</h3><p class="desc">5 notas sin disonancias. Folk y country.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="minor_pentatonic"><span class="scale-badge penta">Pentatónica</span><h3>Pentatónica menor</h3><p class="desc">El sonido del rock moderno.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="blues"><span class="scale-badge blues">Blues</span><h3>Blues</h3><p class="desc">Pentatónica menor + blue note (b5).</p></div>
         </div>
         <p class="sec-title">Modos Griegos</p>
         <div class="scale-grid">
-          <div class="scale-card" data-scale="dorian"><span class="scale-badge mode">Modo</span><h3>Dórica</h3><p class="desc">menor con 6º mayor. Jazz, rock, funk.</p></div>
-          <div class="scale-card" data-scale="phrygian"><span class="scale-badge mode">Modo</span><h3>Frigia</h3><p class="desc">Sonido flamenco, metal y español.</p></div>
-          <div class="scale-card" data-scale="lydian"><span class="scale-badge mode">Modo</span><h3>Lidia</h3><p class="desc">Mayor con 4º alto. Mágico, cine, anime.</p></div>
-          <div class="scale-card" data-scale="mixolydian"><span class="scale-badge mode">Modo</span><h3>Mixolidia</h3><p class="desc">Mayor con 7º bajo. Rock y gospel.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="dorian"><span class="scale-badge mode">Modo</span><h3>Dórica</h3><p class="desc">menor con 6º mayor. Jazz, rock, funk.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="phrygian"><span class="scale-badge mode">Modo</span><h3>Frigia</h3><p class="desc">Sonido flamenco, metal y español.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="lydian"><span class="scale-badge mode">Modo</span><h3>Lidia</h3><p class="desc">Mayor con 4º alto. Mágico, cine, anime.</p></div>
+          <div class="scale-card" role="button" tabindex="0" aria-pressed="false" data-scale="mixolydian"><span class="scale-badge mode">Modo</span><h3>Mixolidia</h3><p class="desc">Mayor con 7º bajo. Rock y gospel.</p></div>
         </div>
       </div>
 
       <!-- TAB: IMPRIMIR -->
-      <div class="tab-content" id="tab-imprimir">
+      <div class="tab-content" id="tab-imprimir" role="tabpanel" aria-labelledby="btn-tab-imprimir">
         <p class="sec-intro">Selecciona una tonalidad y genera las escalas para imprimir. 3 escalas caben por hoja en formato vertical.</p>
         <div class="print-controls">
-          <label>Tonalidad</label>
+          <label for="print-key-sel">Tonalidad</label>
           <select id="print-key-sel">
             <option value="C">Do (C)</option>
             <option value="G">Sol (G)</option>
@@ -650,7 +679,7 @@
             <option value="E">Mi (E)</option>
             <option value="Bb">Sib (Bb)</option>
           </select>
-          <label>Escalas a incluir</label>
+          <label for="print-scale-sel">Escalas a incluir</label>
           <select id="print-scale-sel">
             <option value="all">Todas (12 escalas)</option>
             <option value="basic">Básicas (Mayor, menor natural)</option>
@@ -671,7 +700,7 @@
       </div>
 
       <!-- TAB: TIPS -->
-      <div class="tab-content" id="tab-consejos">
+      <div class="tab-content" id="tab-consejos" role="tabpanel" aria-labelledby="btn-tab-consejos">
         <div class="tip-box"><strong>I-IV-V:</strong> En cualquier tonalidad estos tres acordes (mayores) bastan para acompañar casi cualquier canción.</div>
         <div class="tip-box"><strong>Pentatónica menor:</strong> Aprende esta escala primero — sirve para improvisar en casi cualquier canción de rock y pop.</div>
         <div class="tip-box"><strong>Blues = Pentatónica menor + b5:</strong> Agrega la nota Gb (entre F y G) a la pentatónica menor para el sonido de blues.</div>
@@ -680,7 +709,7 @@
         <div class="tip-box"><strong>Para niños:</strong> Empieza con C, F y G7. Con esos tres acordes puedes tocar decenas de canciones infantiles.</div>
       </div>
 
-    </div><!-- /padding div -->
+    </main>
 
     <script>
     // ════════════════════════════════════════════════════════════════════════
@@ -800,14 +829,29 @@
       ['Db4',1],['Eb4',2],['Gb4',4],['Ab4',5],['Bb4',6],
       ['Db5',8],['Eb5',9],['Gb5',11],['Ab5',12],['Bb5',13]
     ];
+    const KEY_NAMES = { C:'Do', Db:'Re bemol', D:'Re', Eb:'Mi bemol', E:'Mi', F:'Fa', Gb:'Sol bemol',
+                        G:'Sol', Ab:'La bemol', A:'La', Bb:'Si bemol', B:'Si' };
+    // Tecla como <button>: Tab, Enter y Espacio sin código extra
+    function createKey(cls, note, toggles) {
+      const key = document.createElement('button');
+      key.type = 'button';
+      key.className = cls;
+      key.dataset.note = note;
+      key.setAttribute('aria-label', `${KEY_NAMES[note.slice(0, -1)]}, octava ${note.slice(-1)}`);
+      if (toggles) key.setAttribute('aria-pressed', 'false'); // solo el piano principal deja la tecla marcada
+      return key;
+    }
+    // Cambia la clase y, si el elemento lo tiene, su aria-pressed
+    function setOn(el, cls, on) {
+      el.classList.toggle(cls, on);
+      if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', on);
+    }
     function buildPiano(id, ww, wh, bw, bh) {
       const container = document.getElementById(id);
       container.style.width  = (PIANO_WHITE_NOTES.length * ww) + 'px';
       container.style.height = wh + 'px';
       PIANO_WHITE_NOTES.forEach((note, i) => {
-        const key = document.createElement('div');
-        key.className = 'white-key';
-        key.dataset.note = note;
+        const key = createKey('white-key', note, id === 'piano');
         key.textContent = note.replace(/\d/, '');
         key.style.left   = (i * ww) + 'px';
         key.style.width  = ww + 'px';
@@ -815,9 +859,7 @@
         container.appendChild(key);
       });
       PIANO_BLACK_NOTES.forEach(([note, rightIdx]) => {
-        const key = document.createElement('div');
-        key.className = 'black-key';
-        key.dataset.note = note;
+        const key = createKey('black-key', note, id === 'piano');
         key.style.left   = (rightIdx * ww - Math.round(bw / 2)) + 'px';
         key.style.width  = bw + 'px';
         key.style.height = bh + 'px';
@@ -896,6 +938,13 @@
         pressKey(key);
         e.preventDefault();
       });
+
+      // ── Teclado y lectores de pantalla: click sin puntero (detail 0) ──
+      piano.addEventListener('click', e => {
+        const key = e.target.closest('.white-key, .black-key');
+        if (key && e.detail === 0) pressKey(key);
+      });
+      piano.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
 
       // ── Touch (mobile) ──
       piano.addEventListener('touchstart', e => {
@@ -1023,10 +1072,10 @@
     let __suppressPlay = false; // para que el resize no vuelva a tocar el acorde
     const hiMain=(ns, opts={})=>{
       window.__currentChordNotes = ns || [];
-      document.querySelectorAll('#piano .white-key,#piano .black-key').forEach(k=>k.classList.remove('active'));
+      document.querySelectorAll('#piano .white-key,#piano .black-key').forEach(k=>setOn(k,'active',false));
       (ns||[]).forEach(n=>{
         const k=document.querySelector(`#piano [data-note="${n}"]`);
-        if(k)k.classList.add('active');
+        if(k)setOn(k,'active',true);
       });
       // Tocar el acorde si no estamos suprimiendo (resize)
       if (!__suppressPlay && !opts.silent && ns && ns.length) {
@@ -1036,6 +1085,18 @@
     // Alias para resize
     const highlightMain = hiMain;
     const hiMini=(id,ns)=>{document.querySelectorAll(`#${id} .white-key,#${id} .black-key`).forEach(k=>k.classList.remove('active'));(ns||[]).forEach(n=>{const k=document.querySelector(`#${id} [data-note="${n}"]`);if(k)k.classList.add('active');});};
+
+    // Los scroll por JS también respetan "reducir movimiento"
+    const SCROLL = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    // Tarjetas con role="button": Enter y Espacio equivalen a un clic
+    document.querySelectorAll('.chord-card, .scale-card').forEach(card=>{
+      card.addEventListener('keydown',e=>{
+        if(e.key!=='Enter'&&e.key!==' ')return;
+        e.preventDefault(); // Espacio no desplaza la página
+        if(!e.repeat)card.click();
+      });
+    });
 
     // ── VIEWER ─────────────────────────────────────────────────────────────
     function renderViewer(){
@@ -1059,24 +1120,28 @@
       document.getElementById('pv-title').textContent=title;
       document.getElementById('pv-subtitle').textContent=subtitle;
       const v=document.getElementById('prog-viewer');v.style.display='block';
-      renderViewer();v.scrollIntoView({behavior:'smooth',block:'nearest'});
+      renderViewer();v.scrollIntoView({behavior:SCROLL,block:'nearest'});
     }
     document.getElementById('btn-prev').addEventListener('click',()=>{chordIdx=(chordIdx-1+chordList.length)%chordList.length;renderViewer();});
     document.getElementById('btn-next').addEventListener('click',()=>{chordIdx=(chordIdx+1)%chordList.length;renderViewer();});
 
     // ── PROGRESSIONS ───────────────────────────────────────────────────────
+    function selectRow(row){
+      document.querySelectorAll('#prog-table tbody tr,#key-table tbody tr').forEach(r=>{
+        r.classList.toggle('selected',r===row);
+        setOn(r.querySelector('.row-btn'),'selected',r===row);
+      });
+    }
     function buildProgList(row,key){
       if(row.dataset.degrees)return row.dataset.degrees.split(',').map(d=>KEYS_DATA[key].chords[+d]);
       return row.dataset.chords.split(',').map(name=>({name,label:'',notes:(FIXED[name]||{notes:[]}).notes}));
     }
     document.querySelectorAll('#prog-table tbody tr').forEach(row=>{
       row.addEventListener('click',()=>{
-        document.querySelectorAll('#prog-table tbody tr,#key-table tbody tr').forEach(r=>r.classList.remove('selected'));
-        row.classList.add('selected');currentProgRow=row;
+        selectRow(row);currentProgRow=row;
         const hasT=!!row.dataset.degrees;
         document.getElementById('key-selector-row').style.display=hasT?'block':'none';
-        document.querySelectorAll('#prog-key-sel .key-btn').forEach(b=>b.classList.remove('active'));
-        document.querySelector('#prog-key-sel .key-btn[data-key="C"]').classList.add('active');
+        document.querySelectorAll('#prog-key-sel .key-btn').forEach(b=>setOn(b,'active',b.dataset.key==='C'));
         currentProgKey='C';
         const list=buildProgList(row,'C');
         openViewer(`🔁 ${row.dataset.prog}`,hasT?`En ${KEYS_DATA['C'].name}: ${list.map(c=>c.name).join(' – ')}`:`(fija en Do): ${list.map(c=>c.name).join(' – ')}`,list,'prog');
@@ -1085,8 +1150,8 @@
     document.querySelectorAll('#prog-key-sel .key-btn').forEach(btn=>{
       btn.addEventListener('click',()=>{
         if(!currentProgRow||!currentProgRow.dataset.degrees)return;
-        document.querySelectorAll('#prog-key-sel .key-btn').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');currentProgKey=btn.dataset.key;
+        document.querySelectorAll('#prog-key-sel .key-btn').forEach(b=>setOn(b,'active',b===btn));
+        currentProgKey=btn.dataset.key;
         const list=buildProgList(currentProgRow,currentProgKey);
         chordList=list;chordIdx=0;
         document.getElementById('pv-subtitle').textContent=`En ${KEYS_DATA[currentProgKey].name}: ${list.map(c=>c.name).join(' – ')}`;
@@ -1097,8 +1162,7 @@
     // ── TONALITIES ─────────────────────────────────────────────────────────
     document.querySelectorAll('#key-table tbody tr').forEach(row=>{
       row.addEventListener('click',()=>{
-        document.querySelectorAll('#prog-table tbody tr,#key-table tbody tr').forEach(r=>r.classList.remove('selected'));
-        row.classList.add('selected');currentProgRow=null;
+        selectRow(row);currentProgRow=null;
         document.getElementById('key-selector-row').style.display='none';
         const data=KEYS_DATA[row.dataset.key];
         openViewer(`🎯 Escala de ${data.name}`,data.chords.map(c=>c.name).join(' – '),data.chords,'scale');
@@ -1108,21 +1172,20 @@
     // ── CHORD CARDS ────────────────────────────────────────────────────────
     document.querySelectorAll('.chord-card').forEach(card=>{
       card.addEventListener('click',()=>{
-        document.querySelectorAll('.chord-card').forEach(c=>c.classList.remove('selected'));
-        card.classList.add('selected');
+        document.querySelectorAll('.chord-card').forEach(c=>setOn(c,'selected',c===card));
         const notes=card.dataset.notes.split(',');
         hiMain(notes);
         document.getElementById('chord-display').textContent=`${card.dataset.label}: ${notes.join(' – ')}`;
         document.getElementById('scale-notes-display').style.display='none';
-        document.querySelector('.piano-wrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+        document.querySelector('.piano-wrap').scrollIntoView({behavior:SCROLL,block:'nearest'});
       });
     });
 
     // ── SCALES ─────────────────────────────────────────────────────────────
     document.querySelectorAll('#scale-key-sel .key-btn').forEach(btn=>{
       btn.addEventListener('click',()=>{
-        document.querySelectorAll('#scale-key-sel .key-btn').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');activeScaleKey=btn.dataset.key;
+        document.querySelectorAll('#scale-key-sel .key-btn').forEach(b=>setOn(b,'active',b===btn));
+        activeScaleKey=btn.dataset.key;
         if(activeScaleId)showScale(activeScaleId);
       });
     });
@@ -1135,12 +1198,12 @@
       const s=document.getElementById('scale-notes-display');
       s.style.display='block';
       s.innerHTML=`<strong>Escala ${SCALES[id].name} de ${KN[activeScaleKey]}:</strong> ${getScaleDisp(activeScaleKey,id)}`;
-      document.querySelector('.piano-wrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+      document.querySelector('.piano-wrap').scrollIntoView({behavior:SCROLL,block:'nearest'});
     }
     document.querySelectorAll('.scale-card').forEach(card=>{
       card.addEventListener('click',()=>{
-        document.querySelectorAll('.scale-card').forEach(c=>c.classList.remove('selected'));
-        card.classList.add('selected');showScale(card.dataset.scale);
+        document.querySelectorAll('.scale-card').forEach(c=>setOn(c,'selected',c===card));
+        showScale(card.dataset.scale);
       });
     });
 
@@ -1151,8 +1214,8 @@
       const v = document.getElementById('prog-viewer');
       if (v) v.style.display = 'none';
       // Limpiar selección de acorde: quitar .selected de cards y .active de teclas
-      document.querySelectorAll('.chord-card.selected').forEach(c => c.classList.remove('selected'));
-      document.querySelectorAll('#piano .white-key.active, #piano .black-key.active').forEach(k => k.classList.remove('active'));
+      document.querySelectorAll('.chord-card.selected').forEach(c => setOn(c, 'selected', false));
+      document.querySelectorAll('#piano .white-key.active, #piano .black-key.active').forEach(k => setOn(k, 'active', false));
       window.__currentChordNotes = [];
       // Silenciar sonidos en curso
       releaseAll();
@@ -1165,19 +1228,28 @@
 
     document.querySelectorAll('.tab-btn').forEach(btn=>{
       btn.addEventListener('click',()=>{
-        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn);});
         document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
-        btn.classList.add('active');
         document.getElementById(btn.dataset.tab).classList.add('active');
         // Limpiar viewer persistente al cambiar de tab
         cleanupTabView();
       });
     });
 
+    // Flechas izquierda/derecha entre pestañas
+    document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+      const tabs = [...e.currentTarget.querySelectorAll('[role="tab"]')];
+      const i = tabs.indexOf(e.target);
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (i < 0 || !step) return;
+      e.preventDefault();
+      tabs[(i + step + tabs.length) % tabs.length].focus();
+    });
+
     // Teclas manuales (delegado al contenedor para capturar teclas creadas por JS)
     document.getElementById('piano').addEventListener('click', e => {
       const k = e.target.closest('.white-key, .black-key');
-      if (k) { e.stopPropagation(); k.classList.toggle('active'); }
+      if (k) { e.stopPropagation(); setOn(k, 'active', !k.classList.contains('active')); }
     });
 
     // ── PRINT SCALES ───────────────────────────────────────────────────────
@@ -1248,7 +1320,7 @@
         card.innerHTML = `
           <div class="psc-title">Escala ${SCALES[id].name} de ${KN2[key]}: ${noteNames.join(' – ')}</div>
           <div class="psc-notes">${notes.join(' – ')}</div>
-          <div class="print-piano" id="pp-${id}"></div>
+          <div class="print-piano" id="pp-${id}" aria-hidden="true"></div>
         `;
         area.appendChild(card);
         buildPrintPiano(card.querySelector('.print-piano'), notes, 18, 60, 11, 36);

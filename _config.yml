@@ -1,0 +1,52 @@
+# GitHub Pages compila este repositorio con Jekyll. Lo que aparece en
+# "exclude" sigue en el repositorio, pero no se publica en el sitio.
+#
+# - NO agregues un archivo .nojekyll en la raiz: desactivaria esta lista.
+# - Cada regla es un glob de Jekyll (File.fnmatch): "docs/AUDIT-*" cubre
+#   todo lo que EMPIECE asi, pero "docs/AUDIT-" a secas NO excluye nada.
+#   Por eso todas las reglas de carpeta llevan * al final.
+# - Deben seguir publicos: index.html, assets/, contenido_web/,
+#   docs/BRIEF-LONA-IQ.md y docs/COPY-LONA-IQ-REDES.md.
+exclude:
+  # Valores por defecto de Jekyll (definir "exclude" los reemplaza)
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+
+  # Notas y memoria del agente
+  - AGENTS.md
+  - CLAUDE.md
+  - DREAMS.md
+  - HEARTBEAT.md
+  - IDENTITY.md
+  - MEMORY.md
+  - PROJECT.md
+  - SKILLS.md
+  - SOUL.md
+  - USER.md
+  - memory/*
+  - openclaw-workspace-state*
+
+  # Configuracion de desarrollo
+  - package.json
+  - package-lock.json
+  - skills-lock.json
+  - android/local.properties
+
+  # Documentos internos (globs con * al final)
+  - docs/ARREGLOS-*
+  - docs/AUDIT-*
+  - docs/BRAND_CAPINIMX.md
+  - docs/BRIEF_LONAS.md
+  - docs/PROMPTS_CLAUDE_DESIGN.md
+  - docs/claude-mem*
+  - docs/investigacion-*
+  - docs/screenshots*
+  - docs/vectorize-logo.py
