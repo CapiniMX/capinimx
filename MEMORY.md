@@ -328,6 +328,28 @@ El proceso no muere, solo falla: hay que mirar el log, no el estado del servicio
   commit ea52361, prefijo sk-cp-n-); se borra en platform.minimax.io.
   Y decidir si purgamos el historial (force push al repo publico).
 
+## Historial de git purgado (30-dic-2026, 10:52)
+
+El repo publico de CAPINI ya no tiene credenciales en su historia. Se reescribieron
+todos los commits con git-filter-repo: el contenido del sitio quedo IDENTICO (mismo
+shasum en los archivos clave) y los 148 commits de main se conservaron.
+
+- **Force push**: ff245e2 -> a9f501a. main local quedo atrasado y hubo que
+  sincronizarlo antes (git branch -f main feature/p2-accesibilidad), porque el
+  push por defecto (origin main) habria borrado los commits recientes.
+- **git-filter-repo quita el remote origin** cuando el clon viene de un path local.
+  Hay que restaurarlo: git remote add origin https://github.com/CapiniMX/capinimx.git
+- **Los hashes viejos ya no existen.** Para referencias estables usar el mensaje
+  del commit, no el hash.
+- **Copia de seguridad**: ~/clawd/repos/capinimx.git.bak-20261230-104850 (git-dir
+  completo, con la historia vieja). Borrarla cuando ya no haga falta.
+- **Verificacion**: clon fresco de GitHub -> 0 credenciales (ni sk- ni tokens de
+  Telegram), y los marcadores CLAVE_RETIRADA / TOKEN_RETIRADO en su lugar.
+- **Lo que la purga NO hace**: no invalida la credencial. La API key de MiniMax
+  sigue viva y hay que borrarla en platform.minimax.io.
+- **Los clones viejos** que alguien tenga siguen conteniendo las credenciales.
+  Por eso la revocacion es obligatoria, no opcional.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
