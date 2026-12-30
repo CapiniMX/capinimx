@@ -303,6 +303,31 @@ Commits `a3e06ad` (P2) y `1a6c4b0` (link relativo del Sudoku). 13 paginas en 200
   (`resets 5:10pm`). Conviene trabajo pequeno y briefs por archivo con scope exclusivo.
 - Verificar el trabajo de un subagente con TUS propias pruebas, no con su reporte.
 
+## Bot de Telegram: token rotado y credenciales fuera del codigo (30-dic-2026)
+
+**El bot estaba MUERTO** y nadie lo noto: el token de Telegram fue revocado (401) y el
+servicio de launchd seguia activo pero cada intento fallaba con InvalidToken.
+El proceso no muere, solo falla: hay que mirar el log, no el estado del servicio.
+
+- **Token nuevo aplicado** (30-dic 09:03). Servicio com.capini.capinibot con un solo
+  proceso, getMe 200, deleteWebhook 200 y getUpdates 200 en bucle. Sigue siendo admin
+  del canal @PsicologiaMx (id -1001333840998) y puede publicar.
+- **Credenciales FUERA del .py**: capinibot.py ya no tiene ni un literal. Las lee de
+  ~/clawd/bots/.capinibot.env (permisos 600), que esta en el .gitignore.
+  **El archivo local manda sobre el entorno**: si el shell exporta otra key, el bot usa
+  la suya. (Con setdefault ganaba la del shell y el bot usaba la de CeluCenter.)
+- **Scripts de apoyo** (en ~/clawd/scripts/):
+  - revivir-capinibot.sh <TOKEN> valida el token contra la API, lo guarda y reinicia.
+  - purgar-historial-capini.sh [--force-push] quita del historial las dos
+    credenciales que estuvieron publicadas. Probado en un clon: se van las dos, quedan
+    los 191 commits y HEAD identico.
+- **LOG del bot**: ~/clawd/bots/logs/capinibot.log, NO ~/clawd/logs/capinibot.log
+  (ahi solo estan el out/err de launchd).
+- **409 Conflict** = hay dos instancias del bot. Matar la otra antes de arrancar.
+- **PENDIENTE con Cris**: revocar la API key de MiniMax que si sigue viva (la del
+  commit ea52361, prefijo sk-cp-n-); se borra en platform.minimax.io.
+  Y decidir si purgamos el historial (force push al repo publico).
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
