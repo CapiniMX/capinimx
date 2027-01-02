@@ -405,6 +405,35 @@ El bot paso de "reparte links" a "orienta a los padres". Comandos actuales:
 - **Nota:** el codigo del bot vive en `~/clawd/bots/`, que NO se versiona en el
   repo de CeluCenter. Los cambios no requieren commit.
 
+## Bot: como se usa la IA (02-ene-2027, segunda vuelta)
+
+Cris probo /pregunta y escribio "ok". El bot lo mando a la IA y contesto
+un saludo generico ("¿En que te puedo ayudar regarding CAPINI?"). Tres
+fallos reales y como quedaron:
+
+- **El padre escribe su duda libre, sin comando.** "/pregunta" es
+  opcional: cualquier texto que parece pregunta la contesta la IA
+  (`_parece_pregunta`). Menu con "Escribe tu pregunta tal cual".
+- **"ok" / "hola" ya no gastan IA.** `_parece_pregunta` distingue una
+  consulta real de un saludo o acuse (`SALUDOS_Y_ACKS`). Antes cada "ok"
+  era una llamada a la API y una respuesta inutil.
+- **El modelo mezcla idiomas.** MiniMax mete palabras en ingles y a veces
+  filtra su bloque de razonamiento. Se corrigio con:
+  - `MINIMAX_MODEL=MiniMax-M2.7` (M2.7 sale mas limpio que M3.1-Flash)
+  - `_limpiar_ia` quita ideogramas, tags HTML y pipes sueltos
+  - `_tiene_ingles` detecta ingles por palabra exacta, raiz y sufijo
+    (-ing, -ness). OJO: -tion/-sion/-ous se EXCLUYEN porque colisionan
+    con español (tension, extension)
+  - `_reparar_ia` manda la respuesta sucia al modelo para que la corrija
+  - Si aun queda ingles, se traduce lo traducible y se manda igual: una
+    respuesta casi buena le sirve mas al padre que un "no pude responder"
+  - `_calidad_bloqueante` solo descarta lo inutilizable (vacia, corta,
+    ideogramas, razonamiento filtrado, palabras partidas con barra)
+- **Medicion:** con 5 preguntas reales quedaron 3 limpias, 2 con 1 palabra
+  en ingles y 0 respaldos. Antes: 3 de 5 caian al respaldo.
+- La IA responde en modo **HTML** (`_ia_a_html`), no Markdown legacy: el
+  `**bold**` del modelo rompia el envio.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
