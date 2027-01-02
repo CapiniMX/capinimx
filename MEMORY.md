@@ -494,6 +494,28 @@ se elimino del flujo normal: ahora se aprieta un boton y se escribe.
 - Pruebas reales: Ana recibio la consulta con boton (msg_id 223) y Cris
   (224), ambos ok=True.
 
+## PRECIO de la evaluación (02-ene-2027)
+
+Cris: "la evaluación cuesta 1499 con dos o tres sesiones, porque son muchas
+preguntas".
+
+- **$1,499 MXN** por evaluación, incluye **2 o 3 sesiones** (muchas preguntas,
+  hay que ver cómo rinde en cada una).
+- Es el precio de la EVALUACIÓN. La terapia y otros servicios se cotizan
+  aparte.
+- Ya esta en el bot:
+  - `CAPINI_CONTEXTO` (bloque PRECIOS + regla de precios), para que la IA
+    lo diga claro cuando lo preguntan.
+  - `/servicios` muestra el precio y el boton de agendar.
+  - Si la respuesta de la IA menciona el precio, aparece el boton
+    "💰 Agendar evaluación — $1,499" (WhatsApp con el texto prellenado).
+- **Medicion:** 4/4 preguntas de precio respondieron bien y sin rodeos
+  ("¿Cuánto cuesta una evaluación de IQ?", "¿Cuánto cobran por la
+  evaluación?", "¿Qué precio tiene el WPPSI?", "¿Y la terapia cuánto
+  cuesta?" → la ultima cotiza aparte, correcto).
+- **Pendiente que se destraba con esto:** la inversion de ~$20,000 MXN.
+  A $1,499 por evaluación hacen falta ~14 evaluaciones para recuperarla.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
