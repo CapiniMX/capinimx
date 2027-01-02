@@ -326,7 +326,8 @@ El proceso no muere, solo falla: hay que mirar el log, no el estado del servicio
 - **409 Conflict** = hay dos instancias del bot. Matar la otra antes de arrancar.
 - **PENDIENTE con Cris**: revocar la API key de MiniMax que si sigue viva (la del
   commit ea52361, prefijo sk-cp-n-); se borra en platform.minimax.io.
-  Y decidir si purgamos el historial (force push al repo publico).
+  Y decidir si purgamos el historial (force push al repo publico). RESUELTO: la purga se hizo el 30-dic y la key resulto NO ser valida (estaba
+  partida por un espacio en el archivo). No hay nada que revocar.
 
 ## Historial de git purgado (30-dic-2026, 10:52)
 
@@ -349,6 +350,31 @@ shasum en los archivos clave) y los 148 commits de main se conservaron.
   sigue viva y hay que borrarla en platform.minimax.io.
 - **Los clones viejos** que alguien tenga siguen conteniendo las credenciales.
   Por eso la revocacion es obligatoria, no opcional.
+
+## Bot de Telegram: IA arreglada (01-ene-2027)
+
+El bot estaba muerto por DOS cosas a la vez: el token de Telegram revocado (401) y la
+llamada a MiniMax rota. Las dos ya estan arregladas.
+
+- **MiniMax: el endpoint estaba mal.** El bot usaba
+  /v1/text/chatcompletion_v2 con el modelo MiniMax-Text-01, que ya no existe
+  (2069). El provider minimax-cap del gateway usa la API compatible con Anthropic:
+  https://api.minimax.io/anthropic/v1/messages con cabeceras x-api-key y
+  anthropic-version 2023-06-01, y la respuesta viene en content[].text (puede
+  venir antes un bloque thinking, que se descarta).
+- **El modelo ahora es configurable**: MINIMAX_MODEL en .capinibot.env
+  (MiniMax-M3.1-Flash funciona; MiniMax-M4 responde 0 pero no genera resumen).
+- **max_tokens 2000**: con 500 el modelo gastaba el presupuesto en el bloque de
+  razonamiento y el resumen salia cortado (144 chars). Con 2000 salen ~925 chars.
+- **Los errores ahora se ven**: MiniMax responde HTTP 200 incluso cuando rechaza la
+  peticion; el error real viene en base_resp.status_code (1004 login fail, 2049
+  invalid api key, 2069 modelo no disponible). El bot comprueba ese codigo y lo
+  deja en el log. Leer solo el status HTTP da falsos positivos.
+- **Verificado de punta a punta**: generar_resumen_ia con un articulo real de
+  autismodiario.com devuelve un resumen de 925 chars en espanol. TTS de ElevenLabs
+  devuelve audio real (18 KB mp3).
+- **El repo de CeluCenter no versiona bots/**: todo el bot vive solo en disco local,
+  asi que no hay commit que hacer ahi.
 
 ## Decisiones de arquitectura (no cambiar sin documentar)
 

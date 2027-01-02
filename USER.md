@@ -34,3 +34,6 @@ En esta sesión `cap`, todo el contexto es CAPINI. Si Cris te pregunta algo de C
 - Le gusta ver resultados rápido, no explicaciones largas
 - Prefiere commits frecuentes y chicos a uno grande
 - A veces manda mensajes tipo "hazlo" sin contexto — pregunta lo mínimo para no perder tiempo
+- **Siempre deja un recap al final de cada respuesta**: un resumen breve de lo que se
+  hizo, en qué estado quedó y qué falta. Es su forma de confirmar de un vistazo sin
+  releer todo. Pedido explícito el 1 de enero de 2027.
