@@ -473,6 +473,27 @@ el telegram tanto". Y luego: "que tambien le llegue a Ana".
   (x-www-form-urlencoded) responde `400 Bad Request: message text is
   empty` aunque el texto si se envie.
 
+## Bot: responder con boton, sin codigos (02-ene-2027)
+
+Cris: "esta cabron estar escribiendo codigos". El comando `/responder <chat_id>`
+se elimino del flujo normal: ahora se aprieta un boton y se escribe.
+
+- **El boton "✍️ Responder a este padre"** va en el mensaje de la consulta
+  que llega a Cris y a Ana. Su `callback_data` es `resp:<chat_id>`, asi que
+  el chat id del padre viaja solo: nadie lo escribe a mano.
+- **`callback_responder`** guarda el chat id en
+  `ctx.user_data['respondiendo_a']` y pide la respuesta.
+- **El siguiente texto del equipo va al padre** tal cual (modo respuesta,
+  va antes que cualquier otra ruta del text_handler). Se marca la
+  consulta como `respondida` en `consultas.json`.
+- **`/cancelar`** sale del modo respuesta si se mando sin querer. Ojo:
+  `/cancelar` hace doble cosa: cancela la respuesta en curso, y si no hay
+  ninguna, da de baja el digest diario.
+- **`/responder <chat_id> <texto>`** sigue existiendo como atajo, pero ya
+  no hace falta. Solo lo pueden usar los chats destino.
+- Pruebas reales: Ana recibio la consulta con boton (msg_id 223) y Cris
+  (224), ambos ok=True.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
