@@ -459,6 +459,20 @@ el telegram tanto". Y luego: "que tambien le llegue a Ana".
   estado `pendiente`/`respondida`, por si a alguien se le pierde el
   mensaje de Telegram.
 
+## Bot: Ana ya recibe las consultas (02-ene-2027)
+
+- **Ana (Psic. Ana María Vargas Hernández)**: Telegram chat ID `906735989`.
+  Inicio con el bot el 02-ene-2027 a las 08:42. Ya esta en
+  `destinos_leads.json` como destino de las consultas de padres.
+- **Cris**: chat ID `862965710` (OWNER_CHAT_ID), siempre destino.
+- **Prueba de entrega real:** el bot le mando un mensaje de prueba a Ana
+  (msg_id 210) y a Cris (msg_id 211), ambos ok=True. El bot SI puede
+  escribirle a Ana.
+- **Trampa al hacer pruebas por curl:** Telegram espera
+  `Content-Type: application/json`. Con el default de urllib
+  (x-www-form-urlencoded) responde `400 Bad Request: message text is
+  empty` aunque el texto si se envie.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
