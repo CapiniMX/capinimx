@@ -376,6 +376,35 @@ llamada a MiniMax rota. Las dos ya estan arregladas.
 - **El repo de CeluCenter no versiona bots/**: todo el bot vive solo en disco local,
   asi que no hay commit que hacer ahi.
 
+## Bot de Telegram: funciones nuevas (02-ene-2027)
+
+El bot paso de "reparte links" a "orienta a los padres". Comandos actuales:
+`/start /help /juegos /musica /sudoku /web /descargar /info /pregunta
+/servicios /suscribir /cancelar /noticias`
+
+- **`/pregunta` — IA para padres.** Usa MiniMax con el contexto real de CAPINI
+  (servicios, WPPSI/WISC/WAIS/ENI, telefono, direccion, horario). Prohibido
+  diagnosticar: responde como orientacion y cierra con WhatsApp.
+- **Lead a Ana.** Si la pregunta huele a evaluacion (`CLAVES_EVALUACION`), el bot
+  ofrece el boton "Mandar mi pregunta a Ana" (`callback_lead`) y la pregunta
+  llega al chat del owner con nombre y Telegram ID.
+- **`/servicios`** — catalogo de evaluaciones y datos de contacto.
+- **`/juegos`** — todas las apps con botones directos.
+- **Digest diario 8:30.** Job interno (`_job_diario`) + `/suscribir`/`/cancelar`.
+  Envia resumen IA de las noticias + reto de Sudoku. Estado en
+  `suscriptores.json` y `estado_diario.json` (junto al bot, fuera de git).
+- **Candado en `/noticias`.** Antes cualquier padre podia publicar en
+  @PsicologiaMx. Ahora solo el owner publica; los demas ven solo titulares.
+- **Filtros de texto de la IA** (`_limpiar_ia` + `_ia_a_html`): quitan
+  ideogramas chinos, tags HTML crudos (`<link>`) y pipes sueltos; el resultado
+  se manda en modo HTML, no Markdown legacy (el `**bold**` del modelo rompia el
+  envio).
+- **RSS con User-Agent.** Sin cabecera, autismodiario y redcenit devolvian 403.
+- **Menu corregido:** el bot decia "3 octavas" y "Juegos Mentales - Pronto"
+  cuando ya habia 5 lecciones, 3 juegos vivos y 5 apps.
+- **Nota:** el codigo del bot vive en `~/clawd/bots/`, que NO se versiona en el
+  repo de CeluCenter. Los cambios no requieren commit.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
