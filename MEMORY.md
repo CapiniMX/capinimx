@@ -434,6 +434,31 @@ fallos reales y como quedaron:
 - La IA responde en modo **HTML** (`_ia_a_html`), no Markdown legacy: el
   `**bold**` del modelo rompia el envio.
 
+## Bot: consultas de padres, a quien le llegan (02-ene-2027)
+
+Cris: "esta bien que me llegue, para poder contestar porque Ana no revisa
+el telegram tanto". Y luego: "que tambien le llegue a Ana".
+
+- **El lead va a Cris y a Ana.** Los destinos son chat ids o @usernames.
+  - `LEAD_CHAT_IDS` en `.capinibot.env` (coma separados), y/o
+  - `/activar` — el usuario se registra solo en `destinos_leads.json`.
+    Ana lo manda una vez y ya recibe las consultas.
+  - Cris (OWNER_CHAT_ID) es destino SIEMPRE: un `/activar` de otra
+    persona no lo deja fuera.
+- **Bug corregido: la consulta llegaba sin la pregunta.** La pregunta vivia
+  en `ctx.user_data`, que se pierde al reiniciar el bot. Ahora se guarda
+  en `consultas.json` (id, fecha, nombre, telegram_id, chat_id, pregunta,
+  estado) y el boton solo lleva el id (`lead:<id>`).
+- **El boton ya no borra la respuesta de la IA**: se avisa con un toast
+  (`query.answer`) y se manda un mensaje nuevo al padre.
+- **`/responder <chat_id> <texto>`** — el equipo contesta al padre desde
+  Telegram. Solo lo pueden usar los chats destino (control de acceso:
+  un padre no debe poder mandar mensajes a otros chats).
+- **`/consultas`** — lista las pendientes con su `/responder` listo.
+- **Registro en disco:** `consultas.json` guarda las ultimas 200 con
+  estado `pendiente`/`respondida`, por si a alguien se le pierde el
+  mensaje de Telegram.
+
 ## Decisiones de arquitectura (no cambiar sin documentar)
 
 - **Vanilla JS** > React/Vue (simplicidad, velocidad para niños)
